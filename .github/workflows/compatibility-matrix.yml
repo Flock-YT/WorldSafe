@@ -1,106 +1,54 @@
-name: Bukkit API Compatibility Matrix
+name: Bukkit compatibility
 
 on:
-  push:
-  pull_request:
-  workflow_dispatch:
   workflow_call:
+    outputs:
+      sha256:
+        description: SHA-256 of the verified Bukkit JAR
+        value: ${{ jobs.verify.outputs.sha256 }}
 
 permissions:
   contents: read
 
 jobs:
   verify:
-    name: Tests / Spigot 1.8.8 / JDK 17
+    name: Build and test
     runs-on: ubuntu-latest
-
+    timeout-minutes: 20
+    outputs:
+      sha256: ${{ steps.build.outputs.sha256 }}
     steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/gradle
         with:
-          distribution: temurin
-          java-version: '17'
-          cache: gradle
-          cache-dependency-path: |
-            *.gradle
-            bukkit/*.gradle
-            shared/*.gradle
-            gradle.properties
-            gradle/*.gradle
-            gradle/wrapper/gradle-wrapper.properties
-
-      - name: Verify Bukkit with Gradle
-        run: ./gradlew --no-daemon bukkitClean bukkitBuild
+          java: '17'
+      - id: build
+        run: python3 scripts/ci.py bukkitBuild
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-bukkit
+          path: build/libs/${{ steps.build.outputs.artifact }}
+          if-no-files-found: error
+      - name: Collect test failures
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bukkit-test-results
+          path: |
+            bukkit/build/test-results/
+            shared/build/test-results/
 
   compile:
-    name: Spigot ${{ matrix.api }} / JDK ${{ matrix.java }}
+    name: Spigot / JDK ${{ matrix.java }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - api: 1.8.8-R0.1-SNAPSHOT
-            java: '17'
-          - api: 1.9.4-R0.1-SNAPSHOT
-            java: '17'
-          - api: 1.10.2-R0.1-SNAPSHOT
-            java: '17'
-          - api: 1.11.2-R0.1-SNAPSHOT
-            java: '17'
-          - api: 1.12.2-R0.1-SNAPSHOT
-            java: '17'
-          - api: 1.13.2-R0.1-SNAPSHOT
-            java: '17'
-          - api: 1.14.4-R0.1-SNAPSHOT
-            java: '17'
-          - api: 1.15.2-R0.1-SNAPSHOT
-            java: '17'
-          - api: 1.16.5-R0.1-SNAPSHOT
-            java: '17'
-          - api: 1.17.1-R0.1-SNAPSHOT
-            java: '17'
-          - api: 1.18.2-R0.1-SNAPSHOT
-            java: '17'
-          - api: 1.19.4-R0.1-SNAPSHOT
-            java: '17'
-          - api: 1.20.3-R0.1-SNAPSHOT
-            java: '17'
-          - api: 1.20.6-R0.1-SNAPSHOT
-            java: '21'
-          - api: 1.21-R0.1-SNAPSHOT
-            java: '21'
-          - api: 1.21.11-R0.1-SNAPSHOT
-            java: '21'
-          - api: 26.1.2-R0.1-SNAPSHOT
-            java: '25'
-          - api: 26.2-R0.1-SNAPSHOT
-            java: '25'
-          - api: 26.3-R0.1-SNAPSHOT
-            java: '25'
-
+        java: [17, 21, 25]
     steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up JDK ${{ matrix.java }}
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/gradle
         with:
-          distribution: temurin
-          java-version: ${{ matrix.java }}
-          cache: gradle
-          cache-dependency-path: |
-            *.gradle
-            bukkit/*.gradle
-            shared/*.gradle
-            gradle.properties
-            gradle/*.gradle
-            gradle/wrapper/gradle-wrapper.properties
-
-      - name: Compile against Spigot API ${{ matrix.api }}
-        run: >-
-          ./gradlew --no-daemon :bukkit:clean :bukkit:compileJava
-          -PspigotVersion=${{ matrix.api }}
-          -PbukkitJava=${{ matrix.java }}
+          java: ${{ matrix.java }}
+      - run: python3 scripts/ci.py :bukkit:spigotJdk${{ matrix.java }}

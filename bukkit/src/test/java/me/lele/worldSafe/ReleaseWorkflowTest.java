@@ -37,18 +37,17 @@ class ReleaseWorkflowTest {
         for (String version : Arrays.asList("1.2.3", "1.2.3-beta.1", "1.2.3-alpha.1", "1.2.3-rc.1",
                 "1.2.3-SNAPSHOT", "1.2.3-preview.1")) {
             Path dir = Files.createDirectory(temporary.resolve(version));
-            String artifact = "WorldSafe-" + version + ".jar";
+            String artifact = "WorldSafe-bukkit-" + version + ".jar";
             byte[] bytes = "verified build".getBytes(StandardCharsets.UTF_8);
             Files.write(dir.resolve(artifact), bytes);
             String digest = digest(bytes);
-            Files.write(dir.resolve(artifact + ".sha256"), (digest + "  " + artifact + "\n").getBytes(StandardCharsets.UTF_8));
             prepareFabric(dir, version);
             assertEquals(0, runRelease(shell, version, dir, digest), shell + " / " + version + ":\n"
                     + new String(Files.readAllBytes(dir.resolve("process.log")), StandardCharsets.UTF_8));
             List<String> args = Files.readAllLines(dir.resolve("gh-args"), StandardCharsets.UTF_8);
-            assertEquals(Arrays.asList("release", "create", "v" + version, artifact, artifact + ".sha256"), args.subList(0, 5));
-            assertEquals(Arrays.asList("WorldSafe-Fabric-" + version + ".jar", "WorldSafe-Fabric-" + version + ".jar.sha256",
-                    "WorldSafe-Fabric-" + version + "-verification.json"), args.subList(5, 8));
+            assertEquals(Arrays.asList("release", "create", "v" + version, artifact,
+                    "WorldSafe-fabric-" + version + ".jar", "--target"), args.subList(0, 6));
+            assertTrue(args.stream().noneMatch(arg -> arg.endsWith(".sha256") || arg.endsWith(".json")));
             assertEquals("0123456789abcdef0123456789abcdef01234567", args.get(args.indexOf("--target") + 1));
             boolean prerelease = !version.equals("1.2.3");
             assertEquals(prerelease, args.contains("--prerelease"));
@@ -59,13 +58,8 @@ class ReleaseWorkflowTest {
             Files.write(dir.resolve(artifact), "tampered".getBytes(StandardCharsets.UTF_8));
             assertNotEquals(0, runRelease(shell, version, dir, digest));
             assertFalse(Files.exists(dir.resolve("gh-args")));
-            // Even a modified checksum sidecar cannot override the digest supplied by the build job.
-            String changed = digest("tampered".getBytes(StandardCharsets.UTF_8));
-            Files.write(dir.resolve(artifact + ".sha256"), (changed + "  " + artifact + "\n").getBytes(StandardCharsets.UTF_8));
-            assertNotEquals(0, runRelease(shell, version, dir, digest));
-            assertFalse(Files.exists(dir.resolve("gh-args")));
-            Files.delete(dir.resolve(artifact + ".sha256"));
-            assertNotEquals(0, runRelease(shell, version, dir, digest));
+            Files.delete(dir.resolve(artifact));
+            assertNotEquals(0, runRelease(version, dir, digest));
             assertFalse(Files.exists(dir.resolve("gh-args")));
         }
     }
@@ -73,21 +67,17 @@ class ReleaseWorkflowTest {
     @Test
     void fabricDigestAndAcceptanceReportMustMatchBeforePublishing() throws Exception {
         String version = "1.2.3";
-        String artifact = "WorldSafe-" + version + ".jar";
+        String artifact = "WorldSafe-bukkit-" + version + ".jar";
         byte[] bytes = "verified build".getBytes(StandardCharsets.UTF_8);
         String digest = digest(bytes);
         Files.write(temporary.resolve(artifact), bytes);
-        Files.write(temporary.resolve(artifact + ".sha256"), (digest + "  " + artifact + "\n").getBytes(StandardCharsets.UTF_8));
         prepareFabric(temporary, version);
-        Path fabric = temporary.resolve("WorldSafe-Fabric-" + version + ".jar");
+        Path fabric = temporary.resolve("WorldSafe-fabric-" + version + ".jar");
         Files.write(fabric, "tampered".getBytes(StandardCharsets.UTF_8));
-        String changed = digest("tampered".getBytes(StandardCharsets.UTF_8));
-        Files.write(temporary.resolve(fabric.getFileName() + ".sha256"),
-                (changed + "  " + fabric.getFileName() + "\n").getBytes(StandardCharsets.UTF_8));
         assertNotEquals(0, runRelease(version, temporary, digest));
         assertFalse(Files.exists(temporary.resolve("gh-args")));
         prepareFabric(temporary, version);
-        Path report = temporary.resolve("WorldSafe-Fabric-" + version + "-verification.json");
+        Path report = temporary.resolve("code-report.json");
         Files.write(report, "{\"scope\":\"code\",\"passed\":false}".getBytes(StandardCharsets.UTF_8));
         assertNotEquals(0, runRelease(version, temporary, digest));
         assertFalse(Files.exists(temporary.resolve("gh-args")));
@@ -97,91 +87,69 @@ class ReleaseWorkflowTest {
     }
 
     @Test
-    void gradleReleaseUsesTheSharedVersionAndBuildsBukkitSeparately() throws Exception {
+    void releaseRequiresVerifiedArtifactsFromBothPlatforms() throws Exception {
         Map<?, ?> workflow = yaml(".github/workflows/build-and-release.yml");
         Map<?, ?> triggers = map(workflow.containsKey("on") ? workflow.get("on") : workflow.get(Boolean.TRUE));
-        assertEquals(Arrays.asList("gradle.properties"), map(triggers.get("push")).get("paths"));
-        Map<?, ?> jobs = map(workflow.get("jobs"));
-        Map<?, ?> detection = map(jobs.get("detect-version"));
-        boolean foundDetector = false;
-        for (Object value : (List<?>) detection.get("steps")) {
-            Map<?, ?> step = map(value);
-            if ("version".equals(step.get("id"))) {
-                assertEquals("python3 scripts/detect-release.py", step.get("run"));
-                foundDetector = true;
-            }
-        }
-        assertTrue(foundDetector);
-        boolean foundBuild = false;
-        for (Object value : (List<?>) map(jobs.get("build")).get("steps")) {
-            Map<?, ?> step = map(value);
-            String command = String.valueOf(step.get("run"));
-            assertFalse(command.contains("mvn "));
-            foundBuild |= command.equals("./gradlew --no-daemon bukkitClean bukkitBuild");
-        }
-        assertTrue(foundBuild);
-    }
-
-    @Test
-    void releaseRequiresSameCommitCompatibilityAndVerifiedBuild() throws Exception {
-        Map<?, ?> workflow = yaml(".github/workflows/build-and-release.yml");
+        Map<?, ?> inputs = map(map(triggers.get("workflow_dispatch")).get("inputs"));
+        assertEquals(false, map(inputs.get("release")).get("default"));
         Map<?, ?> jobs = map(workflow.get("jobs"));
         Map<?, ?> release = map(jobs.get("release"));
-        assertEquals(Arrays.asList("detect-version", "build", "compatibility", "fabric"), release.get("needs"));
-        // No always()/failure() bypass: GitHub's implicit success() gates failed or skipped prerequisites.
+        assertEquals(Arrays.asList("detect-version", "bukkit", "fabric"), release.get("needs"));
         assertEquals("needs.detect-version.outputs.should_release == 'true'", release.get("if"));
-        Map<?, ?> compatibility = map(jobs.get("compatibility"));
-        assertEquals("./.github/workflows/compatibility-matrix.yml", compatibility.get("uses"));
-        assertFalse(compatibility.containsKey("continue-on-error"));
-        assertEquals("./.github/workflows/fabric-compatibility.yml", map(jobs.get("fabric")).get("uses"));
-        Map<?, ?> fabric = yaml(".github/workflows/fabric-compatibility.yml");
-        Map<?, ?> fabricVerify = map(map(fabric.get("jobs")).get("verify"));
-        assertFalse(fabricVerify.containsKey("continue-on-error"));
-        boolean codeGate = false;
-        for (Object step : (List<?>) fabricVerify.get("steps")) {
-            Map<?, ?> required = map(step);
-            assertFalse(required.containsKey("continue-on-error"));
-            assertFalse(required.containsKey("if"));
-            String run = String.valueOf(required.get("run"));
-            assertFalse(run.contains("run-fabric-architecture-probe"), "Code-only acceptance must not launch a game");
-            codeGate |= run.contains("verify-fabric-code.py");
-        }
-        assertTrue(codeGate);
-        Map<?, ?> matrix = yaml(".github/workflows/compatibility-matrix.yml");
-        // SnakeYAML's YAML 1.1 resolver parses the GitHub key 'on' as Boolean.TRUE.
-        Map<?, ?> triggers = map(matrix.containsKey("on") ? matrix.get("on") : matrix.get(Boolean.TRUE));
-        assertTrue(triggers.containsKey("workflow_call"));
-        for (Object job : map(matrix.get("jobs")).values()) {
-            Map<?, ?> required = map(job);
-            assertFalse(required.containsKey("continue-on-error"));
-            for (Object step : (List<?>) required.get("steps")) {
-                Map<?, ?> check = map(step);
+        assertEquals("write", map(release.get("permissions")).get("contents"));
+        assertEquals("read", map(workflow.get("permissions")).get("contents"));
+        List<?> detection = (List<?>) map(jobs.get("detect-version")).get("steps");
+        assertEquals("python3 scripts/detect-release.py", map(detection.get(1)).get("run"));
+        for (String platform : Arrays.asList("bukkit", "fabric")) {
+            String file = platform.equals("bukkit") ? "compatibility-matrix" : "fabric-compatibility";
+            String path = ".github/workflows/" + file + ".yml";
+            Map<?, ?> caller = map(jobs.get(platform));
+            assertEquals("./" + path, caller.get("uses"));
+            assertFalse(caller.containsKey("continue-on-error"));
+            Map<?, ?> called = yaml(path);
+            Map<?, ?> events = map(called.containsKey("on") ? called.get("on") : called.get(Boolean.TRUE));
+            assertEquals(1, events.size());
+            Map<?, ?> outputs = map(map(events.get("workflow_call")).get("outputs"));
+            assertEquals("${{ jobs.verify.outputs.sha256 }}", map(outputs.get("sha256")).get("value"));
+            Map<?, ?> checks = map(called.get("jobs"));
+            for (Object value : checks.values()) {
+                Map<?, ?> check = map(value);
                 assertFalse(check.containsKey("continue-on-error"));
-                if (String.valueOf(check.get("uses")).startsWith("actions/checkout@")) {
-                    assertFalse(check.containsKey("with"), "Default checkout must use the caller commit");
+                assertFalse(check.containsKey("if"));
+                for (Object step : (List<?>) check.get("steps")) {
+                    Map<?, ?> required = map(step);
+                    assertFalse(required.containsKey("continue-on-error"));
+                    if (String.valueOf(required.get("uses")).startsWith("actions/checkout@")) {
+                        assertFalse(required.containsKey("with"), "Checkout must use the caller commit");
+                    }
+                    if (required.containsKey("run")) {
+                        assertFalse(required.containsKey("if"));
+                        assertFalse(required.get("run").toString().contains("architecture-probe"));
+                    }
                 }
             }
+            Map<?, ?> verify = map(checks.get("verify"));
+            assertEquals("${{ steps.build.outputs.sha256 }}", map(verify.get("outputs")).get("sha256"));
+            List<?> steps = (List<?>) verify.get("steps");
+            Map<?, ?> build = map(steps.get(2));
+            assertEquals("build", build.get("id"));
+            assertEquals("python3 scripts/ci.py " + platform + "Build", build.get("run"));
+            Map<?, ?> upload = map(steps.get(3));
+            assertFalse(upload.containsKey("if"));
+            assertTrue(upload.get("uses").toString().startsWith("actions/upload-artifact@"));
+            assertEquals("error", map(upload.get("with")).get("if-no-files-found"));
+            assertEquals("build/libs/${{ steps.build.outputs.artifact }}", map(upload.get("with")).get("path"));
+            if (platform.equals("bukkit")) {
+                Map<?, ?> strategy = map(map(checks.get("compile")).get("strategy"));
+                assertEquals(Arrays.asList(17, 21, 25), map(strategy.get("matrix")).get("java"));
+                assertEquals(false, strategy.get("fail-fast"));
+            } else {
+                assertEquals("fabric/build/code-report.json", map(map(steps.get(4)).get("with")).get("path"));
+            }
         }
-        Map<?, ?> build = map(jobs.get("build"));
-        assertEquals("${{ steps.digest.outputs.sha256 }}", map(build.get("outputs")).get("sha256"));
-        List<?> steps = (List<?>) build.get("steps");
-        int verify = -1;
-        int digest = -1;
-        int upload = -1;
-        for (int i = 0; i < steps.size(); i++) {
-            Map<?, ?> step = map(steps.get(i));
-            assertFalse(step.containsKey("continue-on-error"));
-            assertFalse(step.containsKey("if"));
-            if ("Verify release JAR".equals(step.get("name"))) verify = i;
-            if ("digest".equals(step.get("id"))) digest = i;
-            if (String.valueOf(step.get("uses")).startsWith("actions/upload-artifact@")) upload = i;
-        }
-        assertTrue(verify >= 0 && digest > verify && upload > digest);
-        assertEquals("error", map(map(steps.get(upload)).get("with")).get("if-no-files-found"));
-        assertTrue(String.valueOf(map(map(steps.get(upload)).get("with")).get("path")).contains(".sha256"));
         List<?> releaseSteps = (List<?>) release.get("steps");
         Map<?, ?> create = map(releaseSteps.get(releaseSteps.size() - 1));
-        assertEquals("${{ needs.build.outputs.sha256 }}", map(create.get("env")).get("EXPECTED_SHA256"));
+        assertEquals("${{ needs.bukkit.outputs.sha256 }}", map(create.get("env")).get("EXPECTED_SHA256"));
         assertEquals("${{ needs.fabric.outputs.sha256 }}", map(create.get("env")).get("EXPECTED_FABRIC_SHA256"));
         assertTrue(String.valueOf(create.get("run")).contains("bash scripts/create-release.sh"));
     }
@@ -212,13 +180,12 @@ class ReleaseWorkflowTest {
     }
 
     private void prepareFabric(Path directory, String version) throws Exception {
-        String artifact = "WorldSafe-Fabric-" + version + ".jar";
+        String artifact = "WorldSafe-fabric-" + version + ".jar";
         byte[] bytes = "verified Fabric build".getBytes(StandardCharsets.UTF_8);
         String hash = digest(bytes);
         Files.write(directory.resolve(artifact), bytes);
-        Files.write(directory.resolve(artifact + ".sha256"), (hash + "  " + artifact + "\n").getBytes(StandardCharsets.UTF_8));
         String report = "{\"scope\":\"code\",\"passed\":true,\"jarSha256\":\"" + hash + "\",\"version\":\"" + version + "\"}";
-        Files.write(directory.resolve("WorldSafe-Fabric-" + version + "-verification.json"), report.getBytes(StandardCharsets.UTF_8));
+        Files.write(directory.resolve("code-report.json"), report.getBytes(StandardCharsets.UTF_8));
     }
 
     private String digest(byte[] bytes) throws Exception {

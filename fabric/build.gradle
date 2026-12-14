@@ -85,7 +85,7 @@ tasks.register('architectureDrivers') {
 }
 
 tasks.named('shadowJar') {
-    archiveBaseName = 'WorldSafe-Fabric'
+    archiveBaseName = 'WorldSafe-fabric'
     archiveClassifier = ''
     relocate 'org.yaml.snakeyaml', 'me.lele.worldSafe.shaded.snakeyaml'
     exclude 'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA', 'META-INF/*.EC', 'META-INF/SIG-*'

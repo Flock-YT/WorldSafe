@@ -10,7 +10,7 @@ read_project_version() {
 }
 
 expected_version="${2:-$(read_project_version)}"
-jar_path="${1:-bukkit/build/libs/WorldSafe-${expected_version}.jar}"
+jar_path="${1:-bukkit/build/libs/WorldSafe-bukkit-${expected_version}.jar}"
 
 if [[ "$jar_path" = /* ]]; then
     absolute_jar_path="$jar_path"

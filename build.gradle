@@ -5,6 +5,7 @@ def releaseVersion = project.version.toString()
 
 tasks.register('pythonTests', Exec) {
     group = 'verification'
+    description = 'Run repository and release automation tests.'
     workingDir(rootDir)
     commandLine 'python3', '-m', 'unittest', 'discover', '-s', 'tests', '-v'
 }
@@ -49,7 +50,7 @@ tasks.register('verifyFabricJar', Exec) {
     dependsOn('fabricArtifacts')
     workingDir(rootDir)
     commandLine 'python3', 'scripts/verify-fabric-code.py',
-            "fabric/build/libs/WorldSafe-Fabric-${releaseVersion}.jar"
+            "fabric/build/libs/WorldSafe-fabric-${releaseVersion}.jar"
 }
 tasks.register('fabricBuild') {
     group = 'fabric'
@@ -59,4 +60,35 @@ tasks.register('fabricBuild') {
 tasks.named('build') {
     description = 'Build, test and verify both release JARs (requires JDK 25).'
     dependsOn('bukkitBuild', 'fabricBuild')
+}
+
+// Stage only verified JARs. A single-platform build keeps its current sibling.
+def releases = layout.buildDirectory.dir('libs')
+def jarNames = ['bukkit', 'fabric'].collectEntries { platform ->
+    [(platform): "WorldSafe-${platform}-${releaseVersion}.jar".toString()]
+}
+jarNames.each { platform, jarName ->
+    tasks.named("${platform}Build") {
+        doLast {
+            File source = file("${platform}/build/libs/${jarName}")
+            if (!source.isFile()) throw new GradleException("Missing verified JAR: ${source}")
+            copy {
+                from source
+                into releases
+            }
+            delete fileTree(releases) {
+                include 'WorldSafe-*.jar', 'WorldSafe-*.jar.sha256', 'WorldSafe-*-verification.json'
+                exclude jarNames.values() as List
+            }
+        }
+    }
+    tasks.named("${platform}Clean") {
+        doLast { delete fileTree(releases) { include "WorldSafe-${platform}-*.jar" } }
+    }
+}
+
+tasks.register('bukkitCompatibility') {
+    group = 'verification'
+    description = 'Compile Bukkit against all supported Spigot APIs (JDK 17, 21 and 25).'
+    dependsOn(':bukkit:spigotCompatibility')
 }

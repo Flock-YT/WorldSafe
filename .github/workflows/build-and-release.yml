@@ -1,148 +1,90 @@
-name: Build and Release WorldSafe
+name: WorldSafe CI
 
 on:
   push:
-    branches:
-      - master
-    paths:
-      - gradle.properties
+    branches: ['**']
+  pull_request:
   workflow_dispatch:
+    inputs:
+      release:
+        description: Publish the current version from master
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
-concurrency:
-  group: worldsafe-release-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   detect-version:
+    name: Check release eligibility
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     outputs:
       should_release: ${{ steps.version.outputs.should_release }}
       version: ${{ steps.version.outputs.version }}
       tag: ${{ steps.version.outputs.tag }}
-      artifact: ${{ steps.version.outputs.artifact }}
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
-
+          fetch-depth: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && '0' || '1' }}
       - name: Detect project version change
         id: version
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/master') || inputs.release
         env:
           BEFORE_SHA: ${{ github.event.before }}
           EVENT_NAME: ${{ github.event_name }}
         run: python3 scripts/detect-release.py
 
-  build:
+  bukkit:
     needs: detect-version
-    if: needs.detect-version.outputs.should_release == 'true'
-    runs-on: ubuntu-latest
-    outputs:
-      sha256: ${{ steps.digest.outputs.sha256 }}
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: '17'
-          cache: gradle
-          cache-dependency-path: |
-            *.gradle
-            bukkit/*.gradle
-            shared/*.gradle
-            gradle.properties
-            gradle/*.gradle
-            gradle/wrapper/gradle-wrapper.properties
-
-      - name: Build Bukkit with Gradle
-        run: ./gradlew --no-daemon bukkitClean bukkitBuild
-
-      - name: Verify release JAR
-        run: ./scripts/verify-release-jar.sh "bukkit/build/libs/${{ needs.detect-version.outputs.artifact }}" "${{ needs.detect-version.outputs.version }}"
-
-      - name: Record verified JAR digest
-        id: digest
-        working-directory: bukkit/build/libs
-        env:
-          ARTIFACT: ${{ needs.detect-version.outputs.artifact }}
-        run: |
-          set -euo pipefail
-          shasum -a 256 "$ARTIFACT" > "$ARTIFACT.sha256"
-          digest="$(shasum -a 256 "$ARTIFACT")"
-          echo "sha256=${digest%% *}" >> "$GITHUB_OUTPUT"
-          cat "$ARTIFACT.sha256" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Upload release JAR
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: release-jar
-          path: |
-            bukkit/build/libs/${{ needs.detect-version.outputs.artifact }}
-            bukkit/build/libs/${{ needs.detect-version.outputs.artifact }}.sha256
-          if-no-files-found: error
-
-  compatibility:
-    needs: detect-version
-    if: needs.detect-version.outputs.should_release == 'true'
+    concurrency:
+      group: bukkit-${{ needs.detect-version.outputs.should_release == 'true' && github.run_id || github.ref }}
+      cancel-in-progress: true
     uses: ./.github/workflows/compatibility-matrix.yml
 
   fabric:
     needs: detect-version
-    if: needs.detect-version.outputs.should_release == 'true'
+    concurrency:
+      group: fabric-${{ needs.detect-version.outputs.should_release == 'true' && github.run_id || github.ref }}
+      cancel-in-progress: true
     uses: ./.github/workflows/fabric-compatibility.yml
+    with:
+      release: ${{ needs.detect-version.outputs.should_release == 'true' }}
 
   release:
-    needs:
-      - detect-version
-      - build
-      - compatibility
-      - fabric
+    needs: [detect-version, bukkit, fabric]
     if: needs.detect-version.outputs.should_release == 'true'
+    concurrency:
+      group: worldsafe-release
+      cancel-in-progress: false
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          fetch-depth: 0
-
-      - name: Download release JAR
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: release-jar
+          pattern: release-*
+          merge-multiple: true
           path: dist
 
-      - name: Download verified Fabric release files
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: release-fabric
-          path: dist
-
-      - name: Fail if tag already exists
+      - name: Refuse to overwrite an existing tag
         env:
           TAG: ${{ needs.detect-version.outputs.tag }}
         run: |
-          set -euo pipefail
-          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
-            echo "Tag $TAG already exists; refusing to overwrite an existing release." >&2
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG"; then
+            echo "::error::Tag $TAG already exists"
             exit 1
+          else
+            # Only exit code 2 means the remote confirmed no such tag.
+            test "$?" -eq 2
           fi
 
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.detect-version.outputs.version }}
-          EXPECTED_SHA256: ${{ needs.build.outputs.sha256 }}
+          EXPECTED_SHA256: ${{ needs.bukkit.outputs.sha256 }}
           EXPECTED_FABRIC_SHA256: ${{ needs.fabric.outputs.sha256 }}
-        run: |
-          bash scripts/create-release.sh "$VERSION" dist "$EXPECTED_SHA256" "$EXPECTED_FABRIC_SHA256"
+        run: bash scripts/create-release.sh "$VERSION" dist "$EXPECTED_SHA256" "$EXPECTED_FABRIC_SHA256"

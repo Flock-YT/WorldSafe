@@ -1,10 +1,11 @@
-name: Fabric Code Compatibility Matrix
+name: Fabric compatibility
 
 on:
-  push:
-  pull_request:
-  workflow_dispatch:
   workflow_call:
+    inputs:
+      release:
+        type: boolean
+        default: false
     outputs:
       sha256:
         description: SHA-256 of the verified universal Fabric JAR
@@ -15,53 +16,36 @@ permissions:
 
 jobs:
   verify:
-    name: Fabric / 48 releases / code verification
+    name: Build and verify native hooks
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     outputs:
-      sha256: ${{ steps.digest.outputs.sha256 }}
+      sha256: ${{ steps.build.outputs.sha256 }}
     steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up JDK 25
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/gradle
         with:
-          distribution: temurin
-          java-version: '25'
-          cache: gradle
-          cache-dependency-path: |
-            gradle.properties
-            gradle/*.gradle
-            fabric/*.gradle
-            shared/*.gradle
-            fabric/versions.lock.json
-            gradle/wrapper/gradle-wrapper.properties
-
-      - name: Verify Fabric code matrix and build universal JAR
-        run: ./gradlew --no-daemon -p fabric check shadowJar
-
-      - name: Verify and record the exact release artifact
-        id: digest
-        run: |
-          set -euo pipefail
-          version="$(python3 scripts/project_version.py)"
-          artifact="WorldSafe-Fabric-$version.jar"
-          python3 scripts/verify-fabric-code.py "fabric/build/libs/$artifact"
-          cp fabric/build/code-report.json "fabric/build/libs/WorldSafe-Fabric-$version-verification.json"
-          cd fabric/build/libs
-          shasum -a 256 "$artifact" > "$artifact.sha256"
-          digest="$(shasum -a 256 "$artifact")"
-          echo "sha256=${digest%% *}" >> "$GITHUB_OUTPUT"
-          echo "artifact=$artifact" >> "$GITHUB_OUTPUT"
-          echo "report=WorldSafe-Fabric-$version-verification.json" >> "$GITHUB_OUTPUT"
-          cat "$artifact.sha256" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Upload verified Fabric release files
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+          java: '25'
+      - id: build
+        run: python3 scripts/ci.py fabricBuild
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-fabric
-          path: |
-            fabric/build/libs/${{ steps.digest.outputs.artifact }}
-            fabric/build/libs/${{ steps.digest.outputs.artifact }}.sha256
-            fabric/build/libs/${{ steps.digest.outputs.report }}
+          path: build/libs/${{ steps.build.outputs.artifact }}
           if-no-files-found: error
+      - name: Transfer code verification evidence to the release job
+        if: inputs.release
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-report
+          path: fabric/build/code-report.json
+          if-no-files-found: error
+      - name: Collect test failures
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fabric-test-results
+          path: |
+            fabric/build/test-results/
+            fabric/build/shared/test-results/
+            fabric/build/targets/*/build/reports/native-hooks.json

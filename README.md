@@ -15,7 +15,7 @@ Features that are only available in newer versions are automatically skipped on 
 
 ## Installation
 
-1. Put `WorldSafe-<version>.jar` in the server's `plugins` directory.
+1. Put `WorldSafe-bukkit-<version>.jar` in the server's `plugins` directory.
 2. Restart the server.
 3. Configure the list of worlds where the plugin should take effect in `plugins/WorldSafe/config.yml`.
 
@@ -23,7 +23,7 @@ The default configuration contains only the main switch, the bStats switch, and 
 
 ## Fabric installation and configuration
 
-Install Fabric Loader **0.19.5 or newer** for the exact game release, then put `WorldSafe-Fabric-<version>.jar` in `mods`. Fabric API is not required. Connecting players do not need the mod on their clients. For singleplayer, install it locally; protection runs in that world’s integrated server and also applies when it is opened to LAN. Installing it on a client has no local protection effect while connected to a remote server.
+Install Fabric Loader **0.19.5 or newer** for the exact game release, then put `WorldSafe-fabric-<version>.jar` in `mods`. Fabric API is not required. Connecting players do not need the mod on their clients. For singleplayer, install it locally; protection runs in that world’s integrated server and also applies when it is opened to LAN. Installing it on a client has no local protection effect while connected to a remote server.
 
 Other mods must also support your game release. Changing the Loader version cannot resolve a game version mismatch.
 
@@ -164,5 +164,7 @@ For Fabric, the platform baseline remains 1.14 even where the feature’s origin
 The following bStats chart counts Bukkit installations only.
 
 ![WorldSafe Plugin Installation Chart](https://bstats.org/signatures/bukkit/WorldSafe.svg)
+
+[Building and contributing](CONTRIBUTING.md)
 
 WorldSafe is licensed under the MIT License.

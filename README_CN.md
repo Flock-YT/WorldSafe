@@ -15,7 +15,7 @@ WorldSafe 用于阻止生物、实体和游戏机制破坏世界，提供 Bukkit
 
 ## 安装
 
-1. 将 `WorldSafe-<version>.jar` 放入服务端的 `plugins` 目录。
+1. 将 `WorldSafe-bukkit-<version>.jar` 放入服务端的 `plugins` 目录。
 2. 重启服务端。
 3. 在 `plugins/WorldSafe/config.yml` 中配置需要生效的世界列表。
 
@@ -23,7 +23,7 @@ WorldSafe 用于阻止生物、实体和游戏机制破坏世界，提供 Bukkit
 
 ## Fabric 安装与配置
 
-为对应游戏版本安装 **Fabric Loader 0.19.5 或更高版本**，将 `WorldSafe-Fabric-<version>.jar` 放入 `mods`。无需 Fabric API。连接服务器的玩家无需安装客户端模组；单人游戏需要本地安装，保护运行于该存档的集成服务器，也适用于开放局域网。客户端连接远程服务器时不会产生本地保护效果。
+为对应游戏版本安装 **Fabric Loader 0.19.5 或更高版本**，将 `WorldSafe-fabric-<version>.jar` 放入 `mods`。无需 Fabric API。连接服务器的玩家无需安装客户端模组；单人游戏需要本地安装，保护运行于该存档的集成服务器，也适用于开放局域网。客户端连接远程服务器时不会产生本地保护效果。
 
 其他模组也必须支持对应的游戏版本。更改 Loader 版本无法解决游戏版本不匹配的问题。
 
@@ -164,5 +164,7 @@ Fabric 的平台最低版本始终为 1.14，即使某项功能的原始最低�
 下方 bStats 图表仅统计 Bukkit 安装。
 
 ![WorldSafe Plugin Installation Chart](https://bstats.org/signatures/bukkit/WorldSafe.svg)
+
+[构建与开发指南](CONTRIBUTING.md)
 
 WorldSafe 遵循 MIT 许可证。

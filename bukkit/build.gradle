@@ -42,10 +42,12 @@ tasks.named('processResources') {
 tasks.named('test') {
     useJUnitPlatform()
     workingDir(rootDir)
+    inputs.files(rootProject.fileTree('.github') { include '**/*.yml' })
+    inputs.files(rootProject.fileTree('scripts') { include '**/*.sh', '**/*.py' })
 }
 tasks.named('jar') { enabled = false }
 tasks.named('shadowJar') {
-    archiveBaseName = 'WorldSafe'
+    archiveBaseName = 'WorldSafe-bukkit'
     archiveClassifier = ''
     manifest { attributes('Multi-Release': 'false') }
     relocate 'org.bstats', 'me.lele.worldSafe.shaded.bstats'
@@ -71,3 +73,5 @@ tasks.register('verifyReleaseJar', Exec) {
 tasks.named('check') { dependsOn('verifyReleaseJar') }
 tasks.named('build') { dependsOn(':shared:check', ':pythonTests') }
 tasks.named('clean') { dependsOn(':shared:clean') }
+
+apply from: 'compatibility.gradle'

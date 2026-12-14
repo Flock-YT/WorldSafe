@@ -44,7 +44,7 @@ def detect(root, event, before, ref):
     else:
         raise ValueError("Unsupported release event: " + event)
     return {"previous_version": previous, "should_release": str(release).lower(),
-            "version": current, "tag": "v" + current, "artifact": "WorldSafe-" + current + ".jar"}
+            "version": current, "tag": "v" + current, "artifact": "WorldSafe-bukkit-" + current + ".jar"}
 
 
 def main():

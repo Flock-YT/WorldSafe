@@ -1,0 +1,34 @@
+// Each compiler gets exactly one Spigot API and its own output directory.
+def matrix = [
+    17: ['1.8.8', '1.9.4', '1.10.2', '1.11.2', '1.12.2', '1.13.2', '1.14.4',
+         '1.15.2', '1.16.5', '1.17.1', '1.18.2', '1.19.4', '1.20.3'],
+    21: ['1.20.6', '1.21', '1.21.11'],
+    25: ['26.1.2', '26.2', '26.3']
+]
+
+def allApis = tasks.register('spigotCompatibility')
+matrix.each { jdk, versions ->
+    def groupTask = tasks.register("spigotJdk${jdk}")
+    allApis.configure { dependsOn(groupTask) }
+    versions.each { api ->
+        def suffix = api.replace('.', '_')
+        def spigot = configurations.create("spigot${suffix}") {
+            canBeConsumed = false
+            extendsFrom configurations.implementation
+            attributes {
+                attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_API))
+                attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, jdk)
+            }
+        }
+        dependencies.add(spigot.name, "org.spigotmc:spigot-api:${api}-R0.1-SNAPSHOT") {
+            exclude group: 'net.md-5', module: 'bungeecord-chat'
+        }
+        def compile = tasks.register("compileSpigot${suffix}", JavaCompile) {
+            source = sourceSets.main.java
+            classpath = spigot
+            javaCompiler = javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(jdk) }
+            destinationDirectory = layout.buildDirectory.dir("compatibility/${api}")
+        }
+        groupTask.configure { dependsOn(compile) }
+    }
+}

@@ -57,7 +57,7 @@ class ProjectVersionTest(unittest.TestCase):
         result = self.detect(before, "1.1.2-rc.1")
         self.assertEqual("true", result["should_release"])
         self.assertEqual("v1.1.2-rc.1", result["tag"])
-        self.assertEqual("WorldSafe-1.1.2-rc.1.jar", result["artifact"])
+        self.assertEqual("WorldSafe-bukkit-1.1.2-rc.1.jar", result["artifact"])
 
     def test_non_version_properties_changes_do_not_release(self):
         before = self.commit("1.1.1")
