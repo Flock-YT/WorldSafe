@@ -16,6 +16,13 @@ if [[ ! "$expected_sha256" =~ ^[0-9a-f]{64}$ || ! "$expected_fabric_sha256" =~ ^
   exit 1
 fi
 
+root="$(cd "$(dirname "$0")/.." && pwd)"
+notes="$root/changelog/$version.md"
+if [[ ! -f "$notes" ]] || ! grep -q '[^[:space:]]' "$notes"; then
+  echo "Missing or empty release notes in changelog/$version.md" >&2
+  exit 1
+fi
+
 artifact="WorldSafe-bukkit-$version.jar"
 fabric_artifact="WorldSafe-fabric-$version.jar"
 fabric_report="code-report.json"
@@ -40,11 +47,20 @@ if report.get("scope") != "code" or report.get("passed") is not True or report.g
     raise SystemExit("Fabric code verification report does not match the release artifact")
 PY
 
+previous="$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName // empty')"
+body="$(mktemp)"
+trap 'rm -f "$body"' EXIT
+cat "$notes" > "$body"
+if [[ -n "$previous" ]]; then
+  printf '\n\n[Full Changelog](%s/%s/compare/%s...v%s)\n' \
+    "${GITHUB_SERVER_URL:-https://github.com}" "${GITHUB_REPOSITORY:?Missing repository}" "$previous" "$version" >> "$body"
+fi
+
 # Keep the array nonempty: Bash 3.2 treats empty arrays as unset under set -u.
 release_args=(release create "v$version" "$artifact" "$fabric_artifact"
   --target "${GITHUB_SHA:?Missing release commit SHA}"
   --title "WorldSafe v$version"
-  --generate-notes)
+  --notes-file "$body")
 if [[ ! "$version" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then
   release_args+=(--prerelease --latest=false)
 fi

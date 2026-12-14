@@ -23,3 +23,7 @@ Run `./gradlew bukkitCompatibility --continue` for all Spigot APIs or `./gradlew
 WorldSafe CI checks branch pushes and pull requests. Changing `version` in the root `gradle.properties` on `master` triggers a release after all checks pass. Manual runs verify by default. To publish manually, select `master` and enable the release option. Existing tags are protected.
 
 The release job compares both downloaded JARs with the SHA-256 values in the build summaries and checks the Fabric verification report. Only the two JARs are attached to the release.
+
+### Release notes
+
+Before bumping the version, add `changelog/<version>.md` without the leading `v`. Follow [1.1.4](changelog/1.1.4.md) for the English text and collapsible Chinese translation. Include only changes relevant to users. The release script rejects missing or blank notes and appends a comparison with the latest stable release.

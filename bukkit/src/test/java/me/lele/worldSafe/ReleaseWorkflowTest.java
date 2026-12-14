@@ -53,8 +53,21 @@ class ReleaseWorkflowTest {
             assertEquals(prerelease, args.contains("--prerelease"));
             assertEquals(prerelease, args.contains("--latest=false"));
             assertFalse(args.contains("--latest"));
+            assertTrue(args.contains("--notes-file"));
+            assertFalse(args.contains("--generate-notes"));
+            String notes = new String(Files.readAllBytes(dir.resolve("body")), StandardCharsets.UTF_8);
+            assertTrue(notes.startsWith("更新 " + version));
+            assertTrue(notes.contains("/test/WorldSafe/compare/v1.2.2...v" + version + ")"));
 
+            Path changelog = dir.resolve("changelog/" + version + ".md");
             Files.delete(dir.resolve("gh-args"));
+            writeText(changelog, "  \n");
+            assertNotEquals(0, runRelease(shell, version, dir, digest));
+            Files.delete(changelog);
+            assertNotEquals(0, runRelease(shell, version, dir, digest));
+            assertFalse(Files.exists(dir.resolve("gh-args")));
+            prepareFabric(dir, version);
+
             Files.write(dir.resolve(artifact), "tampered".getBytes(StandardCharsets.UTF_8));
             assertNotEquals(0, runRelease(shell, version, dir, digest));
             assertFalse(Files.exists(dir.resolve("gh-args")));
@@ -161,10 +174,16 @@ class ReleaseWorkflowTest {
     private int runRelease(String shell, String version, Path directory, String digest) throws Exception {
         Path bin = Files.createDirectories(directory.resolve("bin"));
         Path gh = bin.resolve("gh");
-        Files.write(gh, "#!/usr/bin/env bash\nprintf '%s\\n' \"$@\" > \"$GH_ARGUMENT_LOG\"\n".getBytes(StandardCharsets.UTF_8));
+        writeText(gh, "#!/usr/bin/env bash\n"
+                + "if [[ $2 == list ]]; then echo v1.2.2; exit 0; fi\n"
+                + "printf '%s\\n' \"$@\" > \"$GH_ARGUMENT_LOG\"\n"
+                + "while [[ $# -gt 0 ]]; do if [[ $1 == --notes-file ]]; then cp \"$2\" body; exit; fi; shift; done\n");
+        Path script = Files.createDirectories(directory.resolve("scripts")).resolve("create-release.sh");
+        Files.write(script, Files.readAllBytes(Paths.get("scripts/create-release.sh")));
         assertTrue(gh.toFile().setExecutable(true));
-        ProcessBuilder builder = new ProcessBuilder(shell, Paths.get("scripts/create-release.sh").toAbsolutePath().toString(),
+        ProcessBuilder builder = new ProcessBuilder(shell, script.toAbsolutePath().toString(),
                 version, directory.toString(), digest, digest("verified Fabric build".getBytes(StandardCharsets.UTF_8)));
+        builder.environment().put("GITHUB_REPOSITORY", "test/WorldSafe");
         builder.environment().put("PATH", bin + java.io.File.pathSeparator + System.getenv("PATH"));
         builder.environment().put("GH_ARGUMENT_LOG", directory.resolve("gh-args").toString());
         builder.environment().put("GITHUB_SHA", "0123456789abcdef0123456789abcdef01234567");
@@ -179,7 +198,13 @@ class ReleaseWorkflowTest {
         return process.exitValue();
     }
 
+    private void writeText(Path path, String text) throws Exception {
+        Files.write(path, text.getBytes(StandardCharsets.UTF_8));
+    }
+
     private void prepareFabric(Path directory, String version) throws Exception {
+        writeText(Files.createDirectories(directory.resolve("changelog")).resolve(version + ".md"),
+                "更新 " + version);
         String artifact = "WorldSafe-fabric-" + version + ".jar";
         byte[] bytes = "verified Fabric build".getBytes(StandardCharsets.UTF_8);
         String hash = digest(bytes);
