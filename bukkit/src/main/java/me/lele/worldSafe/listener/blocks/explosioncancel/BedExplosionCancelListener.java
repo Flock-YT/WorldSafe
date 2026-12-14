@@ -28,14 +28,14 @@ public class BedExplosionCancelListener extends WorldScopedFeature {
                 this.sourceResolver = new BlockExplosionSourceResolver(capabilities);
         }
 
-	@EventHandler(priority = EventPriority.HIGHEST)
-	public void onPlayerInteractEvent(PlayerInteractEvent e) {
-		// 检查玩家是否为右键点击
-		if (e.getAction() != Action.RIGHT_CLICK_BLOCK)
-			return;
-		// 检查玩家点击的是否为方块
-		if (!e.hasBlock())
-			return;
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onPlayerInteractEvent(PlayerInteractEvent e) {
+        // 检查玩家是否为右键点击
+        if (e.getAction() != Action.RIGHT_CLICK_BLOCK)
+            return;
+        // 检查玩家点击的是否为方块
+        if (!e.hasBlock())
+            return;
                 Block clickedBlock = e.getClickedBlock();
                 if (clickedBlock == null)
                         return;

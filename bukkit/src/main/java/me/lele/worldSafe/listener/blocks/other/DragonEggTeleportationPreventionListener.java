@@ -15,8 +15,8 @@ public class DragonEggTeleportationPreventionListener extends WorldScopedFeature
                 super(worlds);
         }
 
-	@EventHandler(priority = EventPriority.HIGHEST)
-	void onDragonEggTeleport(BlockFromToEvent e) {
+    @EventHandler(priority = EventPriority.HIGHEST)
+    void onDragonEggTeleport(BlockFromToEvent e) {
                 Block b = e.getBlock();
                 // 检测方块是否为龙蛋
                 if (b.getType() != Material.DRAGON_EGG)

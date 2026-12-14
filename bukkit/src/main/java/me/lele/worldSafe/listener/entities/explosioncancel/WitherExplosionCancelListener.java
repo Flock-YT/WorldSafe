@@ -16,11 +16,11 @@ public class WitherExplosionCancelListener extends WorldScopedFeature {
                 super(worlds);
         }
 
-	@EventHandler(priority = EventPriority.HIGHEST)
-	public void onExplode(EntityExplodeEvent e) {
-		// 检测是否为凋零/凋零头颅
-		if (!isWitherExplosion(e.getEntity()))
-			return;
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onExplode(EntityExplodeEvent e) {
+        // 检测是否为凋零/凋零头颅
+        if (!isWitherExplosion(e.getEntity()))
+            return;
                 if (!isWorldEnabled(getWorld(e.getEntity())))
                         return;
                 // 取消事件 阻止爆炸

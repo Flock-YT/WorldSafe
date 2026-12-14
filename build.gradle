@@ -15,11 +15,11 @@ tasks.register('bukkitClean') {
 }
 tasks.register('fabricClean') {
     group = 'fabric'
-    description = 'Clean Fabric build outputs, including test worlds (no JDK 25 required).'
+    description = 'Clean Fabric build outputs, preserving probe data unless -PdiscardFabricProbes=true.'
     dependsOn(':fabric:clean')
 }
 tasks.named('clean') {
-    description = 'Clean all platform build outputs, including Fabric test worlds.'
+    description = 'Clean all platform build outputs, preserving probe data unless -PdiscardFabricProbes=true.'
     dependsOn('bukkitClean', 'fabricClean')
 }
 tasks.named('assemble') { dependsOn(':bukkit:assemble') }

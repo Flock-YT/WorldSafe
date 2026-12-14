@@ -4,12 +4,12 @@
 
 <img src="assets/branding/worldsafe-logo.png" alt="WorldSafe logo" width="160" height="160">
 
-WorldSafe prevents mobs, entities, and game mechanics from damaging worlds. It has Gradle builds for a Bukkit plugin and an independent Fabric mod sharing the same 36 protection definitions.
+WorldSafe protects worlds from damage caused by mobs, entities and game mechanics. It runs as a Bukkit plugin or a Fabric mod.
 
 ## Compatibility
 
 - **Bukkit:** Minecraft **1.8.8–26.3**, including Bukkit, Spigot, and Paper. The plugin and shared core retain Java 8 bytecode and the Spigot 1.8.8 API baseline.
-- **Fabric:** the pinned target is all **48 stable releases from 1.14 to 26.3**, in one universal JAR. The complete version matrix is verified by compilation, offline native-hook checks and code tests; see [Fabric verification](fabric/README.md). This is not a full in-game behavior certification. Snapshots, prereleases, and mechanics added by other mods are outside this target.
+- **Fabric** uses one universal JAR for the [locked releases](fabric/versions.lock.json) from 1.14 to 26.3. [CI](.github/workflows/fabric-compatibility.yml) checks compilation and native hooks offline. In-game coverage varies by release. Snapshots, prereleases and mechanics added by other mods are outside this range.
 
 Features that are only available in newer versions are automatically skipped on older servers, while all other available features continue to work normally. If the configuration fails to reload, the plugin continues using the previous working settings.
 
@@ -23,9 +23,9 @@ The default configuration contains only the main switch, the bStats switch, and 
 
 ## Fabric installation and configuration
 
-Install Fabric Loader **0.19.5 or newer** for the exact game release, then put `WorldSafe-Fabric-<version>.jar` in `mods`. The build uses Loader 0.20.1; the shell and every nested runtime require only 0.19.5. Fabric API is not required. Connecting players do not need the mod on their clients. For singleplayer, install it locally; protection runs in that world’s integrated server and also applies when it is opened to LAN. Installing it on a client has no local protection effect while connected to a remote server.
+Install Fabric Loader **0.19.5 or newer** for the exact game release, then put `WorldSafe-Fabric-<version>.jar` in `mods`. Fabric API is not required. Connecting players do not need the mod on their clients. For singleplayer, install it locally; protection runs in that world’s integrated server and also applies when it is opened to LAN. Installing it on a client has no local protection effect while connected to a remote server.
 
-Other mods must also match your game release. For example, a GCA build requiring Minecraft 26.4 cannot run on 26.3; use a GCA build for 26.3 or remove it. Changing WorldSafe's Loader requirement does not resolve that separate conflict. See [Loader startup verification](fabric/README.md#loader-startup-verification) for test scope and commands.
+Other mods must also support your game release. Changing the Loader version cannot resolve a game version mismatch.
 
 | Minecraft | Minimum Java |
 | --- | --- |
@@ -49,42 +49,6 @@ tntExplosionProtection:
 The legacy aliases `world`, `world_nether`, and `world_the_end` map to those three dimension IDs. Use a full ID such as `example:moon` for custom dimensions. An invalid initial Fabric configuration aborts server startup; a failed reload retains the previous immutable settings. Each integrated server loads fresh settings and clears its state when stopped.
 
 Fabric permits console administration, OP level 2 or higher, and the singleplayer owner. Ordinary LAN visitors cannot administer WorldSafe. LuckPerms integration is not included. Fabric uploads no metrics: it accepts `enabled-bstats` for configuration compatibility and warns that `true` has no effect. Bukkit bStats behavior is unchanged.
-
-## Project structure and adding platforms
-
-- `bukkit/`: Bukkit / Spigot / Paper entrypoint, listeners, commands, configuration I/O and compatibility helpers.
-- `fabric/`: independent Fabric build with a Java 8 bootstrap, version-specific runtimes and development-only test drivers.
-- `shared/`: Java 8 core containing the feature catalog, configuration model, version matching and protection policies, with its own unit tests.
-- Repository root: version, Wrapper, build coordination, CI and repository-wide checks.
-
-Add future Forge or NeoForge support in a sibling platform directory that depends on `shared`. Keep events, permissions, commands and configuration I/O in platform modules; extract common adapters only when implementations actually repeat. The shared library is not released separately.
-
-Run shared tests with `./gradlew :shared:test`. The root build writes shared outputs to `shared/build`; Fabric writes them to `fabric/build/shared`. Shared code uses the build JVM while emitting Java 8 bytecode: JDK 17 for Bukkit-only builds and JDK 25 for Fabric and the default build of both platforms.
-
-## Building and verification
-
-Both platforms use the root Gradle Wrapper. Its Gradle version must match `fabric/versions.lock.json` (currently 9.8.2) when building Fabric or running the root `build`. The single version source is root `gradle.properties`; Maven is not needed. Install Python 3 for the verification scripts and Git for release-detection tests. The independent `shared` Java library contains no platform types or production dependencies. Both platforms depend on it and bundle it into their release JARs.
-
-```sh
-# Both platforms, including tests and final JAR checks: run Gradle on JDK 25
-./gradlew clean build
-
-# Bukkit only: JDK 17, includes shared tests and release JAR checks
-./gradlew bukkitClean bukkitBuild
-
-# Fabric only: run Gradle on JDK 25, checks all 48 pinned modules and the final JAR
-./gradlew fabricClean fabricBuild
-
-# Clean both platforms, including Fabric test worlds: JDK 17 is sufficient
-./gradlew clean
-```
-
-Bukkit outputs `bukkit/build/libs/WorldSafe-<version>.jar`; Fabric outputs `fabric/build/libs/WorldSafe-Fabric-<version>.jar`. Only shaded release JARs are produced. Bukkit compilation and tests default to a JDK 17 toolchain while emitting Java 8 bytecode; the root `build` therefore needs both JDK 17 and JDK 25 installed. Use Gradle toolchain discovery or `-Porg.gradle.java.installations.paths=<jdk17>,<jdk25>` to identify installations.
-
-For a focused Bukkit test, use `./gradlew :bukkit:test --tests '<TestClass>'`. API compilation uses `./gradlew :bukkit:clean :bukkit:compileJava -PspigotVersion=<api-version> -PbukkitJava=<jdk-major>` with the API/JDK pairs from CI. A Bukkit-only build does not configure the independent Fabric game build. Root `build` builds and verifies both platforms; root `clean` deletes the root, Bukkit, shared and entire `fabric/build` directories without configuring Fabric, so cleaning only requires JDK 17. Back up any optional game worlds under `fabric/build` before running `clean` or `fabricClean`. Use `bukkitBuild` / `bukkitClean` and `fabricBuild` / `fabricClean` for individual platforms. In IDEA, the root run configurations contain only `WorldSafe [build]` / `WorldSafe [clean]`. The sibling `bukkit`, `fabric` and `shared` project nodes expose their own tasks; expand `bukkit` or `fabric` → `Tasks` → `build` to run that platform’s `build` / `clean`. The Fabric node uses `fabric/platform.gradle` to coordinate the independent build without configuring game runtimes during project import. The corresponding CLI commands are `./gradlew :bukkit:build` / `:bukkit:clean` and `./gradlew :fabric:build` / `:fabric:clean`.
-
-Pushing a change to `version` in root `gradle.properties` on `master` triggers release checks. Changes to other properties with the same version do not publish; the Maven-to-Gradle migration compares against the old POM version without requiring Maven.
-The Fabric version lock fixes game releases, mappings, Java targets, and build tools. Native modules have exact game dependencies and remain inside one universal JAR; external behavior test drivers are excluded. See [Fabric build and acceptance commands](fabric/README.md). Compilation and startup are reported separately from native behavior acceptance. Release uses the same JAR hash covered by code verification. Full in-game tests are optional and are not the acceptance gate for this migration.
 
 ## Commands and Permissions
 

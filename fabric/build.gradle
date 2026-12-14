@@ -7,6 +7,7 @@ plugins {
     id 'net.fabricmc.fabric-loom' version '1.17.21' apply false
 }
 
+apply from: 'clean.gradle'
 apply from: file('../gradle/project-version.gradle')
 group = 'me.lele.worldSafe'
 def lock = gradle.ext.fabricLock

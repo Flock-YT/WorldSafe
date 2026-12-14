@@ -15,10 +15,10 @@ public class GhastExplosionProtectionListener extends WorldScopedFeature {
                 super(worlds);
         }
 
-	@EventHandler(priority = EventPriority.HIGHEST)
-	public void onFireballExplode(EntityExplodeEvent e) {
-		if (!(e.getEntity() instanceof Fireball))
-			return;
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onFireballExplode(EntityExplodeEvent e) {
+        if (!(e.getEntity() instanceof Fireball))
+            return;
                 Fireball ent = (Fireball) e.getEntity();
                 if (!isWorldEnabled(getWorld(ent)))
                         return;

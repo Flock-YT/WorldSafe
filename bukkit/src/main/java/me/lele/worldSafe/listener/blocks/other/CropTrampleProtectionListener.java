@@ -15,12 +15,12 @@ public class CropTrampleProtectionListener extends WorldScopedFeature {
                 super(worlds);
         }
 
-	@EventHandler(priority = EventPriority.HIGHEST)
-	public void onBlockChangeByEntity(EntityChangeBlockEvent e) {
-		Block b = e.getBlock();
-		// 判断是否为耕地
-		if (!MaterialMatcher.matches(b, "SOIL", "FARMLAND"))
-			return;
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onBlockChangeByEntity(EntityChangeBlockEvent e) {
+        Block b = e.getBlock();
+        // 判断是否为耕地
+        if (!MaterialMatcher.matches(b, "SOIL", "FARMLAND"))
+            return;
                 // 检测是否为踩踏
                 if (!MaterialMatcher.matches(e.getTo(), "DIRT", "GRASS", "GRASS_BLOCK"))
                         return;

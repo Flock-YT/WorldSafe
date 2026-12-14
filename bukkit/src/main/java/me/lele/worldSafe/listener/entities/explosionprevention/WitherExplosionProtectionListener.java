@@ -17,8 +17,8 @@ public class WitherExplosionProtectionListener extends WorldScopedFeature {
                 super(worlds);
         }
 
-	@EventHandler(priority = EventPriority.HIGHEST)
-	void onWitherDestroyBlock(EntityChangeBlockEvent e) {
+    @EventHandler(priority = EventPriority.HIGHEST)
+    void onWitherDestroyBlock(EntityChangeBlockEvent e) {
                 // 判断是否为凋零/凋零头
                 if (e.getEntityType() != EntityType.WITHER && e.getEntityType() != EntityType.WITHER_SKULL)
                         return;

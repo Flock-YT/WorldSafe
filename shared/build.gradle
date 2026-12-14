@@ -14,7 +14,6 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
 }
-tasks.named('test') { useJUnitPlatform() }
 
 // The same project is consumed by independent builds; never share their outputs.
 if (rootProject.name == 'WorldSafe-Fabric') {
@@ -36,3 +35,13 @@ tasks.register('verifyPlatformIsolation') {
     }
 }
 tasks.named('check') { dependsOn('verifyPlatformIsolation') }
+
+tasks.named('test') {
+    useJUnitPlatform()
+    def repo = projectDir.parentFile
+    inputs.files(new File(repo, 'README.md'), new File(repo, 'README_CN.md'))
+    inputs.files(fileTree(repo) {
+        include 'shared/src/**/*.java', 'bukkit/src/**/*.java', 'fabric/bootstrap/src/**/*.java',
+                'fabric/driver/common/src/**/*.java', 'fabric/runtime/common/src/**/*.java'
+    })
+}

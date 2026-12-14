@@ -14,8 +14,8 @@ public class TNTExplosionProtectionListener extends WorldScopedFeature {
                 super(worlds);
         }
 
-	@EventHandler(priority = EventPriority.HIGHEST)
-	void onTNTExplode(EntityExplodeEvent e) {
+    @EventHandler(priority = EventPriority.HIGHEST)
+    void onTNTExplode(EntityExplodeEvent e) {
                 if (!EntityTypeMatcher.matches(e.getEntity(), "PRIMED_TNT", "TNT", "MINECART_TNT", "TNT_MINECART"))
                         return;
                 if (!isWorldEnabled(getWorld(e.getEntity())))

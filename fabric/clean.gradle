@@ -1,0 +1,16 @@
+// Both the root lifecycle project and the independent build own this directory.
+def discardProbes = providers.gradleProperty('discardFabricProbes').orElse('false')
+def output = layout.buildDirectory
+tasks.named('clean') {
+    description = 'Clean Fabric outputs. Use -PdiscardFabricProbes=true to also delete probe worlds and reports.'
+    doFirst {
+        if (discardProbes.get() != 'true') {
+            for (String kind in ['runs', 'reports']) {
+                File directory = output.dir("architecture-${kind}").get().asFile
+                if (directory.exists() && directory.list()?.length != 0) {
+                    throw new GradleException("Preserving ${directory}. Move it first or use -PdiscardFabricProbes=true to delete probe data.")
+                }
+            }
+        }
+    }
+}

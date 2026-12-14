@@ -12,6 +12,4 @@ tasks.named('check') {
 tasks.named('build') {
     description = 'Build, test and verify Fabric only (requires JDK 25).'
 }
-tasks.named('clean') {
-    description = 'Clean Fabric outputs, including test worlds (no JDK 25 required).'
-}
+apply from: 'clean.gradle'

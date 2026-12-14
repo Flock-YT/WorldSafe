@@ -14,8 +14,8 @@ public class EnderManBlockPickupProtectionListener extends WorldScopedFeature {
                 super(worlds);
         }
 
-	@EventHandler(priority = EventPriority.HIGHEST)
-	public void onEnderManBlockPickup(EntityChangeBlockEvent event) {
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onEnderManBlockPickup(EntityChangeBlockEvent event) {
                 // 检查是否是末影人
                 if (event.getEntityType() == EntityType.ENDERMAN) {
                         // 获取事件触发的世界

@@ -14,8 +14,8 @@ public class EnderDragonBlockDestructionProtectionListener extends WorldScopedFe
                 super(worlds);
         }
 
-	@EventHandler(priority = EventPriority.HIGHEST)
-	public void onEnderDragonDestroyBlock(EntityExplodeEvent e) {
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onEnderDragonDestroyBlock(EntityExplodeEvent e) {
                 if (e.getEntityType() != EntityType.ENDER_DRAGON)
                         return;
                 if (!isWorldEnabled(e.getLocation()))

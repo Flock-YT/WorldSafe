@@ -16,8 +16,8 @@ public class TNTExplosionCancelListener extends WorldScopedFeature {
                 super(worlds);
         }
 
-	@EventHandler(priority = EventPriority.HIGHEST)
-	public void onTNTExplode(EntityExplodeEvent e) {
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onTNTExplode(EntityExplodeEvent e) {
                 if (!isTnt(e.getEntity()))
                         return;
                 if (!isWorldEnabled(getWorld(e.getEntity())))

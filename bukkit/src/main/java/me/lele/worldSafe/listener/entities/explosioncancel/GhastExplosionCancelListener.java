@@ -18,8 +18,8 @@ public class GhastExplosionCancelListener extends WorldScopedFeature {
                 super(worlds);
         }
 
-	@EventHandler(priority = EventPriority.HIGHEST)
-	public void onFireballExplode(EntityExplodeEvent e) {
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onFireballExplode(EntityExplodeEvent e) {
                 if (!(e.getEntity() instanceof Fireball))
                         return;
                 Fireball ent = (Fireball) e.getEntity();
@@ -39,8 +39,8 @@ public class GhastExplosionCancelListener extends WorldScopedFeature {
                 }
         }
 
-	@EventHandler(priority = EventPriority.HIGHEST)
-	public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
                 if (!(e.getDamager() instanceof Fireball))
                         return;
                 Fireball ent = (Fireball) e.getDamager();
