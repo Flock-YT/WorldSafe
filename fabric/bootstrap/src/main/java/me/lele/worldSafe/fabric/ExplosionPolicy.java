@@ -2,6 +2,8 @@ package me.lele.worldSafe.fabric;
 
 import me.lele.worldSafe.core.ProtectionPolicy;
 import me.lele.worldSafe.core.ProtectionPolicy.ExplosionAction;
+import java.util.ArrayList;
+import java.util.List;
 
 public final class ExplosionPolicy {
     private static final ThreadLocal<String> BLOCK_SOURCE = new ThreadLocal<String>();
@@ -57,6 +59,22 @@ public final class ExplosionPolicy {
             cancel = "respawnAnchorExplosionCancel"; protect = "respawnAnchorExplosionPrevention";
         }
         return policy.explosion(cancel, protect, access.dimension(world));
+    }
+
+    // Exclude decorations before both damage and knockback, without modifying the world's list.
+    public static <T> List<T> explosionTargets(Object world, Object source, List<T> targets) {
+        NativeAccess access = FabricServices.nativeAccess();
+        if (!"minecraft:creeper".equals(access.entityType(source))
+                || !FabricServices.enabled("creeperExplosionProtection", world)) {
+            return targets;
+        }
+        List<T> filtered = new ArrayList<T>(targets);
+        filtered.removeIf(target -> {
+            String type = access.entityType(target);
+            return "minecraft:item_frame".equals(type) || "minecraft:glow_item_frame".equals(type)
+                    || "minecraft:painting".equals(type);
+        });
+        return filtered;
     }
 
     public static boolean protectWindChargeBlock(Object world, Object entity, Object position) {

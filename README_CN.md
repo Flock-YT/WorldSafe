@@ -117,7 +117,7 @@ Fabric 的平台最低版本始终为 1.14，即使某项功能的原始最低�
 
 - **`bedExplosionProtection`** - 保护普通床爆炸周围的方块，但保留爆炸伤害。稻草床不会爆炸，因此不属于此功能的处理范围。
 - **`tntExplosionProtection`** - 禁止 TNT 和 TNT 矿车爆炸破坏方块。
-- **`creeperExplosionProtection`** - 禁止苦力怕爆炸破坏方块。
+- **`creeperExplosionProtection`** - 保护方块、画、普通和发光物品展示框及框内物品，保留苦力怕爆炸对玩家和生物的伤害与击退。Bukkit 端仅在服务端的破坏或伤害事件能识别出苦力怕时保护这些装饰实体。
 - **`endCrystalExplosionPrevention`** - 禁止末地水晶爆炸破坏方块。
 - **`ghastExplosionProtection`** - 禁止恶魂火球破坏方块，但保留火球伤害。
 - **`witherExplosionProtection`** - 禁止凋零和凋零头颅破坏方块。

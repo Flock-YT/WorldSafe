@@ -117,7 +117,7 @@ For Fabric, the platform baseline remains 1.14 even where the feature’s origin
 
 - **`bedExplosionProtection`** - Protect blocks around standard bed explosions while retaining explosion damage. Straw beds are not included because they do not explode.
 - **`tntExplosionProtection`** - Prevent TNT and TNT minecart explosions from destroying blocks.
-- **`creeperExplosionProtection`** - Prevent creeper explosions from destroying blocks.
+- **`creeperExplosionProtection`** - Protect blocks, paintings, regular and glow item frames, and their contents from creeper explosions. Players and mobs still take damage and knockback. On Bukkit, protecting decorations requires the server to identify the creeper in the break or damage event.
 - **`endCrystalExplosionPrevention`** - Prevent end crystal explosions from destroying blocks.
 - **`ghastExplosionProtection`** - Prevent ghast fireballs from destroying blocks while keeping damage.
 - **`witherExplosionProtection`** - Prevent withers and wither skulls from destroying blocks.

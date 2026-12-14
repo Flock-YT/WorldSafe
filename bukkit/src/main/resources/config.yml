@@ -6,14 +6,14 @@ enabled-bstats: true
 
 # Configure only the features you need, leave out the ones you don't need.
 # 你需要什么功能就配置什么，用不到的功能就直接不配置就行
-# For example, the configuration below means Creeper explosions do not destroy blocks, and it applies to the worlds listed below.
-# 例如下面这个配置就代表苦力怕爆炸不破坏方块，然后下面是生效的世界。
+# For example, the configuration below means creeper explosions spare blocks, paintings, item frames and their contents in the listed worlds.
+# 例如下面的配置保护所列世界中的方块、画、普通和发光物品展示框及框内物品，防止苦力怕爆炸破坏它们。
 # To add more features, continue configuring as shown in the second example below.
 # 要继续添加功能就继续配置就行，就像下面第二个配置一样，一直叠下去就好
 # You can view the supported features here: https://github.com/Flock-YT/WorldSafe#feature-availability
 # 可以在这里查看支持的功能: https://github.com/Flock-YT/WorldSafe/blob/master/README_CN.md#功能版本表
 
-# Creeper Explosion Protection / 苦力怕爆炸不破坏方块
+# Creeper Explosion Protection / 苦力怕爆炸保护
 creeperExplosionProtection:
   - world
   - world_nether

@@ -3,10 +3,31 @@ package me.lele.worldSafe.fabric;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import java.util.List;
 import static me.lele.worldSafe.core.ProtectionPolicy.ExplosionAction.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ExplosionPolicyTest extends FabricTestSupport {
+    @Test void creeperExplosionSkipsOnlyFramesAndPaintingsInProtectedDimensions() throws Exception {
+        configure("creeperExplosionProtection", "tntExplosionProtection");
+        Entity creeper = entity("creeper");
+        Entity player = entity("player"), pig = entity("pig"), stand = entity("armor_stand");
+        List<Entity> targets = List.of(entity("painting"), player, entity("item_frame"), pig,
+                entity("glow_item_frame"), stand);
+        assertEquals(List.of(player, pig, stand), ExplosionPolicy.explosionTargets(overworld, creeper, targets));
+        assertSame(targets, ExplosionPolicy.explosionTargets(nether, creeper, targets));
+        assertSame(targets, ExplosionPolicy.explosionTargets(overworld, entity("tnt"), targets));
+        assertSame(targets, ExplosionPolicy.explosionTargets(overworld, null, targets));
+
+        Source console = new Source(server, true);
+        write("enabled: [\n");
+        assertEquals(0, FabricServices.command(console, true));
+        assertEquals(List.of(player, pig, stand), ExplosionPolicy.explosionTargets(overworld, creeper, targets));
+        write("enabled: true\nenabled-bstats: false\n");
+        assertEquals(1, FabricServices.command(console, true));
+        assertSame(targets, ExplosionPolicy.explosionTargets(overworld, creeper, targets));
+    }
+
     @ParameterizedTest
     @CsvSource({
         "tnt,tntExplosionCancel,tntExplosionProtection",

@@ -38,7 +38,8 @@ class WorldSafeNativeSources {
                     if (entry.name.endsWith('.class') && entry.name.startsWith('net/minecraft/')) {
                         ClassNode node = new ClassNode()
                         int flags = ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES
-                        if (!['LivingEntity', 'World', 'ServerWorld', 'Level', 'ServerLevel'].any {
+                        if (!['LivingEntity', 'World', 'ServerWorld', 'Level', 'ServerLevel',
+                                'Explosion', 'ExplosionImpl', 'ServerExplosion'].any {
                             entry.name.endsWith('/' + it + '.class')
                         }) { flags |= ClassReader.SKIP_CODE }
                         new ClassReader(jar.getInputStream(entry)).accept(node, flags)
@@ -240,6 +241,20 @@ public final class NativeAccessImpl implements NativeAccess {
         String w = level.name, e = actor.name
         String body = "@Shadow @Final private ${javaType(Type.getType(level.desc))} ${w};\n@Shadow @Final private ${entity} ${e};\n"
         def collect = classes[explosion].methods.find { it.name == 'collectBlocksAndDamageEntities' }
+        def damage = collect ?: method(explosion, ['damageEntities', 'hurtEntities'])
+        def queries = damage.instructions.findAll { call ->
+            call instanceof MethodInsnNode && [world, serverWorld].contains(call.owner.replace('/', '.')) &&
+                    Type.getReturnType(call.desc).className == 'java.util.List' &&
+                    Type.getArgumentTypes(call.desc).any { it.className == entity }
+        }
+        if (queries.size() != 1) { throw new GradleException("${spec.minecraft}: expected one explosion entity query") }
+        def query = queries.first()
+        body += """
+ @WrapOperation(method="${selector(damage)}", at=@At(value="INVOKE", target="L${query.owner};${query.name}${query.desc}"))
+ private List<${entity}> worldsafe_targets(${query.owner.replace('/', '.')} receiver, ${arguments(query)}, Operation<List<${entity}>> original) {
+  return ExplosionPolicy.explosionTargets(${w}, ${e}, original.call(receiver, ${values(query)}));
+ }
+"""
         if (collect != null) {
             def blocks = fields.find { it.name == 'affectedBlocks' }
             if (blocks == null) { throw new GradleException("${spec.minecraft}: legacy explosion block list missing") }
