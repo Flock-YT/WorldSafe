@@ -14,7 +14,7 @@ Keep the leading `:` in `:check` for a quick local check. The unqualified `check
 
 Find `WorldSafe-bukkit-<version>.jar` and `WorldSafe-fabric-<version>.jar` in `build/libs/`. A single-platform build leaves the other platform's current-version JAR in place. Rebuild both after changing shared code.
 
-Use `bukkitClean` or `fabricClean` for a single platform. Fabric cleanup stops if probe worlds or reports are present. Move them first, or pass `-PdiscardFabricProbes=true` to delete them intentionally.
+Use `bukkitClean` or `fabricClean` for a single platform. Fabric cleanup keeps probe worlds and reports by default. Pass `-PdiscardFabricProbes=true` to delete them intentionally.
 
 ## Compatibility and releases
 
