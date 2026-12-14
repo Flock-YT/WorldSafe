@@ -49,7 +49,7 @@ abstract class FabricTestSupport {
         metadata = mock(ModMetadata.class);
         ModContainer minecraft = mock(ModContainer.class);
         when(minecraft.getMetadata()).thenReturn(metadata);
-        when(metadata.getVersion()).thenReturn(Version.parse("26.3"));
+        when(metadata.getVersion()).thenReturn(Version.parse("26.4"));
         when(loader.getConfigDir()).thenReturn(directory);
         when(loader.getModContainer("minecraft")).thenReturn(Optional.of(minecraft));
         mockedLoader = mockStatic(FabricLoader.class);

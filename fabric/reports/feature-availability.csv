@@ -23,6 +23,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.14,8,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.14,8,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.14,8,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.14,8,turtleEggTrampleProtection,1.13,APPLICABLE
 1.14,8,phantomDamagePrevention,1.13,APPLICABLE
 1.14,8,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.14,8,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -35,6 +36,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.14,8,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.14,8,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.14,8,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.14,8,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.14,8,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.14.1,8,bedExplosionCancel,1.8.8,APPLICABLE
 1.14.1,8,tntExplosionCancel,1.8.8,APPLICABLE
 1.14.1,8,bedExplosionProtection,1.8.8,APPLICABLE
@@ -59,6 +62,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.14.1,8,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.14.1,8,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.14.1,8,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.14.1,8,turtleEggTrampleProtection,1.13,APPLICABLE
 1.14.1,8,phantomDamagePrevention,1.13,APPLICABLE
 1.14.1,8,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.14.1,8,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -71,6 +75,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.14.1,8,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.14.1,8,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.14.1,8,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.14.1,8,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.14.1,8,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.14.2,8,bedExplosionCancel,1.8.8,APPLICABLE
 1.14.2,8,tntExplosionCancel,1.8.8,APPLICABLE
 1.14.2,8,bedExplosionProtection,1.8.8,APPLICABLE
@@ -95,6 +101,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.14.2,8,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.14.2,8,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.14.2,8,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.14.2,8,turtleEggTrampleProtection,1.13,APPLICABLE
 1.14.2,8,phantomDamagePrevention,1.13,APPLICABLE
 1.14.2,8,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.14.2,8,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -107,6 +114,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.14.2,8,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.14.2,8,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.14.2,8,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.14.2,8,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.14.2,8,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.14.3,8,bedExplosionCancel,1.8.8,APPLICABLE
 1.14.3,8,tntExplosionCancel,1.8.8,APPLICABLE
 1.14.3,8,bedExplosionProtection,1.8.8,APPLICABLE
@@ -131,6 +140,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.14.3,8,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.14.3,8,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.14.3,8,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.14.3,8,turtleEggTrampleProtection,1.13,APPLICABLE
 1.14.3,8,phantomDamagePrevention,1.13,APPLICABLE
 1.14.3,8,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.14.3,8,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -143,6 +153,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.14.3,8,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.14.3,8,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.14.3,8,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.14.3,8,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.14.3,8,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.14.4,8,bedExplosionCancel,1.8.8,APPLICABLE
 1.14.4,8,tntExplosionCancel,1.8.8,APPLICABLE
 1.14.4,8,bedExplosionProtection,1.8.8,APPLICABLE
@@ -167,6 +179,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.14.4,8,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.14.4,8,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.14.4,8,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.14.4,8,turtleEggTrampleProtection,1.13,APPLICABLE
 1.14.4,8,phantomDamagePrevention,1.13,APPLICABLE
 1.14.4,8,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.14.4,8,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -179,6 +192,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.14.4,8,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.14.4,8,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.14.4,8,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.14.4,8,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.14.4,8,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.15,8,bedExplosionCancel,1.8.8,APPLICABLE
 1.15,8,tntExplosionCancel,1.8.8,APPLICABLE
 1.15,8,bedExplosionProtection,1.8.8,APPLICABLE
@@ -203,6 +218,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.15,8,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.15,8,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.15,8,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.15,8,turtleEggTrampleProtection,1.13,APPLICABLE
 1.15,8,phantomDamagePrevention,1.13,APPLICABLE
 1.15,8,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.15,8,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -215,6 +231,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.15,8,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.15,8,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.15,8,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.15,8,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.15,8,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.15.1,8,bedExplosionCancel,1.8.8,APPLICABLE
 1.15.1,8,tntExplosionCancel,1.8.8,APPLICABLE
 1.15.1,8,bedExplosionProtection,1.8.8,APPLICABLE
@@ -239,6 +257,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.15.1,8,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.15.1,8,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.15.1,8,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.15.1,8,turtleEggTrampleProtection,1.13,APPLICABLE
 1.15.1,8,phantomDamagePrevention,1.13,APPLICABLE
 1.15.1,8,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.15.1,8,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -251,6 +270,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.15.1,8,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.15.1,8,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.15.1,8,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.15.1,8,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.15.1,8,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.15.2,8,bedExplosionCancel,1.8.8,APPLICABLE
 1.15.2,8,tntExplosionCancel,1.8.8,APPLICABLE
 1.15.2,8,bedExplosionProtection,1.8.8,APPLICABLE
@@ -275,6 +296,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.15.2,8,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.15.2,8,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.15.2,8,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.15.2,8,turtleEggTrampleProtection,1.13,APPLICABLE
 1.15.2,8,phantomDamagePrevention,1.13,APPLICABLE
 1.15.2,8,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.15.2,8,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -287,6 +309,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.15.2,8,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.15.2,8,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.15.2,8,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.15.2,8,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.15.2,8,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.16,8,bedExplosionCancel,1.8.8,APPLICABLE
 1.16,8,tntExplosionCancel,1.8.8,APPLICABLE
 1.16,8,bedExplosionProtection,1.8.8,APPLICABLE
@@ -311,6 +335,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.16,8,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.16,8,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.16,8,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.16,8,turtleEggTrampleProtection,1.13,APPLICABLE
 1.16,8,phantomDamagePrevention,1.13,APPLICABLE
 1.16,8,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.16,8,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -323,6 +348,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.16,8,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.16,8,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.16,8,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.16,8,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.16,8,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.16.1,8,bedExplosionCancel,1.8.8,APPLICABLE
 1.16.1,8,tntExplosionCancel,1.8.8,APPLICABLE
 1.16.1,8,bedExplosionProtection,1.8.8,APPLICABLE
@@ -347,6 +374,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.16.1,8,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.16.1,8,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.16.1,8,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.16.1,8,turtleEggTrampleProtection,1.13,APPLICABLE
 1.16.1,8,phantomDamagePrevention,1.13,APPLICABLE
 1.16.1,8,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.16.1,8,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -359,6 +387,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.16.1,8,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.16.1,8,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.16.1,8,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.16.1,8,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.16.1,8,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.16.2,8,bedExplosionCancel,1.8.8,APPLICABLE
 1.16.2,8,tntExplosionCancel,1.8.8,APPLICABLE
 1.16.2,8,bedExplosionProtection,1.8.8,APPLICABLE
@@ -383,6 +413,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.16.2,8,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.16.2,8,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.16.2,8,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.16.2,8,turtleEggTrampleProtection,1.13,APPLICABLE
 1.16.2,8,phantomDamagePrevention,1.13,APPLICABLE
 1.16.2,8,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.16.2,8,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -395,6 +426,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.16.2,8,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.16.2,8,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.16.2,8,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.16.2,8,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.16.2,8,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.16.3,8,bedExplosionCancel,1.8.8,APPLICABLE
 1.16.3,8,tntExplosionCancel,1.8.8,APPLICABLE
 1.16.3,8,bedExplosionProtection,1.8.8,APPLICABLE
@@ -419,6 +452,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.16.3,8,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.16.3,8,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.16.3,8,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.16.3,8,turtleEggTrampleProtection,1.13,APPLICABLE
 1.16.3,8,phantomDamagePrevention,1.13,APPLICABLE
 1.16.3,8,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.16.3,8,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -431,6 +465,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.16.3,8,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.16.3,8,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.16.3,8,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.16.3,8,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.16.3,8,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.16.4,8,bedExplosionCancel,1.8.8,APPLICABLE
 1.16.4,8,tntExplosionCancel,1.8.8,APPLICABLE
 1.16.4,8,bedExplosionProtection,1.8.8,APPLICABLE
@@ -455,6 +491,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.16.4,8,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.16.4,8,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.16.4,8,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.16.4,8,turtleEggTrampleProtection,1.13,APPLICABLE
 1.16.4,8,phantomDamagePrevention,1.13,APPLICABLE
 1.16.4,8,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.16.4,8,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -467,6 +504,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.16.4,8,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.16.4,8,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.16.4,8,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.16.4,8,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.16.4,8,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.16.5,8,bedExplosionCancel,1.8.8,APPLICABLE
 1.16.5,8,tntExplosionCancel,1.8.8,APPLICABLE
 1.16.5,8,bedExplosionProtection,1.8.8,APPLICABLE
@@ -491,6 +530,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.16.5,8,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.16.5,8,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.16.5,8,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.16.5,8,turtleEggTrampleProtection,1.13,APPLICABLE
 1.16.5,8,phantomDamagePrevention,1.13,APPLICABLE
 1.16.5,8,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.16.5,8,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -503,6 +543,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.16.5,8,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.16.5,8,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.16.5,8,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.16.5,8,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.16.5,8,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.17,16,bedExplosionCancel,1.8.8,APPLICABLE
 1.17,16,tntExplosionCancel,1.8.8,APPLICABLE
 1.17,16,bedExplosionProtection,1.8.8,APPLICABLE
@@ -527,6 +569,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.17,16,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.17,16,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.17,16,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.17,16,turtleEggTrampleProtection,1.13,APPLICABLE
 1.17,16,phantomDamagePrevention,1.13,APPLICABLE
 1.17,16,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.17,16,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -539,6 +582,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.17,16,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.17,16,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.17,16,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.17,16,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.17,16,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.17.1,16,bedExplosionCancel,1.8.8,APPLICABLE
 1.17.1,16,tntExplosionCancel,1.8.8,APPLICABLE
 1.17.1,16,bedExplosionProtection,1.8.8,APPLICABLE
@@ -563,6 +608,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.17.1,16,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.17.1,16,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.17.1,16,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.17.1,16,turtleEggTrampleProtection,1.13,APPLICABLE
 1.17.1,16,phantomDamagePrevention,1.13,APPLICABLE
 1.17.1,16,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.17.1,16,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -575,6 +621,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.17.1,16,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.17.1,16,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.17.1,16,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.17.1,16,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.17.1,16,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.18,17,bedExplosionCancel,1.8.8,APPLICABLE
 1.18,17,tntExplosionCancel,1.8.8,APPLICABLE
 1.18,17,bedExplosionProtection,1.8.8,APPLICABLE
@@ -599,6 +647,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.18,17,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.18,17,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.18,17,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.18,17,turtleEggTrampleProtection,1.13,APPLICABLE
 1.18,17,phantomDamagePrevention,1.13,APPLICABLE
 1.18,17,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.18,17,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -611,6 +660,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.18,17,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.18,17,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.18,17,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.18,17,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.18,17,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.18.1,17,bedExplosionCancel,1.8.8,APPLICABLE
 1.18.1,17,tntExplosionCancel,1.8.8,APPLICABLE
 1.18.1,17,bedExplosionProtection,1.8.8,APPLICABLE
@@ -635,6 +686,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.18.1,17,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.18.1,17,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.18.1,17,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.18.1,17,turtleEggTrampleProtection,1.13,APPLICABLE
 1.18.1,17,phantomDamagePrevention,1.13,APPLICABLE
 1.18.1,17,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.18.1,17,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -647,6 +699,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.18.1,17,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.18.1,17,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.18.1,17,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.18.1,17,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.18.1,17,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.18.2,17,bedExplosionCancel,1.8.8,APPLICABLE
 1.18.2,17,tntExplosionCancel,1.8.8,APPLICABLE
 1.18.2,17,bedExplosionProtection,1.8.8,APPLICABLE
@@ -671,6 +725,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.18.2,17,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.18.2,17,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.18.2,17,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.18.2,17,turtleEggTrampleProtection,1.13,APPLICABLE
 1.18.2,17,phantomDamagePrevention,1.13,APPLICABLE
 1.18.2,17,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.18.2,17,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -683,6 +738,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.18.2,17,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.18.2,17,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.18.2,17,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.18.2,17,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.18.2,17,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.19,17,bedExplosionCancel,1.8.8,APPLICABLE
 1.19,17,tntExplosionCancel,1.8.8,APPLICABLE
 1.19,17,bedExplosionProtection,1.8.8,APPLICABLE
@@ -707,6 +764,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.19,17,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.19,17,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.19,17,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.19,17,turtleEggTrampleProtection,1.13,APPLICABLE
 1.19,17,phantomDamagePrevention,1.13,APPLICABLE
 1.19,17,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.19,17,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -719,6 +777,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.19,17,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.19,17,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.19,17,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.19,17,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.19,17,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.19.1,17,bedExplosionCancel,1.8.8,APPLICABLE
 1.19.1,17,tntExplosionCancel,1.8.8,APPLICABLE
 1.19.1,17,bedExplosionProtection,1.8.8,APPLICABLE
@@ -743,6 +803,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.19.1,17,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.19.1,17,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.19.1,17,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.19.1,17,turtleEggTrampleProtection,1.13,APPLICABLE
 1.19.1,17,phantomDamagePrevention,1.13,APPLICABLE
 1.19.1,17,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.19.1,17,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -755,6 +816,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.19.1,17,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.19.1,17,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.19.1,17,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.19.1,17,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.19.1,17,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.19.2,17,bedExplosionCancel,1.8.8,APPLICABLE
 1.19.2,17,tntExplosionCancel,1.8.8,APPLICABLE
 1.19.2,17,bedExplosionProtection,1.8.8,APPLICABLE
@@ -779,6 +842,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.19.2,17,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.19.2,17,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.19.2,17,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.19.2,17,turtleEggTrampleProtection,1.13,APPLICABLE
 1.19.2,17,phantomDamagePrevention,1.13,APPLICABLE
 1.19.2,17,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.19.2,17,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -791,6 +855,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.19.2,17,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.19.2,17,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.19.2,17,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.19.2,17,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.19.2,17,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.19.3,17,bedExplosionCancel,1.8.8,APPLICABLE
 1.19.3,17,tntExplosionCancel,1.8.8,APPLICABLE
 1.19.3,17,bedExplosionProtection,1.8.8,APPLICABLE
@@ -815,6 +881,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.19.3,17,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.19.3,17,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.19.3,17,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.19.3,17,turtleEggTrampleProtection,1.13,APPLICABLE
 1.19.3,17,phantomDamagePrevention,1.13,APPLICABLE
 1.19.3,17,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.19.3,17,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -827,6 +894,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.19.3,17,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.19.3,17,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.19.3,17,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.19.3,17,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.19.3,17,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.19.4,17,bedExplosionCancel,1.8.8,APPLICABLE
 1.19.4,17,tntExplosionCancel,1.8.8,APPLICABLE
 1.19.4,17,bedExplosionProtection,1.8.8,APPLICABLE
@@ -851,6 +920,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.19.4,17,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.19.4,17,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.19.4,17,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.19.4,17,turtleEggTrampleProtection,1.13,APPLICABLE
 1.19.4,17,phantomDamagePrevention,1.13,APPLICABLE
 1.19.4,17,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.19.4,17,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -863,6 +933,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.19.4,17,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.19.4,17,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.19.4,17,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.19.4,17,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.19.4,17,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.20,17,bedExplosionCancel,1.8.8,APPLICABLE
 1.20,17,tntExplosionCancel,1.8.8,APPLICABLE
 1.20,17,bedExplosionProtection,1.8.8,APPLICABLE
@@ -887,6 +959,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.20,17,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.20,17,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.20,17,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.20,17,turtleEggTrampleProtection,1.13,APPLICABLE
 1.20,17,phantomDamagePrevention,1.13,APPLICABLE
 1.20,17,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.20,17,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -899,6 +972,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.20,17,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.20,17,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.20,17,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.20,17,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.20,17,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.20.1,17,bedExplosionCancel,1.8.8,APPLICABLE
 1.20.1,17,tntExplosionCancel,1.8.8,APPLICABLE
 1.20.1,17,bedExplosionProtection,1.8.8,APPLICABLE
@@ -923,6 +998,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.20.1,17,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.20.1,17,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.20.1,17,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.20.1,17,turtleEggTrampleProtection,1.13,APPLICABLE
 1.20.1,17,phantomDamagePrevention,1.13,APPLICABLE
 1.20.1,17,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.20.1,17,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -935,6 +1011,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.20.1,17,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.20.1,17,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.20.1,17,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.20.1,17,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.20.1,17,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.20.2,17,bedExplosionCancel,1.8.8,APPLICABLE
 1.20.2,17,tntExplosionCancel,1.8.8,APPLICABLE
 1.20.2,17,bedExplosionProtection,1.8.8,APPLICABLE
@@ -959,6 +1037,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.20.2,17,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.20.2,17,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.20.2,17,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.20.2,17,turtleEggTrampleProtection,1.13,APPLICABLE
 1.20.2,17,phantomDamagePrevention,1.13,APPLICABLE
 1.20.2,17,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.20.2,17,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -971,6 +1050,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.20.2,17,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.20.2,17,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.20.2,17,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.20.2,17,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.20.2,17,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.20.3,17,bedExplosionCancel,1.8.8,APPLICABLE
 1.20.3,17,tntExplosionCancel,1.8.8,APPLICABLE
 1.20.3,17,bedExplosionProtection,1.8.8,APPLICABLE
@@ -995,6 +1076,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.20.3,17,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.20.3,17,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.20.3,17,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.20.3,17,turtleEggTrampleProtection,1.13,APPLICABLE
 1.20.3,17,phantomDamagePrevention,1.13,APPLICABLE
 1.20.3,17,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.20.3,17,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1007,6 +1089,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.20.3,17,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.20.3,17,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.20.3,17,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.20.3,17,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.20.3,17,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.20.4,17,bedExplosionCancel,1.8.8,APPLICABLE
 1.20.4,17,tntExplosionCancel,1.8.8,APPLICABLE
 1.20.4,17,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1031,6 +1115,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.20.4,17,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.20.4,17,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.20.4,17,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.20.4,17,turtleEggTrampleProtection,1.13,APPLICABLE
 1.20.4,17,phantomDamagePrevention,1.13,APPLICABLE
 1.20.4,17,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.20.4,17,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1043,6 +1128,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.20.4,17,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.20.4,17,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.20.4,17,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.20.4,17,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.20.4,17,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.20.5,21,bedExplosionCancel,1.8.8,APPLICABLE
 1.20.5,21,tntExplosionCancel,1.8.8,APPLICABLE
 1.20.5,21,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1067,6 +1154,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.20.5,21,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.20.5,21,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.20.5,21,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.20.5,21,turtleEggTrampleProtection,1.13,APPLICABLE
 1.20.5,21,phantomDamagePrevention,1.13,APPLICABLE
 1.20.5,21,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.20.5,21,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1079,6 +1167,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.20.5,21,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.20.5,21,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.20.5,21,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.20.5,21,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.20.5,21,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.20.6,21,bedExplosionCancel,1.8.8,APPLICABLE
 1.20.6,21,tntExplosionCancel,1.8.8,APPLICABLE
 1.20.6,21,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1103,6 +1193,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.20.6,21,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.20.6,21,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.20.6,21,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.20.6,21,turtleEggTrampleProtection,1.13,APPLICABLE
 1.20.6,21,phantomDamagePrevention,1.13,APPLICABLE
 1.20.6,21,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.20.6,21,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1115,6 +1206,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.20.6,21,weavingCobwebFormationPrevention,1.21,NOT_APPLICABLE
 1.20.6,21,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.20.6,21,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.20.6,21,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.20.6,21,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.21,21,bedExplosionCancel,1.8.8,APPLICABLE
 1.21,21,tntExplosionCancel,1.8.8,APPLICABLE
 1.21,21,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1139,6 +1232,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21,21,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.21,21,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.21,21,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.21,21,turtleEggTrampleProtection,1.13,APPLICABLE
 1.21,21,phantomDamagePrevention,1.13,APPLICABLE
 1.21,21,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.21,21,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1151,6 +1245,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21,21,weavingCobwebFormationPrevention,1.21,APPLICABLE
 1.21,21,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.21,21,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.21,21,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.21,21,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.21.1,21,bedExplosionCancel,1.8.8,APPLICABLE
 1.21.1,21,tntExplosionCancel,1.8.8,APPLICABLE
 1.21.1,21,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1175,6 +1271,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.1,21,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.21.1,21,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.21.1,21,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.21.1,21,turtleEggTrampleProtection,1.13,APPLICABLE
 1.21.1,21,phantomDamagePrevention,1.13,APPLICABLE
 1.21.1,21,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.21.1,21,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1187,6 +1284,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.1,21,weavingCobwebFormationPrevention,1.21,APPLICABLE
 1.21.1,21,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.21.1,21,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.21.1,21,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.21.1,21,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.21.2,21,bedExplosionCancel,1.8.8,APPLICABLE
 1.21.2,21,tntExplosionCancel,1.8.8,APPLICABLE
 1.21.2,21,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1211,6 +1310,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.2,21,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.21.2,21,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.21.2,21,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.21.2,21,turtleEggTrampleProtection,1.13,APPLICABLE
 1.21.2,21,phantomDamagePrevention,1.13,APPLICABLE
 1.21.2,21,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.21.2,21,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1223,6 +1323,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.2,21,weavingCobwebFormationPrevention,1.21,APPLICABLE
 1.21.2,21,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.21.2,21,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.21.2,21,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.21.2,21,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.21.3,21,bedExplosionCancel,1.8.8,APPLICABLE
 1.21.3,21,tntExplosionCancel,1.8.8,APPLICABLE
 1.21.3,21,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1247,6 +1349,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.3,21,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.21.3,21,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.21.3,21,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.21.3,21,turtleEggTrampleProtection,1.13,APPLICABLE
 1.21.3,21,phantomDamagePrevention,1.13,APPLICABLE
 1.21.3,21,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.21.3,21,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1259,6 +1362,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.3,21,weavingCobwebFormationPrevention,1.21,APPLICABLE
 1.21.3,21,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.21.3,21,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.21.3,21,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.21.3,21,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.21.4,21,bedExplosionCancel,1.8.8,APPLICABLE
 1.21.4,21,tntExplosionCancel,1.8.8,APPLICABLE
 1.21.4,21,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1283,6 +1388,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.4,21,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.21.4,21,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.21.4,21,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.21.4,21,turtleEggTrampleProtection,1.13,APPLICABLE
 1.21.4,21,phantomDamagePrevention,1.13,APPLICABLE
 1.21.4,21,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.21.4,21,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1295,6 +1401,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.4,21,weavingCobwebFormationPrevention,1.21,APPLICABLE
 1.21.4,21,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.21.4,21,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.21.4,21,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.21.4,21,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.21.5,21,bedExplosionCancel,1.8.8,APPLICABLE
 1.21.5,21,tntExplosionCancel,1.8.8,APPLICABLE
 1.21.5,21,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1319,6 +1427,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.5,21,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.21.5,21,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.21.5,21,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.21.5,21,turtleEggTrampleProtection,1.13,APPLICABLE
 1.21.5,21,phantomDamagePrevention,1.13,APPLICABLE
 1.21.5,21,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.21.5,21,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1331,6 +1440,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.5,21,weavingCobwebFormationPrevention,1.21,APPLICABLE
 1.21.5,21,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.21.5,21,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.21.5,21,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.21.5,21,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.21.6,21,bedExplosionCancel,1.8.8,APPLICABLE
 1.21.6,21,tntExplosionCancel,1.8.8,APPLICABLE
 1.21.6,21,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1355,6 +1466,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.6,21,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.21.6,21,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.21.6,21,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.21.6,21,turtleEggTrampleProtection,1.13,APPLICABLE
 1.21.6,21,phantomDamagePrevention,1.13,APPLICABLE
 1.21.6,21,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.21.6,21,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1367,6 +1479,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.6,21,weavingCobwebFormationPrevention,1.21,APPLICABLE
 1.21.6,21,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.21.6,21,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.21.6,21,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.21.6,21,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.21.7,21,bedExplosionCancel,1.8.8,APPLICABLE
 1.21.7,21,tntExplosionCancel,1.8.8,APPLICABLE
 1.21.7,21,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1391,6 +1505,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.7,21,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.21.7,21,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.21.7,21,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.21.7,21,turtleEggTrampleProtection,1.13,APPLICABLE
 1.21.7,21,phantomDamagePrevention,1.13,APPLICABLE
 1.21.7,21,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.21.7,21,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1403,6 +1518,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.7,21,weavingCobwebFormationPrevention,1.21,APPLICABLE
 1.21.7,21,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.21.7,21,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.21.7,21,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.21.7,21,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.21.8,21,bedExplosionCancel,1.8.8,APPLICABLE
 1.21.8,21,tntExplosionCancel,1.8.8,APPLICABLE
 1.21.8,21,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1427,6 +1544,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.8,21,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.21.8,21,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.21.8,21,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.21.8,21,turtleEggTrampleProtection,1.13,APPLICABLE
 1.21.8,21,phantomDamagePrevention,1.13,APPLICABLE
 1.21.8,21,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.21.8,21,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1439,6 +1557,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.8,21,weavingCobwebFormationPrevention,1.21,APPLICABLE
 1.21.8,21,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.21.8,21,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.21.8,21,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.21.8,21,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.21.9,21,bedExplosionCancel,1.8.8,APPLICABLE
 1.21.9,21,tntExplosionCancel,1.8.8,APPLICABLE
 1.21.9,21,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1463,6 +1583,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.9,21,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.21.9,21,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.21.9,21,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.21.9,21,turtleEggTrampleProtection,1.13,APPLICABLE
 1.21.9,21,phantomDamagePrevention,1.13,APPLICABLE
 1.21.9,21,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.21.9,21,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1475,6 +1596,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.9,21,weavingCobwebFormationPrevention,1.21,APPLICABLE
 1.21.9,21,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.21.9,21,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.21.9,21,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.21.9,21,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.21.10,21,bedExplosionCancel,1.8.8,APPLICABLE
 1.21.10,21,tntExplosionCancel,1.8.8,APPLICABLE
 1.21.10,21,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1499,6 +1622,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.10,21,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.21.10,21,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.21.10,21,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.21.10,21,turtleEggTrampleProtection,1.13,APPLICABLE
 1.21.10,21,phantomDamagePrevention,1.13,APPLICABLE
 1.21.10,21,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.21.10,21,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1511,6 +1635,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.10,21,weavingCobwebFormationPrevention,1.21,APPLICABLE
 1.21.10,21,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.21.10,21,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.21.10,21,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.21.10,21,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 1.21.11,21,bedExplosionCancel,1.8.8,APPLICABLE
 1.21.11,21,tntExplosionCancel,1.8.8,APPLICABLE
 1.21.11,21,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1535,6 +1661,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.11,21,villagerCropModificationProtection,1.8.8,APPLICABLE
 1.21.11,21,mobDoorBreakProtection,1.8.8,APPLICABLE
 1.21.11,21,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+1.21.11,21,turtleEggTrampleProtection,1.13,APPLICABLE
 1.21.11,21,phantomDamagePrevention,1.13,APPLICABLE
 1.21.11,21,ravagerBlockDestructionProtection,1.14,APPLICABLE
 1.21.11,21,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1547,6 +1674,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 1.21.11,21,weavingCobwebFormationPrevention,1.21,APPLICABLE
 1.21.11,21,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 1.21.11,21,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+1.21.11,21,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+1.21.11,21,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 26.1,25,bedExplosionCancel,1.8.8,APPLICABLE
 26.1,25,tntExplosionCancel,1.8.8,APPLICABLE
 26.1,25,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1571,6 +1700,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 26.1,25,villagerCropModificationProtection,1.8.8,APPLICABLE
 26.1,25,mobDoorBreakProtection,1.8.8,APPLICABLE
 26.1,25,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+26.1,25,turtleEggTrampleProtection,1.13,APPLICABLE
 26.1,25,phantomDamagePrevention,1.13,APPLICABLE
 26.1,25,ravagerBlockDestructionProtection,1.14,APPLICABLE
 26.1,25,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1583,6 +1713,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 26.1,25,weavingCobwebFormationPrevention,1.21,APPLICABLE
 26.1,25,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 26.1,25,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+26.1,25,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+26.1,25,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 26.1.1,25,bedExplosionCancel,1.8.8,APPLICABLE
 26.1.1,25,tntExplosionCancel,1.8.8,APPLICABLE
 26.1.1,25,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1607,6 +1739,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 26.1.1,25,villagerCropModificationProtection,1.8.8,APPLICABLE
 26.1.1,25,mobDoorBreakProtection,1.8.8,APPLICABLE
 26.1.1,25,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+26.1.1,25,turtleEggTrampleProtection,1.13,APPLICABLE
 26.1.1,25,phantomDamagePrevention,1.13,APPLICABLE
 26.1.1,25,ravagerBlockDestructionProtection,1.14,APPLICABLE
 26.1.1,25,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1619,6 +1752,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 26.1.1,25,weavingCobwebFormationPrevention,1.21,APPLICABLE
 26.1.1,25,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 26.1.1,25,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+26.1.1,25,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+26.1.1,25,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 26.1.2,25,bedExplosionCancel,1.8.8,APPLICABLE
 26.1.2,25,tntExplosionCancel,1.8.8,APPLICABLE
 26.1.2,25,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1643,6 +1778,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 26.1.2,25,villagerCropModificationProtection,1.8.8,APPLICABLE
 26.1.2,25,mobDoorBreakProtection,1.8.8,APPLICABLE
 26.1.2,25,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+26.1.2,25,turtleEggTrampleProtection,1.13,APPLICABLE
 26.1.2,25,phantomDamagePrevention,1.13,APPLICABLE
 26.1.2,25,ravagerBlockDestructionProtection,1.14,APPLICABLE
 26.1.2,25,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1655,6 +1791,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 26.1.2,25,weavingCobwebFormationPrevention,1.21,APPLICABLE
 26.1.2,25,sulfurCubeExplosionCancel,26.2,NOT_APPLICABLE
 26.1.2,25,sulfurCubeExplosionProtection,26.2,NOT_APPLICABLE
+26.1.2,25,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+26.1.2,25,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 26.2,25,bedExplosionCancel,1.8.8,APPLICABLE
 26.2,25,tntExplosionCancel,1.8.8,APPLICABLE
 26.2,25,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1679,6 +1817,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 26.2,25,villagerCropModificationProtection,1.8.8,APPLICABLE
 26.2,25,mobDoorBreakProtection,1.8.8,APPLICABLE
 26.2,25,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+26.2,25,turtleEggTrampleProtection,1.13,APPLICABLE
 26.2,25,phantomDamagePrevention,1.13,APPLICABLE
 26.2,25,ravagerBlockDestructionProtection,1.14,APPLICABLE
 26.2,25,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1691,6 +1830,8 @@ minecraft,java,feature,minimum_minecraft,code_availability
 26.2,25,weavingCobwebFormationPrevention,1.21,APPLICABLE
 26.2,25,sulfurCubeExplosionCancel,26.2,APPLICABLE
 26.2,25,sulfurCubeExplosionProtection,26.2,APPLICABLE
+26.2,25,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+26.2,25,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
 26.3,25,bedExplosionCancel,1.8.8,APPLICABLE
 26.3,25,tntExplosionCancel,1.8.8,APPLICABLE
 26.3,25,bedExplosionProtection,1.8.8,APPLICABLE
@@ -1715,6 +1856,7 @@ minecraft,java,feature,minimum_minecraft,code_availability
 26.3,25,villagerCropModificationProtection,1.8.8,APPLICABLE
 26.3,25,mobDoorBreakProtection,1.8.8,APPLICABLE
 26.3,25,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+26.3,25,turtleEggTrampleProtection,1.13,APPLICABLE
 26.3,25,phantomDamagePrevention,1.13,APPLICABLE
 26.3,25,ravagerBlockDestructionProtection,1.14,APPLICABLE
 26.3,25,foxBerryHarvestProtection,1.14,APPLICABLE
@@ -1727,3 +1869,44 @@ minecraft,java,feature,minimum_minecraft,code_availability
 26.3,25,weavingCobwebFormationPrevention,1.21,APPLICABLE
 26.3,25,sulfurCubeExplosionCancel,26.2,APPLICABLE
 26.3,25,sulfurCubeExplosionProtection,26.2,APPLICABLE
+26.3,25,brittleIceTrampleProtection,26.4,NOT_APPLICABLE
+26.3,25,sulfurCubeWaterFreezingPrevention,26.4,NOT_APPLICABLE
+26.4,25,bedExplosionCancel,1.8.8,APPLICABLE
+26.4,25,tntExplosionCancel,1.8.8,APPLICABLE
+26.4,25,bedExplosionProtection,1.8.8,APPLICABLE
+26.4,25,tntExplosionProtection,1.8.8,APPLICABLE
+26.4,25,creeperExplosionCancel,1.8.8,APPLICABLE
+26.4,25,endCrystalExplosionCancel,1.8.8,APPLICABLE
+26.4,25,ghastExplosionCancel,1.8.8,APPLICABLE
+26.4,25,witherExplosionCancel,1.8.8,APPLICABLE
+26.4,25,creeperExplosionProtection,1.8.8,APPLICABLE
+26.4,25,endCrystalExplosionPrevention,1.8.8,APPLICABLE
+26.4,25,ghastExplosionProtection,1.8.8,APPLICABLE
+26.4,25,witherExplosionProtection,1.8.8,APPLICABLE
+26.4,25,cropTrampleProtection,1.8.8,APPLICABLE
+26.4,25,dragonEggTeleportationPrevention,1.8.8,APPLICABLE
+26.4,25,fireSpreadPrevention,1.8.8,APPLICABLE
+26.4,25,fireIgnitionPrevention,1.8.8,APPLICABLE
+26.4,25,enderDragonBlockDestructionProtection,1.8.8,APPLICABLE
+26.4,25,enderManBlockPickupProtection,1.8.8,APPLICABLE
+26.4,25,silverfishBlockChangeProtection,1.8.8,APPLICABLE
+26.4,25,rabbitCropEatingProtection,1.8.8,APPLICABLE
+26.4,25,sheepGrassEatingProtection,1.8.8,APPLICABLE
+26.4,25,villagerCropModificationProtection,1.8.8,APPLICABLE
+26.4,25,mobDoorBreakProtection,1.8.8,APPLICABLE
+26.4,25,snowGolemSnowTrailPrevention,1.8.8,APPLICABLE
+26.4,25,turtleEggTrampleProtection,1.13,APPLICABLE
+26.4,25,phantomDamagePrevention,1.13,APPLICABLE
+26.4,25,ravagerBlockDestructionProtection,1.14,APPLICABLE
+26.4,25,foxBerryHarvestProtection,1.14,APPLICABLE
+26.4,25,witherRoseFormationPrevention,1.14,APPLICABLE
+26.4,25,respawnAnchorExplosionCancel,1.16,APPLICABLE
+26.4,25,respawnAnchorExplosionPrevention,1.16,APPLICABLE
+26.4,25,decoratedPotProjectileProtection,1.20.3,APPLICABLE
+26.4,25,windChargeBlockDestructionProtection,1.21,APPLICABLE
+26.4,25,breezeWindChargeImpactCancel,1.21,APPLICABLE
+26.4,25,weavingCobwebFormationPrevention,1.21,APPLICABLE
+26.4,25,sulfurCubeExplosionCancel,26.2,APPLICABLE
+26.4,25,sulfurCubeExplosionProtection,26.2,APPLICABLE
+26.4,25,brittleIceTrampleProtection,26.4,APPLICABLE
+26.4,25,sulfurCubeWaterFreezingPrevention,26.4,APPLICABLE

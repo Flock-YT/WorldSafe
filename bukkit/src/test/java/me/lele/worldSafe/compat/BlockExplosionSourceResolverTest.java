@@ -12,7 +12,6 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumSet;
-import java.util.concurrent.atomic.AtomicLong;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -35,14 +34,13 @@ class BlockExplosionSourceResolverTest {
     }
 
     @Test
-    void ttlBoundaryRemainsInclusive() {
-        AtomicLong clock = new AtomicLong();
-        BlockExplosionSourceResolver resolver = new BlockExplosionSourceResolver(clock::get, 10L);
+    void conflictingLiveBlockOverridesInteraction() {
+        ArrayList<Runnable> cleanup = new ArrayList<>();
+        BlockExplosionSourceResolver resolver = new BlockExplosionSourceResolver(ServerCapabilities.detect(), cleanup::add);
         Block block = block(Material.BED_BLOCK);
         resolver.remember(block);
-        when(block.getType()).thenReturn(Material.AIR);
-        clock.set(10L);
-        assertTrue(resolver.isSource(explosion(block), "BED_BLOCK"));
+        when(block.getType()).thenReturn(Material.TNT);
+        assertFalse(resolver.isSource(explosion(block), "BED_BLOCK"));
     }
 
     @Test
@@ -74,8 +72,8 @@ class BlockExplosionSourceResolverTest {
         ServerCapabilities capabilities = ServerCapabilities.forTestingWithMethods(
                 EnumSet.of(ServerCapabilities.Capability.EXPLODED_BLOCK_STATE), method, null, null, null, null);
         for (String path : new String[] {"expired", "fallback", "current", "snapshot-match", "snapshot-conflict"}) {
-            AtomicLong clock = new AtomicLong();
-            BlockExplosionSourceResolver resolver = new BlockExplosionSourceResolver(capabilities, clock::get, 10L);
+            ArrayList<Runnable> cleanup = new ArrayList<>();
+            BlockExplosionSourceResolver resolver = new BlockExplosionSourceResolver(capabilities, cleanup::add);
             Block foot = bedHalf(false);
             Block head = bedHalf(true);
             when(foot.getRelative(BlockFace.EAST)).thenReturn(head);
@@ -86,7 +84,7 @@ class BlockExplosionSourceResolverTest {
                 when(head.getType()).thenReturn(Material.AIR);
             }
             if (path.equals("expired")) {
-                clock.set(11L);
+                cleanup.remove(0).run();
             }
             BlockExplodeEvent event = explosion(head);
             if (path.startsWith("snapshot")) {
@@ -169,9 +167,9 @@ class BlockExplosionSourceResolverTest {
 
     @Test
     void resolvesOldApiExplosionFromRecentInteractionLocation() {
-        AtomicLong clock = new AtomicLong();
+        ArrayList<Runnable> cleanup = new ArrayList<>();
         BlockExplosionSourceResolver resolver = new BlockExplosionSourceResolver(ServerCapabilities.detect(),
-                clock::get, 10L);
+                cleanup::add);
         Block block = block(Material.BED_BLOCK);
 
         resolver.remember(block);
@@ -184,13 +182,13 @@ class BlockExplosionSourceResolverTest {
 
     @Test
     void expiresOldInteractionRecords() {
-        AtomicLong clock = new AtomicLong();
+        ArrayList<Runnable> cleanup = new ArrayList<>();
         BlockExplosionSourceResolver resolver = new BlockExplosionSourceResolver(ServerCapabilities.detect(),
-                clock::get, 10L);
+                cleanup::add);
         Block block = block(Material.BED_BLOCK);
         resolver.remember(block);
         when(block.getType()).thenReturn(Material.AIR);
-        clock.set(11L);
+        cleanup.remove(0).run();
         assertFalse(resolver.isSource(new BlockExplodeEvent(block, new ArrayList<Block>(), 1.0f), "BED_BLOCK"));
     }
 

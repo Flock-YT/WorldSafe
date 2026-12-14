@@ -2,134 +2,141 @@
   {
     "api": "1.8.8-R0.1-SNAPSHOT",
     "java": 17,
-    "buildTool": "Gradle 9.6.0",
+    "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 2.75
+    "elapsedSeconds": 0.104
   },
   {
     "api": "1.9.4-R0.1-SNAPSHOT",
     "java": 17,
-    "buildTool": "Gradle 9.6.0",
+    "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 4.12
+    "elapsedSeconds": 0.107
   },
   {
     "api": "1.10.2-R0.1-SNAPSHOT",
     "java": 17,
-    "buildTool": "Gradle 9.6.0",
+    "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 8.38
+    "elapsedSeconds": 0.942
   },
   {
     "api": "1.11.2-R0.1-SNAPSHOT",
     "java": 17,
-    "buildTool": "Gradle 9.6.0",
+    "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 8.79
+    "elapsedSeconds": 0.24
   },
   {
     "api": "1.12.2-R0.1-SNAPSHOT",
     "java": 17,
-    "buildTool": "Gradle 9.6.0",
+    "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 9.09
+    "elapsedSeconds": 0.19
   },
   {
     "api": "1.13.2-R0.1-SNAPSHOT",
     "java": 17,
-    "buildTool": "Gradle 9.6.0",
+    "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 8.1
+    "elapsedSeconds": 0.164
   },
   {
     "api": "1.14.4-R0.1-SNAPSHOT",
     "java": 17,
-    "buildTool": "Gradle 9.6.0",
+    "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 8.44
+    "elapsedSeconds": 0.199
   },
   {
     "api": "1.15.2-R0.1-SNAPSHOT",
     "java": 17,
-    "buildTool": "Gradle 9.6.0",
+    "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 8.47
+    "elapsedSeconds": 0.221
   },
   {
     "api": "1.16.5-R0.1-SNAPSHOT",
     "java": 17,
-    "buildTool": "Gradle 9.6.0",
+    "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 5.95
+    "elapsedSeconds": 0.189
   },
   {
     "api": "1.17.1-R0.1-SNAPSHOT",
     "java": 17,
-    "buildTool": "Gradle 9.6.0",
+    "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 4.3
+    "elapsedSeconds": 0.146
   },
   {
     "api": "1.18.2-R0.1-SNAPSHOT",
     "java": 17,
-    "buildTool": "Gradle 9.6.0",
+    "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 4.58
+    "elapsedSeconds": 0.149
   },
   {
     "api": "1.19.4-R0.1-SNAPSHOT",
     "java": 17,
-    "buildTool": "Gradle 9.6.0",
+    "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 4.63
+    "elapsedSeconds": 0.135
   },
   {
     "api": "1.20.3-R0.1-SNAPSHOT",
     "java": 17,
-    "buildTool": "Gradle 9.6.0",
+    "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 9.08
+    "elapsedSeconds": 0.162
   },
   {
     "api": "1.20.6-R0.1-SNAPSHOT",
     "java": 21,
-    "buildTool": "Gradle 9.6.0",
+    "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 4.92
+    "elapsedSeconds": 0.727
   },
   {
     "api": "1.21-R0.1-SNAPSHOT",
     "java": 21,
-    "buildTool": "Gradle 9.6.0",
+    "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 6.37
+    "elapsedSeconds": 0.189
   },
   {
     "api": "1.21.11-R0.1-SNAPSHOT",
     "java": 21,
-    "buildTool": "Gradle 9.6.0",
+    "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 6.89
+    "elapsedSeconds": 0.165
   },
   {
     "api": "26.1.2-R0.1-SNAPSHOT",
     "java": 25,
-    "buildTool": "Gradle 9.6.0",
+    "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 4.45
+    "elapsedSeconds": 0.1
   },
   {
     "api": "26.2-R0.1-SNAPSHOT",
     "java": 25,
-    "buildTool": "Gradle 9.6.0",
+    "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 4.84
+    "elapsedSeconds": 0.108
   },
   {
     "api": "26.3-R0.1-SNAPSHOT",
     "java": 25,
-    "buildTool": "Gradle 9.6.0",
+    "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 9.27
+    "elapsedSeconds": 0.093
+  },
+  {
+    "api": "26.4-R0.1-SNAPSHOT",
+    "java": 25,
+    "buildTool": "Gradle 9.8.2",
+    "passed": true,
+    "elapsedSeconds": 0.099
   }
 ]

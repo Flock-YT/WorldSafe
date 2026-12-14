@@ -1,5 +1,7 @@
 package me.lele.worldSafe.fabric;
 
+import me.lele.worldSafe.core.MobBlockChanges;
+
 /** Native callbacks establish short, exception-safe contexts around vanilla work. */
 public final class BlockPolicy {
     private static final ThreadLocal<Object> ACTOR = new ThreadLocal<Object>();
@@ -52,21 +54,20 @@ public final class BlockPolicy {
         if ("minecraft:farmland".equals(before) && ("minecraft:dirt".equals(after)
                 || "minecraft:grass_block".equals(after)) && actor != null
                 && FabricServices.enabled("cropTrampleProtection", world)) { return true; }
-        if ("minecraft:enderman".equals(type)
-                && FabricServices.enabled("enderManBlockPickupProtection", world)) { return true; }
-        String feature = null;
-        if ("minecraft:silverfish".equals(type) && (before.startsWith("minecraft:infested_") || after.startsWith("minecraft:infested_"))) { feature = "silverfishBlockChangeProtection"; }
-        else if ("minecraft:rabbit".equals(type) && "minecraft:carrots".equals(before)) { feature = "rabbitCropEatingProtection"; }
-        else if ("minecraft:sheep".equals(type) && ("minecraft:grass_block".equals(before) || before.endsWith("grass"))) { feature = "sheepGrassEatingProtection"; }
-        else if ("minecraft:villager".equals(type) && (crop(before) || crop(after))) { feature = "villagerCropModificationProtection"; }
-        else if ("minecraft:ravager".equals(type) && (before.endsWith("_leaves") || crop(before))) { feature = "ravagerBlockDestructionProtection"; }
-        else if ("minecraft:fox".equals(type) && ("minecraft:sweet_berry_bush".equals(before) || before.startsWith("minecraft:cave_vines"))) { feature = "foxBerryHarvestProtection"; }
-        else if ("minecraft:ender_dragon".equals(type) && "dragon".equals(REASON.get()) && air) { feature = "enderDragonBlockDestructionProtection"; }
+        if ("minecraft:sulfur_cube".equals(type) && "minecraft:water".equals(before)
+                && "minecraft:frosted_ice".equals(after)
+                && FabricServices.enabled("sulfurCubeWaterFreezingPrevention", world)) { return true; }
+        String feature = mobFeature(type);
+        if (feature != null && before.startsWith("minecraft:") && after.startsWith("minecraft:")
+                && MobBlockChanges.matches(type.substring(10), before.substring(10), after.substring(10))
+                && FabricServices.enabled(feature, world)) { return true; }
+        feature = null;
+        if ("minecraft:ender_dragon".equals(type) && "dragon".equals(REASON.get()) && air) { feature = "enderDragonBlockDestructionProtection"; }
         else if (("minecraft:wither".equals(type) || "minecraft:wither_skull".equals(type)) && air) {
             feature = "witherExplosionProtection";
         }
         if (feature != null && FabricServices.enabled(feature, world)) { return true; }
-        if (air && before.endsWith("_door") && actor != null && !"minecraft:player".equals(type)
+        if (air && before.endsWith("_door") && "break_door".equals(REASON.get())
                 && FabricServices.enabled("mobDoorBreakProtection", world)) { return true; }
         if ("minecraft:snow_golem".equals(type) && "minecraft:snow".equals(after)
                 && FabricServices.enabled("snowGolemSnowTrailPrevention", world)) { return true; }
@@ -84,10 +85,17 @@ public final class BlockPolicy {
         return ExplosionPolicy.protectWindChargeBlock(world, actor, position);
     }
 
-    private static boolean crop(String block) {
-        return "minecraft:wheat".equals(block) || "minecraft:carrots".equals(block)
-                || "minecraft:potatoes".equals(block) || "minecraft:beetroots".equals(block)
-                || "minecraft:torchflower_crop".equals(block) || "minecraft:pitcher_crop".equals(block);
+    private static String mobFeature(String type) {
+        switch (type) {
+            case "minecraft:enderman": return "enderManBlockPickupProtection";
+            case "minecraft:silverfish": return "silverfishBlockChangeProtection";
+            case "minecraft:rabbit": return "rabbitCropEatingProtection";
+            case "minecraft:sheep": return "sheepGrassEatingProtection";
+            case "minecraft:villager": return "villagerCropModificationProtection";
+            case "minecraft:ravager": return "ravagerBlockDestructionProtection";
+            case "minecraft:fox": return "foxBerryHarvestProtection";
+            default: return null;
+        }
     }
 
     public static boolean cancelProjectileBlock(Object world, Object projectile, boolean decoratedPot, boolean campfire) {

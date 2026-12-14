@@ -163,6 +163,34 @@ public interface ${name}Mixin {
  ${invoke('FarmlandFixture', farmland, fall, blocks + '.FARMLAND', fallArguments)};
  return world.getBlockState(position).getBlock() == ${blocks}.DIRT;
 """
+        String turtle = official ? 'net.minecraft.world.level.block.TurtleEggBlock' : 'net.minecraft.block.TurtleEggBlock'
+        def trample = method(turtle, ['destroyEgg', 'tryBreakEgg', 'breakEgg']) { work ->
+            Type.getArgumentTypes(work.desc).any { it.className == entity }
+        }
+        def stepArgs = Type.getArgumentTypes(trample.desc).collect { type ->
+            if (type.className in [world, baseWorld]) return 'world'
+            if (type.className == blockState) return 'world.getBlockState(position)'
+            if (type.className == pos) return 'position'
+            if (type.className == entity) return 'pig'
+            if (type.sort == Type.INT) return '1'
+            throw new GradleException("${spec.minecraft}: unsupported turtle egg parameter ${type}")
+        }
+        mutations.turtleEggTrampleProtection = """
+ world.${setBlock}(position, ${blocks}.TURTLE_EGG.${defaultState}(), 3);
+ ${invoke('TurtleStepFixture', turtle, trample, blocks + '.TURTLE_EGG', stepArgs)};
+ return world.getBlockState(position).getBlock() != ${blocks}.TURTLE_EGG;
+"""
+        if (atLeast('26.4')) {
+            mutations.brittleIceTrampleProtection = """
+ ${pos} ice = position;
+ while (world.getBlockTicks().hasScheduledTick(ice, ${blocks}.BRITTLE_ICE)) ice = ice.east();
+ try {
+  world.setBlock(ice, ${blocks}.BRITTLE_ICE.defaultBlockState(), 3);
+  ${blocks}.BRITTLE_ICE.stepOn(world, ice, world.getBlockState(ice), pig);
+  return world.getBlockState(ice) != ${blocks}.BRITTLE_ICE.defaultBlockState();
+ } finally { world.setBlock(ice, ${blocks}.AIR.defaultBlockState(), 3); }
+"""
+        }
         String egg = official ? 'net.minecraft.world.level.block.DragonEggBlock' : 'net.minecraft.block.DragonEggBlock'
         def teleport = method(egg, ['teleport'])
         def eggArguments = Type.getArgumentTypes(teleport.desc).collect { type ->
@@ -558,6 +586,31 @@ public interface ${name}Mixin {
             String cube = entityClass(entityType, 'SULFUR_CUBE')
             String items = official ? 'net.minecraft.world.item.Items' : 'net.minecraft.item.Items'
             String stack = official ? 'net.minecraft.world.item.ItemStack' : 'net.minecraft.item.ItemStack'
+            if (atLeast('26.4')) {
+                def changed = method(cube, ['onChangedBlock'])
+                mutations.sulfurCubeWaterFreezingPrevention = """
+ ${cube} cube = new ${cube}(${entityType}.SULFUR_CUBE, world);
+ cube.setSize(2, true);
+ ${pos} ground = new ${pos}(72, 200, 72);
+ ${pos} water = ground.east();
+ cube.setPos(72.5, 201, 72.5);
+ if (!cube.equipItem(new ${stack}(${items}.BLUE_ICE))) throw new IllegalStateException("Cannot equip blue ice");
+ world.setBlock(ground, ${blocks}.STONE.defaultBlockState(), 2);
+ world.setBlock(water.above(), ${blocks}.AIR.defaultBlockState(), 2);
+ world.setBlock(water, ${blocks}.WATER.defaultBlockState(), 2);
+ try {
+  within(world, cube, () -> {
+   cube.setOnGround(true);
+   ${invoke('CubeWalkFixture', cube, changed, 'cube', ['world', 'ground.above()'])};
+  });
+  return world.getBlockState(water).getBlock() == ${blocks}.FROSTED_ICE;
+ } finally {
+  cube.discard();
+  world.setBlock(water, ${blocks}.AIR.defaultBlockState(), 2);
+  world.setBlock(ground, ${blocks}.AIR.defaultBlockState(), 2);
+ }
+"""
+            }
             extraBlasts.sulfur = """
    ${cube} cube = new ${cube}(${entityType}.SULFUR_CUBE, world);
    cube.setSize(2, true);
@@ -688,6 +741,29 @@ public interface ${name}Mixin {
             if (type.sort == Type.BOOLEAN) { return 'true' }
             throw new GradleException("${spec.minecraft}: unsupported creeper priming test argument")
         }.join(', ')
+        String dispatcher = "server.${manager}().getDispatcher()"
+        if (atLeast('26.4')) {
+            dispatcher = 'FixtureCommands.dispatcher'
+            write('FixtureCommands', """
+public final class FixtureCommands {
+ public static com.mojang.brigadier.CommandDispatcher<${commandSourceType}> dispatcher;
+}
+""")
+            write('FixtureCommandsMixin', """
+import net.minecraft.commands.*;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+@Mixin(Commands.class)
+public abstract class FixtureCommandsMixin {
+ @Inject(method="registerVanillaCommands", at=@At("RETURN"))
+ private static void capture(com.mojang.brigadier.CommandDispatcher<CommandSourceStack> dispatcher,
+     Commands.CommandSelection selection, CommandBuildContext context, CallbackInfo callback) {
+  FixtureCommands.dispatcher = dispatcher;
+ }
+}
+""")
+        }
         write('NativeFixtureImpl', """
 public final class NativeFixtureImpl implements NativeFixture {
  private final ${server} server;
@@ -702,13 +778,13 @@ public final class NativeFixtureImpl implements NativeFixture {
   ${commandSourceType} op1 = ${permissions('console.withEntity(guest)', 1)};
   ${commandSourceType} op2 = ${permissions('console.withEntity(guest)', 2)};
   try {
-   outcomes.put("console-allowed", server.${manager}().getDispatcher().execute("worldsafe help", console) == 1);
-   outcomes.put("ordinary-visitor-denied", server.${manager}().getDispatcher().execute("worldsafe help", visitor) == 0);
-   outcomes.put("op-level-one-denied", server.${manager}().getDispatcher().execute("worldsafe help", op1) == 0);
-   outcomes.put("op-level-two-allowed", server.${manager}().getDispatcher().execute("worldsafe help", op2) == 1);
+   outcomes.put("console-allowed", ${dispatcher}.execute("worldsafe help", console) == 1);
+   outcomes.put("ordinary-visitor-denied", ${dispatcher}.execute("worldsafe help", visitor) == 0);
+   outcomes.put("op-level-one-denied", ${dispatcher}.execute("worldsafe help", op1) == 0);
+   outcomes.put("op-level-two-allowed", ${dispatcher}.execute("worldsafe help", op2) == 1);
    for (${serverPlayer} connected : server.${playersManager.name}().${players}()) {
     ${commandSourceType} owner = ${permissions('console.withEntity(connected)', 0)};
-    outcomes.put("integrated-owner-without-op-allowed", server.${manager}().getDispatcher().execute("worldsafe help", owner) == 1);
+    outcomes.put("integrated-owner-without-op-allowed", ${dispatcher}.execute("worldsafe help", owner) == 1);
    }
    return outcomes;
   } finally { guest.${remove}(); }
@@ -722,7 +798,7 @@ public final class NativeFixtureImpl implements NativeFixture {
    try { command("forceload query " + x + " " + z); }
    catch (com.mojang.brigadier.exceptions.CommandSyntaxException absent) { command("forceload add " + x + " " + z); }
   }
-  com.mojang.brigadier.tree.CommandNode<?> rules = server.${manager}().getDispatcher().getRoot().getChild("gamerule");
+  com.mojang.brigadier.tree.CommandNode<?> rules = ${dispatcher}.getRoot().getChild("gamerule");
   if (rules != null) for (com.mojang.brigadier.tree.CommandNode<?> rule : rules.getChildren()) {
    String name = rule.getName();
    String normalized = name.toLowerCase(java.util.Locale.ROOT).replace("_", "");
@@ -732,7 +808,7 @@ public final class NativeFixtureImpl implements NativeFixture {
  }
  public Object primaryWorld() { return ${primaryExpression}; }
  public Object secondaryWorld() { return server.${worldGetter}(${worldKey}.${nether}); }
- public int command(String input) throws Exception { return server.${manager}().getDispatcher().execute(input, server.${commandSource}()); }
+ public int command(String input) throws Exception { return ${dispatcher}.execute(input, server.${commandSource}()); }
  public java.util.Map<String, String> explosionFeatures() {
   java.util.Map<String, String> features = new java.util.LinkedHashMap<String, String>();
   ${explosions.collect { key, value -> 'features.put("' + key + '", "' + value + '");' }.join('\n')}
@@ -896,7 +972,7 @@ public abstract class MinecraftClientMixin {
    worldsafe_dispatched = true;
    server.execute(() -> {
     try {
-     int result = server.${manager}().getDispatcher().execute("worldsafe help", server.${commandSource}());
+     int result = ${dispatcher}.execute("worldsafe help", server.${commandSource}());
      if (result != 1) throw new IllegalStateException("Probe command failed");
      System.out.println("WORLDSAFE_ARCHITECTURE stage=integrated-command-confirmed");
      client.execute(() -> client.${stop}());

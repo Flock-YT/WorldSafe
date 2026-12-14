@@ -2,11 +2,12 @@ package me.lele.worldSafe.listener;
 
 import me.lele.worldSafe.compat.EntityTypeMatcher;
 import me.lele.worldSafe.compat.MaterialMatcher;
+import me.lele.worldSafe.compat.RespawnAnchorUse;
 import me.lele.worldSafe.compat.ServerCapabilities;
 import me.lele.worldSafe.core.ProtectionPolicy;
 import me.lele.worldSafe.core.WorldSelector;
-import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
@@ -174,10 +175,7 @@ public final class DecorationExplosionListener implements Listener {
             source = Source.BED;
             block = capabilities.explosionCenter(block);
             if (block == null) return;
-        } else if (MaterialMatcher.matches(block, "RESPAWN_ANCHOR") && environment != World.Environment.NETHER) {
-            int charges = capabilities.getRespawnAnchorCharges(block);
-            if (charges <= 0 || (event.getMaterial() == Material.GLOWSTONE
-                    && charges < capabilities.getRespawnAnchorMaximumCharges(block))) return;
+        } else if (RespawnAnchorUse.explodes(event, capabilities)) {
             source = Source.ANCHOR;
         } else {
             return;

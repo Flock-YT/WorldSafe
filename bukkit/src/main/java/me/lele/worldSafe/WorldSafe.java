@@ -20,6 +20,9 @@ import me.lele.worldSafe.listener.blocks.other.DecoratedPotProjectileProtectionL
 import me.lele.worldSafe.listener.blocks.other.DragonEggTeleportationPreventionListener;
 import me.lele.worldSafe.listener.blocks.other.FireIgnitionPreventionListener;
 import me.lele.worldSafe.listener.blocks.other.FireSpreadPreventionListener;
+import me.lele.worldSafe.listener.blocks.other.TurtleEggTrampleProtectionListener;
+import me.lele.worldSafe.listener.blocks.other.BrittleIceTrampleProtectionListener;
+import me.lele.worldSafe.listener.blocks.other.SulfurCubeWaterFreezingPreventionListener;
 import me.lele.worldSafe.listener.blocks.other.WeavingCobwebFormationPreventionListener;
 import me.lele.worldSafe.listener.entities.blockchange.EntityBlockChangeProtectionListener;
 import me.lele.worldSafe.listener.entities.explosioncancel.CreeperExplosionCancelListener;
@@ -35,7 +38,6 @@ import me.lele.worldSafe.listener.entities.explosionprevention.WitherExplosionPr
 import me.lele.worldSafe.listener.entities.interaction.MobDoorBreakProtectionListener;
 import me.lele.worldSafe.listener.entities.other.BreezeWindChargeImpactCancelListener;
 import me.lele.worldSafe.listener.entities.other.EnderDragonBlockDestructionProtectionListener;
-import me.lele.worldSafe.listener.entities.other.EnderManBlockPickupProtectionListener;
 import me.lele.worldSafe.listener.entities.other.PhantomDamagePreventionListener;
 import me.lele.worldSafe.listener.entities.other.SnowGolemSnowTrailPreventionListener;
 import me.lele.worldSafe.listener.entities.other.WindChargeBlockDestructionProtectionListener;
@@ -102,7 +104,7 @@ public final class WorldSafe extends JavaPlugin {
                     (worlds, capabilities) -> new EnderDragonBlockDestructionProtectionListener(worlds)),
             feature("enderManBlockPickupProtection", NO_CAPABILITIES,
                     NO_NAMES, new String[] {"ENDERMAN"},
-                    (worlds, capabilities) -> new EnderManBlockPickupProtectionListener(worlds)),
+                    entityBlockChangeFactory("ENDERMAN")),
             feature("silverfishBlockChangeProtection", NO_CAPABILITIES,
                     NO_NAMES, new String[] {"SILVERFISH"},
                     entityBlockChangeFactory("SILVERFISH")),
@@ -116,6 +118,9 @@ public final class WorldSafe extends JavaPlugin {
             feature("snowGolemSnowTrailPrevention", NO_CAPABILITIES,
                     NO_NAMES, new String[] {"SNOWMAN", "SNOW_GOLEM"},
                     (worlds, capabilities) -> new SnowGolemSnowTrailPreventionListener(worlds)),
+            feature("turtleEggTrampleProtection", NO_CAPABILITIES,
+                    new String[] {"TURTLE_EGG"}, NO_NAMES,
+                    (worlds, capabilities) -> new TurtleEggTrampleProtectionListener(worlds)),
             feature("phantomDamagePrevention", NO_CAPABILITIES,
                     NO_NAMES, new String[] {"PHANTOM"},
                     (worlds, capabilities) -> new PhantomDamagePreventionListener(worlds)),
@@ -149,7 +154,13 @@ public final class WorldSafe extends JavaPlugin {
                     (worlds, capabilities) -> new SulfurCubeExplosionCancelListener(worlds)),
             feature("sulfurCubeExplosionProtection", NO_CAPABILITIES,
                     NO_NAMES, new String[] {"SULFUR_CUBE", "SULPHUR_CUBE"},
-                    (worlds, capabilities) -> new SulfurCubeExplosionProtectionListener(worlds))
+                    (worlds, capabilities) -> new SulfurCubeExplosionProtectionListener(worlds)),
+            feature("brittleIceTrampleProtection", NO_CAPABILITIES,
+                    new String[] {"BRITTLE_ICE"}, NO_NAMES,
+                    (worlds, capabilities) -> new BrittleIceTrampleProtectionListener(worlds)),
+            feature("sulfurCubeWaterFreezingPrevention", NO_CAPABILITIES,
+                    new String[] {"FROSTED_ICE"}, new String[] {"SULFUR_CUBE", "SULPHUR_CUBE"},
+                    (worlds, capabilities) -> new SulfurCubeWaterFreezingPreventionListener(worlds))
     ));
 
     private final Set<String> warnedBestEffortFeatures = new LinkedHashSet<String>();
@@ -170,7 +181,8 @@ public final class WorldSafe extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
-        capabilities = ServerCapabilities.detect((capability, failure) ->
+        capabilities = ServerCapabilities.detect(task -> getServer().getScheduler().runTask(this, task),
+                (capability, failure) ->
                 getLogger().warning("Compatibility capability " + capability.name()
                         + " failed via reflection and will continue in fallback mode: "
                         + failure.getClass().getSimpleName()));
@@ -245,8 +257,7 @@ public final class WorldSafe extends JavaPlugin {
             return created;
         }
 
-        DecorationExplosionListener decorations = new DecorationExplosionListener(capabilities,
-                task -> getServer().getScheduler().runTask(this, task));
+        DecorationExplosionListener decorations = new DecorationExplosionListener(capabilities, capabilities::nextTick);
         for (FeatureDefinition feature : FEATURES) {
             List<String> worlds = config.getWorlds(feature.getConfigKey());
             if (worlds.isEmpty()) {

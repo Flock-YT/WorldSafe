@@ -42,6 +42,7 @@ public class WindChargeBlockDestructionProtectionListener extends WorldScopedFea
     }
 
     protected boolean isFragileBlock(Block block) {
-        return MaterialMatcher.matches(block, "DECORATED_POT", "CHORUS_FLOWER", "POINTED_DRIPSTONE");
+        return MaterialMatcher.matches(block, "DECORATED_POT", "CHORUS_FLOWER", "POINTED_DRIPSTONE",
+                "SULFUR_SPIKE", "ICICLE");
     }
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "gradle": "9.8.2",
   "gradleSha256": "21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607",
-  "loom": "1.17.21",
+  "loom": "1.19.7",
   "loader": "0.20.1",
   "minimumLoader": "0.19.5",
   "targets": [
@@ -1140,6 +1140,27 @@
           "url": "https://piston-data.mojang.com/v1/objects/33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c/server.jar",
           "sha1": "33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c",
           "size": 62294556
+        }
+      }
+    },
+    {
+      "minecraft": "26.4",
+      "java": 25,
+      "namespace": "official",
+      "metadata": {
+        "url": "https://piston-meta.mojang.com/v1/packages/faa9deba72f57f642c728de085bfbc83f7cbf159/26.4.json",
+        "sha1": "faa9deba72f57f642c728de085bfbc83f7cbf159"
+      },
+      "downloads": {
+        "client": {
+          "url": "https://piston-data.mojang.com/v1/objects/4c2bf9e253762186ec9d85a4583ace96caa2a82e/client.jar",
+          "sha1": "4c2bf9e253762186ec9d85a4583ace96caa2a82e",
+          "size": 42626456
+        },
+        "server": {
+          "url": "https://piston-data.mojang.com/v1/objects/61082a6d523bb729ae1e775a0c3c74bdee576c27/server.jar",
+          "sha1": "61082a6d523bb729ae1e775a0c3c74bdee576c27",
+          "size": 64185881
         }
       }
     }

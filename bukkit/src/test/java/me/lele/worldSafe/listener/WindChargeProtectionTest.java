@@ -30,7 +30,7 @@ class WindChargeProtectionTest {
                         && Arrays.equals(method.getParameterTypes(), new Class<?>[] {EntityChangeBlockEvent.class}))
                 .findFirst().orElseThrow(() -> new AssertionError("Missing wind-charge block-change handler"));
         for (String entityName : new String[] {"WIND_CHARGE", "BREEZE_WIND_CHARGE", "ARROW"}) {
-            for (String materialName : new String[] {"DECORATED_POT", "CHORUS_FLOWER", "POINTED_DRIPSTONE", "STONE"}) {
+            for (String materialName : new String[] {"DECORATED_POT", "CHORUS_FLOWER", "POINTED_DRIPSTONE", "SULFUR_SPIKE", "ICICLE", "STONE"}) {
                 for (String worldName : new String[] {"protected", "outside"}) {
                     World world = mock(World.class);
                     when(world.getName()).thenReturn(worldName);

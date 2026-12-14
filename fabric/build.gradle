@@ -3,8 +3,8 @@ import groovy.json.JsonOutput
 plugins {
     id 'java'
     id 'com.gradleup.shadow' version '9.2.2'
-    id 'net.fabricmc.fabric-loom-remap' version '1.17.21' apply false
-    id 'net.fabricmc.fabric-loom' version '1.17.21' apply false
+    id 'net.fabricmc.fabric-loom-remap' version '1.19.7' apply false
+    id 'net.fabricmc.fabric-loom' version '1.19.7' apply false
 }
 
 apply from: 'clean.gradle'

@@ -165,8 +165,9 @@ ${body}
         if (has(projectile, 'getOwner')) { owner += "if (input instanceof ${projectile}) return ((${projectile}) input).getOwner();\n" }
         owner += 'return null;'
         String serverGetter = method(source, ['getServer', 'getMinecraftServer']).name
+        String levels = atLeast('26.4') ? 'net.minecraft.commands.CommandPermissionLevels' : commands
         String permitted = has(source, 'hasPermissionLevel') ? 'source.hasPermissionLevel(2)' :
-                (official ? "${commands}.LEVEL_GAMEMASTERS.check(source.permissions())" : "${commands}.GAMEMASTERS_CHECK.allows(source.getPermissions())")
+                (official ? "${levels}.LEVEL_GAMEMASTERS.check(source.permissions())" : "${commands}.GAMEMASTERS_CHECK.allows(source.getPermissions())")
         String server = 'net.minecraft.server.MinecraftServer'
         def ownerMethod = classes[server].methods.find { ['isOwner', 'isHost'].contains(it.name) && it.desc == '(Lcom/mojang/authlib/GameProfile;)Z' }
         String own = ownerMethod != null ? "source.${serverGetter}().${ownerMethod.name}(((${player}) source.getEntity()).getGameProfile())" :
@@ -217,12 +218,23 @@ public final class NativeAccessImpl implements NativeAccess {
  private void worldsafe_stop(CallbackInfo callback) { FabricServices.stop(this); }
 """)
         def dispatcher = classes[commands].fields.find { it.desc == 'Lcom/mojang/brigadier/CommandDispatcher;' }
-        if (dispatcher == null) { throw new GradleException("${spec.minecraft}: command dispatcher field missing") }
-        mixin('CommandManagerMixin', commands, """
+        String registration
+        if (atLeast('26.4')) {
+            // Register before vanilla splits its full tree into parsing and suggestion trees.
+            def register = method(commands, ['registerVanillaCommands'])
+            registration = """
+ @Inject(method="${selector(register)}", at=@At("RETURN"))
+ private static void worldsafe_commands(CommandDispatcher<${source}> dispatcher, ${commands}.CommandSelection selection, net.minecraft.commands.CommandBuildContext context, CallbackInfo callback) {
+  dispatcher.register"""
+        } else {
+            if (dispatcher == null) { throw new GradleException("${spec.minecraft}: command dispatcher field missing") }
+            registration = """
  @Shadow @Final private CommandDispatcher<${source}> ${dispatcher.name};
  @Inject(method="<init>", at=@At("RETURN"))
  private void worldsafe_commands(CallbackInfo callback) {
-  ${dispatcher.name}.register(LiteralArgumentBuilder.<${source}>literal("worldsafe")
+  ${dispatcher.name}.register"""
+        }
+        mixin('CommandManagerMixin', commands, registration + """(LiteralArgumentBuilder.<${source}>literal("worldsafe")
    .executes(ctx -> FabricServices.command(ctx.getSource(), false))
    .then(LiteralArgumentBuilder.<${source}>literal("help").executes(ctx -> { RuntimeInitializer.marker("command-executed"); return FabricServices.command(ctx.getSource(), false); }))
    .then(LiteralArgumentBuilder.<${source}>literal("reload").executes(ctx -> FabricServices.command(ctx.getSource(), true))));
@@ -483,7 +495,7 @@ public final class NativeAccessImpl implements NativeAccess {
         String call = (result.sort == Type.VOID ? '' : 'return ') + 'original.call(' + values(work) + ');'
         mixin(name, target, """
  @WrapMethod(method="${selector(work)}")
- private ${javaType(result)} worldsafe_context(${arguments(work)}, Operation<${boxed(result)}> original) {
+ private ${javaType(result)} worldsafe_context(${arguments(work)}${arguments(work) ? ", " : ""}Operation<${boxed(result)}> original) {
   ${previousType} previous = ${push};
   try { ${call} } finally { ${restore} }
  }
@@ -584,6 +596,18 @@ public final class NativeAccessImpl implements NativeAccess {
         if (farmer == null) { throw new GradleException("${spec.minecraft}: crop farming task missing") }
         def farm = method(farmer, ['keepRunning', 'tick']) { Type.getArgumentTypes(it.desc).any { t -> t.className == serverWorld } }
         cancelVoid('VillagerCropMixin', farmer, farm, 'FabricServices.enabled("villagerCropModificationProtection", ' + worldArgument(farm) + ')')
+        String door = requireClass(official ? 'net.minecraft.world.entity.ai.goal.BreakDoorGoal' : 'net.minecraft.entity.ai.goal.BreakDoorGoal')
+        context('BreakDoorMixin', door, method(door, ['tick']), null, 'break_door')
+        String turtle = requireClass(official ? 'net.minecraft.world.level.block.TurtleEggBlock' : 'net.minecraft.block.TurtleEggBlock')
+        def trample = method(turtle, ['destroyEgg', 'tryBreakEgg', 'breakEgg']) { work ->
+            Type.getArgumentTypes(work.desc).any { it.className == entity }
+        }
+        cancelVoid('TurtleEggMixin', turtle, trample, 'FabricServices.enabled("turtleEggTrampleProtection", ' + worldArgument(trample) + ')')
+        if (atLeast('26.4')) {
+            String ice = requireClass('net.minecraft.world.level.block.BrittleIceBlock')
+            def step = method(ice, ['stepOn'])
+            cancelVoid('BrittleIceMixin', ice, step, 'FabricServices.enabled("brittleIceTrampleProtection", ' + worldArgument(step) + ')')
+        }
         String egg = requireClass(official ? 'net.minecraft.world.level.block.DragonEggBlock' : 'net.minecraft.block.DragonEggBlock')
         def teleport = method(egg, ['teleport'])
         cancelVoid('DragonEggMixin', egg, teleport, 'FabricServices.enabled("dragonEggTeleportationPrevention", ' + worldArgument(teleport) + ')')

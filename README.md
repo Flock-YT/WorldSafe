@@ -10,7 +10,7 @@ WorldSafe lets you configure protections per world or dimension. By default, cre
 
 ## Bukkit plugin
 
-For Bukkit, Spigot, and Paper servers running Minecraft **1.8.8–26.3**.
+For Bukkit, Spigot, and Paper servers running Minecraft **1.8.8–26.4**.
 
 1. Place `WorldSafe-bukkit-<version>.jar` in the server's `plugins` directory and restart the server.
 2. Edit `plugins/WorldSafe/config.yml` using your **world names**. The defaults are `world`, `world_nether`, and `world_the_end`.
@@ -26,7 +26,7 @@ cropTrampleProtection:
 
 ## Fabric mod
 
-Supports [listed Minecraft releases](fabric/versions.lock.json) from **1.14 to 26.3**. Requires **Fabric Loader 0.19.5 or newer**. Fabric API is optional.
+Supports [listed Minecraft releases](fabric/versions.lock.json) from **1.14 to 26.4**. Requires **Fabric Loader 0.19.5 or newer**. Fabric API is optional.
 
 <details>
 <summary>Check which Java version you need</summary>
@@ -37,7 +37,7 @@ Supports [listed Minecraft releases](fabric/versions.lock.json) from **1.14 to 2
 | 1.17–1.17.1 | 16 |
 | 1.18–1.20.4 | 17 |
 | 1.20.5–1.21.11 | 21 |
-| 26.1–26.3 | 25 |
+| 26.1–26.4 | 25 |
 
 </details>
 
@@ -115,8 +115,9 @@ Add the settings you need to `config.yml`. Each protection applies only to the w
 </details>
 
 <details>
-<summary><strong>Minecraft 1.13+ · Phantoms</strong></summary>
+<summary><strong>Minecraft 1.13+ · Turtle eggs and phantoms</strong></summary>
 
+- **`turtleEggTrampleProtection`** - Prevent players and mobs from trampling turtle eggs.
 - **`phantomDamagePrevention`** - Prevent phantoms from damaging players or other entities.
 
 </details>
@@ -125,7 +126,7 @@ Add the settings you need to `config.yml`. Each protection applies only to the w
 <summary><strong>Minecraft 1.14+ · Ravagers, foxes, and wither roses</strong></summary>
 
 - **`ravagerBlockDestructionProtection`** - Prevent ravagers from destroying blocks.
-- **`foxBerryHarvestProtection`** - Prevent foxes from harvesting sweet berries.
+- **`foxBerryHarvestProtection`** - Prevent foxes from harvesting sweet berries and glow berries.
 - **`witherRoseFormationPrevention`** - Prevent wither roses from forming.
 
 </details>
@@ -153,7 +154,7 @@ Add the settings you need to `config.yml`. Each protection applies only to the w
 <details>
 <summary><strong>Minecraft 1.21+ · Wind charges and weaving</strong></summary>
 
-- **`windChargeBlockDestructionProtection`** - Keep wind charges from players and breezes from breaking decorated pots, chorus flowers, and pointed dripstone. Damage and knockback still apply. This works independently of decorated pot protection. Bukkit coverage depends on which block changes the server reports.
+- **`windChargeBlockDestructionProtection`** - Prevent wind charges from players and breezes from breaking fragile blocks such as decorated pots and chorus flowers. Damage and knockback still apply.
 - **`breezeWindChargeImpactCancel`** - Cancel impacts from breeze wind charges without affecting those fired by players. Damage or knockback may still occur on Bukkit or Spigot servers without Paper.
 - **`weavingCobwebFormationPrevention`** - Prevent the weaving effect from creating cobwebs.
 
@@ -169,6 +170,14 @@ Add the settings you need to `config.yml`. Each protection applies only to the w
 ### Protect blocks and decorations while keeping explosion damage
 
 - **`sulfurCubeExplosionProtection`** - Prevent sulfur cube explosions from destroying blocks while keeping explosion damage.
+
+</details>
+
+<details>
+<summary><strong>Minecraft 26.4+ · Brittle ice and sulfur cubes</strong></summary>
+
+- **`brittleIceTrampleProtection`** - Prevent players and mobs from cracking brittle ice by stepping on it.
+- **`sulfurCubeWaterFreezingPrevention`** - Prevent cold sulfur cubes from turning water into frosted ice.
 
 </details>
 

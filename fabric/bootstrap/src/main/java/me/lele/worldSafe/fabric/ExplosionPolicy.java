@@ -77,6 +77,7 @@ public final class ExplosionPolicy {
                 || !FabricServices.enabled("windChargeBlockDestructionProtection", world)) { return false; }
         String block = access.blockType(world, position);
         return "minecraft:decorated_pot".equals(block) || "minecraft:chorus_flower".equals(block)
-                || "minecraft:pointed_dripstone".equals(block);
+                || "minecraft:pointed_dripstone".equals(block) || "minecraft:sulfur_spike".equals(block)
+                || "minecraft:icicle".equals(block);
     }
 }

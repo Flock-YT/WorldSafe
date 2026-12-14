@@ -1,11 +1,9 @@
 package me.lele.worldSafe.listener.blocks.explosioncancel;
 
 import me.lele.worldSafe.compat.BlockExplosionSourceResolver;
-import me.lele.worldSafe.compat.MaterialMatcher;
+import me.lele.worldSafe.compat.RespawnAnchorUse;
 import me.lele.worldSafe.compat.ServerCapabilities;
 import me.lele.worldSafe.listener.WorldScopedFeature;
-import org.bukkit.Material;
-import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -36,15 +34,7 @@ public class RespawnAnchorExplosionCancelListener extends WorldScopedFeature {
             return;
         }
         Block block = event.getClickedBlock();
-        if (!MaterialMatcher.matches(block, "RESPAWN_ANCHOR") || !isWorldEnabled(getWorld(block))) {
-            return;
-        }
-        if (block.getWorld().getEnvironment() == World.Environment.NETHER) {
-            return;
-        }
-        int charges = capabilities.getRespawnAnchorCharges(block);
-        int maximumCharges = capabilities.getRespawnAnchorMaximumCharges(block);
-        if (charges > 0 && (event.getMaterial() != Material.GLOWSTONE || charges >= maximumCharges)) {
+        if (isWorldEnabled(getWorld(block)) && RespawnAnchorUse.explodes(event, capabilities)) {
             event.setCancelled(true);
         }
     }

@@ -126,7 +126,7 @@ class ExplosionPolicyTest extends FabricTestSupport {
     }
 
     @ParameterizedTest
-    @CsvSource({"decorated_pot,true", "chorus_flower,true", "pointed_dripstone,true", "stone,false", "lever,false", "campfire,false"})
+    @CsvSource({"decorated_pot,true", "chorus_flower,true", "pointed_dripstone,true", "sulfur_spike,true", "icicle,true", "stone,false", "lever,false", "campfire,false"})
     void windBlockFilteringPreservesUnrelatedInteractions(String block, boolean protectedBlock) throws Exception {
         configure("windChargeBlockDestructionProtection");
         overworld.blocks.put(position, "minecraft:" + block);

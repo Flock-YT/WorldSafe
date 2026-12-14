@@ -26,7 +26,7 @@ def verify(jar, report, lock):
         raise ValueError("Behavior target list differs from the version lock")
     source = (ROOT / "shared/src/main/java/me/lele/worldSafe/core/FeatureCatalog.java").read_text()
     features = dict(re.findall(r'add\(features, "([A-Za-z]+)", MinecraftVersion\.V([0-9_]+)\);', source))
-    if len(features) != 36:
+    if len(features) != 39:
         raise ValueError("Cannot resolve the complete shared feature catalog")
     seen = set()
     for target in report.get("results", []):

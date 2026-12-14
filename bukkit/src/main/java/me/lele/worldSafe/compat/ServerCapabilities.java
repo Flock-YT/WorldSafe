@@ -11,6 +11,9 @@ import org.bukkit.event.block.BlockExplodeEvent;
 import org.bukkit.event.entity.EntityDamageByBlockEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -21,6 +24,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 public final class ServerCapabilities {
 
@@ -35,6 +39,9 @@ public final class ServerCapabilities {
     private final EnumSet<Capability> capabilities;
     private final Set<String> materialNames;
     private final Set<String> entityTypeNames;
+    private final Consumer<Runnable> nextTick;
+    private final Method hand = findMethod(PlayerInteractEvent.class, "getHand");
+    private final Method offHand = findMethod(PlayerInventory.class, "getItemInOffHand");
     private final Method damageSource = findMethod(EntityDamageEvent.class, "getDamageSource");
     private final Method directEntity = damageSource == null ? null : findMethod(damageSource.getReturnType(), "getDirectEntity");
     private final Method damageBlockState = findMethod(EntityDamageByBlockEvent.class, "getDamagerBlockState");
@@ -50,7 +57,8 @@ public final class ServerCapabilities {
     private ServerCapabilities(EnumSet<Capability> capabilities, Set<String> materialNames,
             Set<String> entityTypeNames, Method explodedBlockStateMethod, Method blockDataMethod,
             Method anchorChargesMethod, Method anchorMaximumChargesMethod, Method projectileHitBlockMethod,
-            boolean paperServer, BiConsumer<Capability, Throwable> invocationFailureLogger) {
+            boolean paperServer, Consumer<Runnable> nextTick, BiConsumer<Capability, Throwable> invocationFailureLogger) {
+        this.nextTick = Objects.requireNonNull(nextTick, "nextTick");
         this.capabilities = capabilities.clone();
         if (directEntity != null || damageBlockState != null) {
             this.capabilities.add(Capability.DAMAGE_SOURCE);
@@ -72,6 +80,15 @@ public final class ServerCapabilities {
     }
 
     public static ServerCapabilities detect(BiConsumer<Capability, Throwable> invocationFailureLogger) {
+        return detect(task -> { }, invocationFailureLogger);
+    }
+
+    public void nextTick(Runnable task) {
+        nextTick.accept(task);
+    }
+
+    public static ServerCapabilities detect(Consumer<Runnable> nextTick,
+            BiConsumer<Capability, Throwable> invocationFailureLogger) {
         Method explodedState = findMethod(BlockExplodeEvent.class, "getExplodedBlockState");
         Method getBlockData = findMethod(Block.class, "getBlockData");
         Method getCharges = null;
@@ -110,7 +127,7 @@ public final class ServerCapabilities {
         }
         return new ServerCapabilities(detected, materials, entities, explodedState, getBlockData,
                 getCharges, getMaximumCharges, getHitBlock, classExists("io.papermc.paper.ServerBuildInfo"),
-                invocationFailureLogger);
+                nextTick, invocationFailureLogger);
     }
 
     public static ServerCapabilities forTesting(Set<Capability> capabilities, Set<String> materialNames,
@@ -118,7 +135,7 @@ public final class ServerCapabilities {
         EnumSet<Capability> copy = capabilities.isEmpty()
                 ? EnumSet.noneOf(Capability.class) : EnumSet.copyOf(capabilities);
         return new ServerCapabilities(copy, normalizeAll(materialNames), normalizeAll(entityTypeNames),
-                null, null, null, null, null, false, (capability, failure) -> { });
+                null, null, null, null, null, false, task -> { }, (capability, failure) -> { });
     }
 
     static ServerCapabilities forTestingWithMethods(Set<Capability> capabilities, Method explodedBlockStateMethod,
@@ -135,7 +152,7 @@ public final class ServerCapabilities {
         return new ServerCapabilities(capabilities.isEmpty() ? EnumSet.noneOf(Capability.class)
                 : EnumSet.copyOf(capabilities), Collections.<String>emptySet(), Collections.<String>emptySet(),
                 explodedBlockStateMethod, blockDataMethod, anchorChargesMethod, anchorMaximumChargesMethod,
-                projectileHitBlockMethod, false, invocationFailureLogger);
+                projectileHitBlockMethod, false, task -> { }, invocationFailureLogger);
     }
 
     public boolean has(Capability capability) {
@@ -185,6 +202,14 @@ public final class ServerCapabilities {
         }
         ((Cancellable) event).setCancelled(true);
         return true;
+    }
+
+    public boolean hasOffHandFuel(PlayerInteractEvent event) {
+        if (!"HAND".equals(String.valueOf(invoke(Capability.RESPAWN_ANCHOR_CHARGES, hand, event)))) {
+            return false;
+        }
+        Object item = invoke(Capability.RESPAWN_ANCHOR_CHARGES, offHand, event.getPlayer().getInventory());
+        return item instanceof ItemStack && ((ItemStack) item).getType() == Material.GLOWSTONE;
     }
 
     public int getRespawnAnchorCharges(Block block) {

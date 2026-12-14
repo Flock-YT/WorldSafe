@@ -34,6 +34,7 @@ public final class FeatureCatalog {
         add(features, "villagerCropModificationProtection", MinecraftVersion.V1_8_8);
         add(features, "mobDoorBreakProtection", MinecraftVersion.V1_8_8);
         add(features, "snowGolemSnowTrailPrevention", MinecraftVersion.V1_8_8);
+        add(features, "turtleEggTrampleProtection", MinecraftVersion.V1_13);
         add(features, "phantomDamagePrevention", MinecraftVersion.V1_13);
         add(features, "ravagerBlockDestructionProtection", MinecraftVersion.V1_14);
         add(features, "foxBerryHarvestProtection", MinecraftVersion.V1_14);
@@ -46,6 +47,8 @@ public final class FeatureCatalog {
         add(features, "weavingCobwebFormationPrevention", MinecraftVersion.V1_21);
         add(features, "sulfurCubeExplosionCancel", MinecraftVersion.V26_2);
         add(features, "sulfurCubeExplosionProtection", MinecraftVersion.V26_2);
+        add(features, "brittleIceTrampleProtection", MinecraftVersion.V26_4);
+        add(features, "sulfurCubeWaterFreezingPrevention", MinecraftVersion.V26_4);
         FEATURES = Collections.unmodifiableMap(features);
     }
 

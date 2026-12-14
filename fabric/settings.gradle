@@ -12,7 +12,7 @@ rootProject.name = 'WorldSafe-Fabric'
 def lock = new JsonSlurper().parse(file('versions.lock.json'))
 def known = lock.targets.collect { it.minecraft }
 def requested = providers.gradleProperty('targets').orElse(known.join(',')).get().split(',').toList()
-if (lock.gradle != gradle.gradleVersion || lock.loom != '1.17.21' || lock.loader != '0.20.1') {
+if (lock.gradle != gradle.gradleVersion || lock.loom != '1.19.7' || lock.loader != '0.20.1') {
     throw new GradleException('Build tools must match versions.lock.json')
 }
 if (lock.minimumLoader != '0.19.5') {

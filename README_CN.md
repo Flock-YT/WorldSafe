@@ -10,7 +10,7 @@ WorldSafe 可按世界或维度设置保护规则。默认开启苦力怕和 TNT
 
 ## Bukkit 插件
 
-适用于 Minecraft **1.8.8～26.3** 的 Bukkit、Spigot 和 Paper 服务器。
+适用于 Minecraft **1.8.8～26.4** 的 Bukkit、Spigot 和 Paper 服务器。
 
 1. 将 `WorldSafe-bukkit-<version>.jar` 放入服务端的 `plugins` 目录，重启服务器。
 2. 打开 `plugins/WorldSafe/config.yml`，按实际**世界名**配置保护范围。默认世界为 `world`、`world_nether` 和 `world_the_end`。
@@ -26,7 +26,7 @@ cropTrampleProtection:
 
 ## Fabric 模组
 
-支持 Minecraft **1.14～26.3** 的[指定正式版](fabric/versions.lock.json)，需要 **Fabric Loader 0.19.5 或更高版本**，无需 Fabric API。
+支持 Minecraft **1.14～26.4** 的[指定正式版](fabric/versions.lock.json)，需要 **Fabric Loader 0.19.5 或更高版本**，无需 Fabric API。
 
 <details>
 <summary>查看各游戏版本需要的 Java 版本</summary>
@@ -37,7 +37,7 @@ cropTrampleProtection:
 | 1.17～1.17.1 | 16 |
 | 1.18～1.20.4 | 17 |
 | 1.20.5～1.21.11 | 21 |
-| 26.1～26.3 | 25 |
+| 26.1～26.4 | 25 |
 
 </details>
 
@@ -113,8 +113,9 @@ cropTrampleProtection:
 </details>
 
 <details>
-<summary><strong>Minecraft 1.13+ · 幻翼</strong></summary>
+<summary><strong>Minecraft 1.13+ · 海龟蛋和幻翼</strong></summary>
 
+- **`turtleEggTrampleProtection`** - 防止玩家和生物踩碎海龟蛋。
 - **`phantomDamagePrevention`** - 防止幻翼对玩家或其他实体造成伤害。
 
 </details>
@@ -123,7 +124,7 @@ cropTrampleProtection:
 <summary><strong>Minecraft 1.14+ · 劫掠兽、狐狸和凋零玫瑰</strong></summary>
 
 - **`ravagerBlockDestructionProtection`** - 防止劫掠兽破坏方块。
-- **`foxBerryHarvestProtection`** - 防止狐狸采摘甜浆果。
+- **`foxBerryHarvestProtection`** - 防止狐狸采摘甜浆果和发光浆果。
 - **`witherRoseFormationPrevention`** - 防止生成凋零玫瑰。
 
 </details>
@@ -151,7 +152,7 @@ cropTrampleProtection:
 <details>
 <summary><strong>Minecraft 1.21+ · 风弹和盘丝效果</strong></summary>
 
-- **`windChargeBlockDestructionProtection`** - 防止玩家和旋风人发射的风弹击碎装饰陶罐、紫颂花和滴水石锥。伤害和击退仍然保留。无需另开陶罐保护。Bukkit 服能保护哪些方块取决于服务端能否检测到相应的破坏事件。
+- **`windChargeBlockDestructionProtection`** - 防止玩家和旋风人的风弹击碎装饰陶罐、紫颂花等易碎方块，保留伤害和击退。
 - **`breezeWindChargeImpactCancel`** - 取消旋风人的风弹冲击，不影响玩家发射的风弹。在非 Paper 的 Bukkit 或 Spigot 服上，仍可能受到伤害或击退。
 - **`weavingCobwebFormationPrevention`** - 防止盘丝效果生成蜘蛛网。
 
@@ -167,6 +168,14 @@ cropTrampleProtection:
 ### 保护方块和装饰实体，保留爆炸伤害
 
 - **`sulfurCubeExplosionProtection`** - 防止硫磺立方体爆炸破坏方块，但保留爆炸伤害。
+
+</details>
+
+<details>
+<summary><strong>Minecraft 26.4+ · 脆冰和硫磺立方体</strong></summary>
+
+- **`brittleIceTrampleProtection`** - 防止玩家和生物踩裂脆冰。
+- **`sulfurCubeWaterFreezingPrevention`** - 防止寒冷硫磺立方体将水冻成霜冰。
 
 </details>
 

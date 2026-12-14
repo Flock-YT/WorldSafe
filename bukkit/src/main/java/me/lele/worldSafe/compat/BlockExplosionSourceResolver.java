@@ -1,49 +1,46 @@
 package me.lele.worldSafe.compat;
 
-import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
 import org.bukkit.event.block.BlockExplodeEvent;
 
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.Map;
 import java.util.Objects;
-import java.util.function.LongSupplier;
+import java.util.function.Consumer;
 
 public final class BlockExplosionSourceResolver {
 
-    private static final long DEFAULT_TTL_NANOS = 2_000_000_000L;
-
     private final Map<BlockKey, TrackedSource> recentSources = new HashMap<>();
-    private final LongSupplier nanoTime;
-    private final long ttlNanos;
+    private final Consumer<Runnable> nextTick;
     private final ServerCapabilities capabilities;
+    private boolean cleanupScheduled;
 
     public BlockExplosionSourceResolver() {
         this(ServerCapabilities.detect());
     }
 
     public BlockExplosionSourceResolver(ServerCapabilities capabilities) {
-        this(capabilities, System::nanoTime, DEFAULT_TTL_NANOS);
+        this(capabilities, capabilities::nextTick);
     }
 
-    BlockExplosionSourceResolver(LongSupplier nanoTime, long ttlNanos) {
-        this(ServerCapabilities.detect(), nanoTime, ttlNanos);
-    }
-
-    BlockExplosionSourceResolver(ServerCapabilities capabilities, LongSupplier nanoTime, long ttlNanos) {
+    BlockExplosionSourceResolver(ServerCapabilities capabilities, Consumer<Runnable> nextTick) {
         this.capabilities = Objects.requireNonNull(capabilities, "capabilities");
-        this.nanoTime = Objects.requireNonNull(nanoTime, "nanoTime");
-        this.ttlNanos = ttlNanos;
+        this.nextTick = nextTick;
     }
 
     public void remember(Block block) {
         if (block == null) {
             return;
         }
-        purgeExpired();
+        if (!cleanupScheduled) {
+            nextTick.accept(() -> {
+                recentSources.clear();
+                cleanupScheduled = false;
+            });
+            cleanupScheduled = true;
+        }
         Block otherHalf = BedStructureResolver.DETECTED.getOtherHalf(block);
         BlockKey primaryKey = BlockKey.from(block);
         BlockKey otherKey = otherHalf == null ? null : BlockKey.from(otherHalf);
@@ -51,7 +48,7 @@ public final class BlockExplosionSourceResolver {
         if (otherKey != null) {
             consume(otherKey);
         }
-        TrackedSource source = new TrackedSource(block.getType().name(), nanoTime.getAsLong(), primaryKey, otherKey);
+        TrackedSource source = new TrackedSource(block.getType().name(), primaryKey, otherKey);
         recentSources.put(primaryKey, source);
         if (otherKey != null) {
             recentSources.put(otherKey, source);
@@ -63,7 +60,6 @@ public final class BlockExplosionSourceResolver {
             return false;
         }
 
-        purgeExpired();
         Block eventBlock = event.getBlock();
         TrackedSource tracked = eventBlock == null ? null : consume(BlockKey.from(eventBlock));
 
@@ -73,9 +69,8 @@ public final class BlockExplosionSourceResolver {
             return MaterialMatcher.matches(explodedState, materialAliases);
         }
 
-        if (eventBlock != null && eventBlock.getType() != Material.AIR
-                && MaterialMatcher.matches(eventBlock, materialAliases)) {
-            return true;
+        if (eventBlock != null && !MaterialMatcher.matches(eventBlock, "AIR", "CAVE_AIR", "VOID_AIR")) {
+            return MaterialMatcher.matches(eventBlock, materialAliases);
         }
 
         return tracked != null && MaterialMatcher.matchesName(tracked.getMaterialName(), materialAliases);
@@ -92,35 +87,19 @@ public final class BlockExplosionSourceResolver {
         return source;
     }
 
-    private void purgeExpired() {
-        long now = nanoTime.getAsLong();
-        Iterator<TrackedSource> iterator = recentSources.values().iterator();
-        while (iterator.hasNext()) {
-            if (now - iterator.next().getCreatedAtNanos() > ttlNanos) {
-                iterator.remove();
-            }
-        }
-    }
-
     private static final class TrackedSource {
         private final String materialName;
-        private final long createdAtNanos;
         private final BlockKey primaryKey;
         private final BlockKey otherKey;
 
-        private TrackedSource(String materialName, long createdAtNanos, BlockKey primaryKey, BlockKey otherKey) {
+        private TrackedSource(String materialName, BlockKey primaryKey, BlockKey otherKey) {
             this.materialName = materialName;
-            this.createdAtNanos = createdAtNanos;
             this.primaryKey = primaryKey;
             this.otherKey = otherKey;
         }
 
         private String getMaterialName() {
             return materialName;
-        }
-
-        private long getCreatedAtNanos() {
-            return createdAtNanos;
         }
     }
 

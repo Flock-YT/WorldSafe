@@ -23,7 +23,7 @@ class BlockAndDamagePolicyTest extends FabricTestSupport {
         "snow_golem,air,snow,snowGolemSnowTrailPrevention",
         "wither,dirt,air,witherExplosionProtection",
         "wither_skull,dirt,air,witherExplosionProtection",
-        "zombie,oak_door,air,mobDoorBreakProtection",
+        "sulfur_cube,water,frosted_ice,sulfurCubeWaterFreezingPrevention",
         "pig,farmland,dirt,cropTrampleProtection"
     })
     void nativeBlockChangesUseTheirActorAndDimension(String type, String before, String after, String key) throws Exception {
@@ -65,6 +65,24 @@ class BlockAndDamagePolicyTest extends FabricTestSupport {
         }
         overworld.blocks.put(position, "minecraft:oak_door");
         assertFalse(BlockPolicy.blockChange(overworld, position, "minecraft:air", entity("player")));
+    }
+
+    @Test void onlyDoorBreakingGoalProtectsDoors() throws Exception {
+        configure("mobDoorBreakProtection");
+        overworld.blocks.put(position, "minecraft:oak_door");
+        for (String type : new String[] {"tnt", "creeper", "zombie", "wither"}) {
+            assertFalse(BlockPolicy.blockChange(overworld, position, "minecraft:air", entity(type)));
+        }
+        String old = BlockPolicy.pushReason("break_door");
+        try { assertTrue(BlockPolicy.blockChange(overworld, position, "minecraft:air", entity("zombie"))); }
+        finally { BlockPolicy.restoreReason(old); }
+    }
+
+    @Test void freezingDoesNotAffectFrostWalkerOrNaturalIce() throws Exception {
+        configure("sulfurCubeWaterFreezingPrevention");
+        overworld.blocks.put(position, "minecraft:water");
+        assertFalse(BlockPolicy.blockChange(overworld, position, "minecraft:frosted_ice", entity("player")));
+        assertFalse(BlockPolicy.blockChange(overworld, position, "minecraft:ice", entity("sulfur_cube")));
     }
 
     @Test void spreadAndIgnitionRemainSeparateAndNaturalFireExtinguishingWorks() throws Exception {

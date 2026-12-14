@@ -32,7 +32,7 @@ class FeatureRegistryTest {
                 "enderDragonBlockDestructionProtection", "enderManBlockPickupProtection",
                 "silverfishBlockChangeProtection", "rabbitCropEatingProtection", "sheepGrassEatingProtection",
                 "villagerCropModificationProtection", "mobDoorBreakProtection", "snowGolemSnowTrailPrevention");
-        add(expected, MinecraftVersion.V1_13, "phantomDamagePrevention");
+        add(expected, MinecraftVersion.V1_13, "phantomDamagePrevention", "turtleEggTrampleProtection");
         add(expected, MinecraftVersion.V1_14, "ravagerBlockDestructionProtection",
                 "foxBerryHarvestProtection", "witherRoseFormationPrevention");
         add(expected, MinecraftVersion.V1_16, "respawnAnchorExplosionCancel",
@@ -42,6 +42,7 @@ class FeatureRegistryTest {
                 "breezeWindChargeImpactCancel", "weavingCobwebFormationPrevention");
         add(expected, MinecraftVersion.V26_2, "sulfurCubeExplosionCancel", "sulfurCubeExplosionProtection");
 
+        add(expected, MinecraftVersion.V26_4, "brittleIceTrampleProtection", "sulfurCubeWaterFreezingPrevention");
         assertEquals(expected.size(), WorldSafe.FEATURES.size());
         Set<String> actualKeys = new LinkedHashSet<String>();
         for (FeatureDefinition feature : WorldSafe.FEATURES) {
@@ -61,7 +62,7 @@ class FeatureRegistryTest {
                 "PRIMED_TNT", "TNT", "CREEPER", "ENDER_CRYSTAL", "END_CRYSTAL", "GHAST", "WITHER",
                 "ENDER_DRAGON", "ENDERMAN", "SILVERFISH", "RABBIT", "SHEEP", "VILLAGER", "SNOWMAN",
                 "SNOW_GOLEM", "PHANTOM", "RAVAGER", "FOX", "WIND_CHARGE", "BREEZE_WIND_CHARGE",
-                "SULFUR_CUBE", "SULPHUR_CUBE"));
+                "SULFUR_CUBE", "SULPHUR_CUBE", "BRITTLE_ICE", "TURTLE_EGG", "FROSTED_ICE"));
         ServerCapabilities capabilities = ServerCapabilities.forTesting(
                 EnumSet.allOf(ServerCapabilities.Capability.class), names, names);
 
@@ -99,6 +100,7 @@ class FeatureRegistryTest {
         if (MinecraftVersion.V1_21.equals(version)) {
             return new MinecraftVersion(1, 20, 6);
         }
+        if (MinecraftVersion.V26_4.equals(version)) return new MinecraftVersion(26, 3, 0);
         return new MinecraftVersion(26, 1, 2);
     }
 }

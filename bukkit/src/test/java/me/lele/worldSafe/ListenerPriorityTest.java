@@ -63,7 +63,7 @@ class ListenerPriorityTest {
         }
 
         assertEquals(6, observerCount);
-        assertEquals(52, modifyingCount);
+        assertEquals(56, modifyingCount);
     }
 
     private boolean isSourceObserver(Listener listener, Method method) {

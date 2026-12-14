@@ -36,7 +36,7 @@ def collect(jar, build, lock):
     source = (ROOT / "shared/src/main/java/me/lele/worldSafe/core/FeatureCatalog.java").read_text()
     features = {key: value.replace("_", ".") for key, value in re.findall(
         r'add\(features, "([A-Za-z]+)", MinecraftVersion\.V([0-9_]+)\);', source)}
-    if len(features) != 36:
+    if len(features) != 39:
         raise ValueError("The shared feature catalog is incomplete")
     def version(value):
         parts = tuple(int(part) for part in value.split("."))

@@ -12,6 +12,7 @@ public final class MinecraftVersion implements Comparable<MinecraftVersion> {
     public static final MinecraftVersion V1_20_3 = new MinecraftVersion(1, 20, 3);
     public static final MinecraftVersion V1_21 = new MinecraftVersion(1, 21, 0);
     public static final MinecraftVersion V26_2 = new MinecraftVersion(26, 2, 0);
+    public static final MinecraftVersion V26_4 = new MinecraftVersion(26, 4, 0);
 
     private static final Pattern MC_VERSION = Pattern.compile("MC:\\s*(\\d+)(?:\\.(\\d+))?(?:\\.(\\d+))?",
             Pattern.CASE_INSENSITIVE);

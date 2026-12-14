@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "scope": "code",
   "passed": true,
-  "version": "1.1.1",
-  "jarSha256": "535b160186b50b16eabb486c8837772b29b80e329df2e88228f6422dedeeb440",
+  "version": "1.1.3",
+  "jarSha256": "09ef97435414ea7f8058655ac1bcf2af808413c2195360b987ae6492e77a4e46",
   "targets": [
     "1.14",
     "1.14.1",
@@ -52,28 +52,51 @@
     "26.1.1",
     "26.1.2",
     "26.2",
-    "26.3"
+    "26.3",
+    "26.4"
   ],
   "bootstrapJava": 8,
   "unitTests": [
     {
       "class": "me.lele.worldSafe.fabric.BlockAndDamagePolicyTest",
-      "tests": 24
+      "tests": 26
     },
     {
       "class": "me.lele.worldSafe.fabric.ExplosionPolicyTest",
-      "tests": 20
+      "tests": 25
     },
     {
       "class": "me.lele.worldSafe.fabric.FabricServicesTest",
       "tests": 9
     }
   ],
+  "sharedUnitTests": [
+    {
+      "class": "me.lele.worldSafe.compat.MinecraftVersionTest",
+      "tests": 2
+    },
+    {
+      "class": "me.lele.worldSafe.core.FeatureGuideTest",
+      "tests": 2
+    },
+    {
+      "class": "me.lele.worldSafe.core.MobBlockChangesTest",
+      "tests": 22
+    },
+    {
+      "class": "me.lele.worldSafe.core.ProtectionPolicyTest",
+      "tests": 5
+    },
+    {
+      "class": "me.lele.worldSafe.core.SourceConventionsTest",
+      "tests": 1
+    }
+  ],
   "nativeModules": [
     {
       "passed": true,
-      "mixins": 63,
-      "injections": 68,
+      "mixins": 65,
+      "injections": 71,
       "shadows": 9,
       "references": 121,
       "fireBurnHook": {
@@ -83,7 +106,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "de8fdc21a3f281d3015bf3727e7465b3522acdb5419293eb6ae79dbc804c1be6",
+      "runtimeJarSha256": "9060e2da49d442473f27da2759b61ee39eb9fd148f7febea1b0849176df51e4a",
       "minecraft": "1.14",
       "java": 8,
       "namespace": "intermediary",
@@ -112,6 +135,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -125,13 +149,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 64,
-      "injections": 69,
+      "mixins": 66,
+      "injections": 72,
       "shadows": 9,
       "references": 121,
       "fireBurnHook": {
@@ -141,7 +167,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "9a490f1b4cac9aa6ac85d5c2be9dba4f20c5827fa37ba19cd44051c85b1219c2",
+      "runtimeJarSha256": "bdcffb01c83c6939766b22fbe8e18bd121f423e3eccacf30d3c7425ddbb576aa",
       "minecraft": "1.14.1",
       "java": 8,
       "namespace": "intermediary",
@@ -170,6 +196,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -183,13 +210,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 64,
-      "injections": 69,
+      "mixins": 66,
+      "injections": 72,
       "shadows": 9,
       "references": 121,
       "fireBurnHook": {
@@ -199,7 +228,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "f3b4d6b9c2cecbe9885b3f621623359f2ad396ffb2b58276e011fb65ae74fc2d",
+      "runtimeJarSha256": "207952cd7b2f859d3059c56dbf35c53015ebe3d1daa0adadf0763773b6afb1cf",
       "minecraft": "1.14.2",
       "java": 8,
       "namespace": "intermediary",
@@ -228,6 +257,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -241,13 +271,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 64,
-      "injections": 69,
+      "mixins": 66,
+      "injections": 72,
       "shadows": 9,
       "references": 121,
       "fireBurnHook": {
@@ -257,7 +289,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "ea9262b4c49ca44f32898d01205de065befd30f3b92aa6238963b946def17309",
+      "runtimeJarSha256": "4d11a9412fe306868fea624194f8f8c3c2bf79bd8fdaca26618587ae797dc253",
       "minecraft": "1.14.3",
       "java": 8,
       "namespace": "intermediary",
@@ -286,6 +318,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -299,13 +332,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 64,
-      "injections": 69,
+      "mixins": 66,
+      "injections": 72,
       "shadows": 9,
       "references": 121,
       "fireBurnHook": {
@@ -315,7 +350,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "8e5b26fd67da773265199c44e649272ed73ca0944b0ba92eb684d5c985321e18",
+      "runtimeJarSha256": "dd4e58cf8327b1d5facc48a668e7c90756cef5fc890bd254161ede2fb7d9bfb3",
       "minecraft": "1.14.4",
       "java": 8,
       "namespace": "intermediary",
@@ -344,6 +379,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -357,13 +393,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 66,
-      "injections": 70,
+      "mixins": 68,
+      "injections": 73,
       "shadows": 9,
       "references": 126,
       "fireBurnHook": {
@@ -373,7 +411,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "f0d134c79f763247418a99c2f67182d39069803422d67eff246740a0aba65613",
+      "runtimeJarSha256": "57643ef26594c74472cadefc471626a37d7f8b0c6cfccc0cb1e47f8553ffa153",
       "minecraft": "1.15",
       "java": 8,
       "namespace": "intermediary",
@@ -402,6 +440,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -415,13 +454,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 66,
-      "injections": 70,
+      "mixins": 68,
+      "injections": 73,
       "shadows": 9,
       "references": 126,
       "fireBurnHook": {
@@ -431,7 +472,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "a7b8685d1ee30a734f73df2d1b0ef19eccca6afb127e37097cb4c6998ef884de",
+      "runtimeJarSha256": "1e85b777b5975c9ecabbc50f366ebc61ff5c81aecc737110d19cdbbc48c458c2",
       "minecraft": "1.15.1",
       "java": 8,
       "namespace": "intermediary",
@@ -460,6 +501,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -473,13 +515,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 66,
-      "injections": 70,
+      "mixins": 68,
+      "injections": 73,
       "shadows": 9,
       "references": 126,
       "fireBurnHook": {
@@ -489,7 +533,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "322769f26e17f41e77c94f7fa6a11befca7f29ec25744be5aaffbc803709bdbc",
+      "runtimeJarSha256": "178114316c5662e66102abb49fcbc1e08338857b97950ddd05b84498836108c4",
       "minecraft": "1.15.2",
       "java": 8,
       "namespace": "intermediary",
@@ -518,6 +562,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -531,13 +576,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 69,
-      "injections": 73,
+      "mixins": 71,
+      "injections": 76,
       "shadows": 9,
       "references": 124,
       "fireBurnHook": {
@@ -547,7 +594,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "d4dd3af9c1c8316beae0601919ba56ddd21626646baaefd8ec9e8c83acd72a33",
+      "runtimeJarSha256": "e6a213b1693dcaef6b6afd5682f6e1fa010501e52f63a3b89478372b100040af",
       "minecraft": "1.16",
       "java": 8,
       "namespace": "intermediary",
@@ -576,6 +623,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -589,13 +637,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 69,
-      "injections": 73,
+      "mixins": 71,
+      "injections": 76,
       "shadows": 9,
       "references": 124,
       "fireBurnHook": {
@@ -605,7 +655,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "38e78cee55a5cf7b57a21efb0f35bc27855d8e52fb187865fe6ab8f407f9b4fd",
+      "runtimeJarSha256": "09c27ac2b27f8bda577765d15c69bf35d9d878a6fd9f0fe3e3d7d3a637975cc7",
       "minecraft": "1.16.1",
       "java": 8,
       "namespace": "intermediary",
@@ -634,6 +684,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -647,13 +698,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 70,
-      "injections": 74,
+      "mixins": 72,
+      "injections": 77,
       "shadows": 9,
       "references": 126,
       "fireBurnHook": {
@@ -663,7 +716,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "cbd968d04348b7a6ceeb52b7d58379970c36458b186fe3cdb6617bd9388601fb",
+      "runtimeJarSha256": "6a444e229e7b762d706cb2b44251dab6f2cbd9e1b7385829e3cb52110915a29f",
       "minecraft": "1.16.2",
       "java": 8,
       "namespace": "intermediary",
@@ -692,6 +745,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -705,13 +759,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 70,
-      "injections": 74,
+      "mixins": 72,
+      "injections": 77,
       "shadows": 9,
       "references": 126,
       "fireBurnHook": {
@@ -721,7 +777,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "248b3395ba7cd11660b405f02e8a29ee529d4fcbeac51defb63f69ab50d9b9c9",
+      "runtimeJarSha256": "f83b5e917250439ca7dbdc7c58052590147e00183453980c73f086eddb9cf7a7",
       "minecraft": "1.16.3",
       "java": 8,
       "namespace": "intermediary",
@@ -750,6 +806,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -763,13 +820,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 70,
-      "injections": 74,
+      "mixins": 72,
+      "injections": 77,
       "shadows": 9,
       "references": 126,
       "fireBurnHook": {
@@ -779,7 +838,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "b872cd26471147fd3e28ce4d9774d5d2cc05e41b9df21f9d4184de4e99814f3e",
+      "runtimeJarSha256": "ee61fdee86ec789535c2e9efbfe3920747cce754e6e6d6627fbd968c82935e26",
       "minecraft": "1.16.4",
       "java": 8,
       "namespace": "intermediary",
@@ -808,6 +867,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -821,13 +881,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 70,
-      "injections": 74,
+      "mixins": 72,
+      "injections": 77,
       "shadows": 9,
       "references": 126,
       "fireBurnHook": {
@@ -837,7 +899,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "21b46fe50e86f717ae8cb0a6d0a34e350e0d42f29427f57f76ae9a8fcaad2338",
+      "runtimeJarSha256": "718bbd0af58bc7766733a4e68045a374340c1e6be760bcaf627bf9024fe01240",
       "minecraft": "1.16.5",
       "java": 8,
       "namespace": "intermediary",
@@ -866,6 +928,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -879,13 +942,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 68,
-      "injections": 72,
+      "mixins": 70,
+      "injections": 75,
       "shadows": 9,
       "references": 122,
       "fireBurnHook": {
@@ -895,7 +960,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "ed584321c6269ae5a2043a3272fdf229e241fde69be96d07564b4d42cd81e589",
+      "runtimeJarSha256": "47398950af8d71d7af18c56865c45a9e433d567320f5976dd9da6710345f4afb",
       "minecraft": "1.17",
       "java": 16,
       "namespace": "intermediary",
@@ -924,6 +989,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -937,13 +1003,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 68,
-      "injections": 72,
+      "mixins": 70,
+      "injections": 75,
       "shadows": 9,
       "references": 122,
       "fireBurnHook": {
@@ -953,7 +1021,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "67e50edea7cde6ddb8fa8e84c7a8869d80920771b467a69fd4ebbf5a03584de8",
+      "runtimeJarSha256": "f65e4c0f91e64b4803d00036aa9251e8336fa037b8112db1198f642929949703",
       "minecraft": "1.17.1",
       "java": 16,
       "namespace": "intermediary",
@@ -982,6 +1050,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -995,13 +1064,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 68,
-      "injections": 72,
+      "mixins": 70,
+      "injections": 75,
       "shadows": 9,
       "references": 122,
       "fireBurnHook": {
@@ -1011,7 +1082,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "6c4111297caf24f33c5001af036dfc14d16f00453a6ca3e0916ebe7afcc7f1b6",
+      "runtimeJarSha256": "8acb1f8db7bcb5a7cda38252a6d6a8d4eef2664c9da861f56709ef2170a52a51",
       "minecraft": "1.18",
       "java": 17,
       "namespace": "intermediary",
@@ -1040,6 +1111,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -1053,13 +1125,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 68,
-      "injections": 72,
+      "mixins": 70,
+      "injections": 75,
       "shadows": 9,
       "references": 122,
       "fireBurnHook": {
@@ -1069,7 +1143,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "9dd5e1f6718edc3d2661a6e57e3339d9d4717fcc16ef11879d817d8871f47528",
+      "runtimeJarSha256": "d104fe63acdedc27a290043df8799e622ba7c7091664a51f382db972d12f09c1",
       "minecraft": "1.18.1",
       "java": 17,
       "namespace": "intermediary",
@@ -1098,6 +1172,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -1111,13 +1186,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 68,
-      "injections": 72,
+      "mixins": 70,
+      "injections": 75,
       "shadows": 9,
       "references": 122,
       "fireBurnHook": {
@@ -1127,7 +1204,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "27aa53bd3f3386cf7ec0e1db5316f5028b37b8a979eb24d4d77f276e5aa4646b",
+      "runtimeJarSha256": "ddf626d62a0f0282acb3d6bd166053b5f981cd5a8b62709fede4ef515ca5016c",
       "minecraft": "1.18.2",
       "java": 17,
       "namespace": "intermediary",
@@ -1156,6 +1233,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -1169,13 +1247,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 70,
-      "injections": 74,
+      "mixins": 72,
+      "injections": 77,
       "shadows": 9,
       "references": 126,
       "fireBurnHook": {
@@ -1185,7 +1265,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "fcdf52e17716424f02f46f19af0a5bd4d93688d56da9855541c2aba9eaf944aa",
+      "runtimeJarSha256": "f0f18231d1031843aa6ea0a324d1e3dff2ad543e86dbd998215e67f1e367bd08",
       "minecraft": "1.19",
       "java": 17,
       "namespace": "intermediary",
@@ -1214,6 +1294,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -1227,13 +1308,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 70,
-      "injections": 74,
+      "mixins": 72,
+      "injections": 77,
       "shadows": 9,
       "references": 126,
       "fireBurnHook": {
@@ -1243,7 +1326,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "7a8c5c0e42ae8e0846e200f30f8b0ace685515d4ffe441fe486c0900566ecaf8",
+      "runtimeJarSha256": "6c2b3ef1fa4a17607a88859fbbcf71eabb778484fb314614344c3d4e1c3b0544",
       "minecraft": "1.19.1",
       "java": 17,
       "namespace": "intermediary",
@@ -1272,6 +1355,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -1285,13 +1369,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 70,
-      "injections": 74,
+      "mixins": 72,
+      "injections": 77,
       "shadows": 9,
       "references": 126,
       "fireBurnHook": {
@@ -1301,7 +1387,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "3785aec2fa63b1e47d8319d37284e3707a6a8fc79331eb546fc79fc5b180d9a3",
+      "runtimeJarSha256": "e640f4505ed3de4dd51390c2d29271ca45025a8998a7fcd2c3b159cf4ebcaee5",
       "minecraft": "1.19.2",
       "java": 17,
       "namespace": "intermediary",
@@ -1330,6 +1416,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -1343,13 +1430,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 71,
-      "injections": 75,
+      "mixins": 73,
+      "injections": 78,
       "shadows": 9,
       "references": 128,
       "fireBurnHook": {
@@ -1359,7 +1448,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "73593b678154658948b9d05705e1a9e8adad41bfc4cb126d02ed60b55870e23c",
+      "runtimeJarSha256": "347ad056592e86f3f8e03e4c9610f34f766be273020f861a5a358ce1d1c8f250",
       "minecraft": "1.19.3",
       "java": 17,
       "namespace": "intermediary",
@@ -1388,6 +1477,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -1401,13 +1491,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 71,
-      "injections": 75,
+      "mixins": 73,
+      "injections": 78,
       "shadows": 9,
       "references": 128,
       "fireBurnHook": {
@@ -1417,7 +1509,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "a06397cf3651cbd18fbc507f2a52f1109fa4d78b4a5b9517a52deada64d6381a",
+      "runtimeJarSha256": "7b279600f0051323b6659ce1d9b7bcadd8826403da58662ddd5499068b18ac54",
       "minecraft": "1.19.4",
       "java": 17,
       "namespace": "intermediary",
@@ -1446,6 +1538,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -1459,13 +1552,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 71,
-      "injections": 75,
+      "mixins": 73,
+      "injections": 78,
       "shadows": 9,
       "references": 128,
       "fireBurnHook": {
@@ -1475,7 +1570,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "668431391748b9bb30e4b94639c5c3c8efb22b17cb5f24cb6ab9e1f86909131a",
+      "runtimeJarSha256": "70b3cd37b5b2d5acd592a8c8c84ed0d342ccd31f7c3684e3be5ad747525661ea",
       "minecraft": "1.20",
       "java": 17,
       "namespace": "intermediary",
@@ -1504,6 +1599,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -1517,13 +1613,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 71,
-      "injections": 75,
+      "mixins": 73,
+      "injections": 78,
       "shadows": 9,
       "references": 128,
       "fireBurnHook": {
@@ -1533,7 +1631,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "b08133702f14a1f69aeaf55bf8abb380d7e56df7a01ab40d7e2bbaed880c01f2",
+      "runtimeJarSha256": "fe07c1c4b70e0b523af496ce48bb5dcc6a03a48e7737e97eef762debebc8b205",
       "minecraft": "1.20.1",
       "java": 17,
       "namespace": "intermediary",
@@ -1562,6 +1660,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -1575,13 +1674,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 71,
-      "injections": 75,
+      "mixins": 73,
+      "injections": 78,
       "shadows": 9,
       "references": 128,
       "fireBurnHook": {
@@ -1591,7 +1692,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "fdb40c828ec891604644202822c0e120f6df243b673b3080aaddf1f048975a9b",
+      "runtimeJarSha256": "34b140ae99fd46190e2e6f454ecf62970673c9b5be881dc5ffa51ed99be4870d",
       "minecraft": "1.20.2",
       "java": 17,
       "namespace": "intermediary",
@@ -1620,6 +1721,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -1633,13 +1735,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 72,
-      "injections": 76,
+      "mixins": 74,
+      "injections": 79,
       "shadows": 9,
       "references": 127,
       "fireBurnHook": {
@@ -1649,7 +1753,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "cbf19b31d1d4ea49b8930368fde659f2d4987d54fd84c034655ef22352eb9973",
+      "runtimeJarSha256": "04f97d7380d843df176894f175f98b990decc67edc4e9fd6d927478a430c1d08",
       "minecraft": "1.20.3",
       "java": 17,
       "namespace": "intermediary",
@@ -1678,6 +1782,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -1691,13 +1796,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 72,
-      "injections": 76,
+      "mixins": 74,
+      "injections": 79,
       "shadows": 9,
       "references": 127,
       "fireBurnHook": {
@@ -1707,7 +1814,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "fd317f9e2d95aedf6b669f0bf22e281209a8b01eb26a3c32bfd230a4c33d8e6c",
+      "runtimeJarSha256": "7bf217e94ab540a684f60fc8bd3d73c0a8b22e94d904042bef0be8dc6a1a8ddd",
       "minecraft": "1.20.4",
       "java": 17,
       "namespace": "intermediary",
@@ -1736,6 +1843,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -1749,13 +1857,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 72,
-      "injections": 76,
+      "mixins": 74,
+      "injections": 79,
       "shadows": 9,
       "references": 127,
       "fireBurnHook": {
@@ -1765,7 +1875,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "9b8381d15e04a394375ad016017f35b64e9df6f3fed123aeafaf46225ecd1ee0",
+      "runtimeJarSha256": "ed69c89709290d70e58cd6911edb9e91bb1615e1bd9b5f54cfb5ba31c9d5645d",
       "minecraft": "1.20.5",
       "java": 21,
       "namespace": "intermediary",
@@ -1794,6 +1904,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -1807,13 +1918,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 72,
-      "injections": 76,
+      "mixins": 74,
+      "injections": 79,
       "shadows": 9,
       "references": 127,
       "fireBurnHook": {
@@ -1823,7 +1936,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "3b79f18916d8fb158bdf35dfda182cfdb96a174f5c597341a110263875e4b8a9",
+      "runtimeJarSha256": "a0c0f4e13b3f756d73988c9fed2163f9c4c1a50058caa21a5502dfdd87a80ada",
       "minecraft": "1.20.6",
       "java": 21,
       "namespace": "intermediary",
@@ -1852,6 +1965,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -1865,13 +1979,15 @@
         "breezeWindChargeImpactCancel",
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 77,
-      "injections": 81,
+      "mixins": 79,
+      "injections": 84,
       "shadows": 9,
       "references": 131,
       "fireBurnHook": {
@@ -1881,7 +1997,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "50747e23a0d83400a97398f305494f0ed89802eaad8f22e61af12e275c02f2d1",
+      "runtimeJarSha256": "0b57103a2ec57e64436733302d7826cb51bb6bec69936457c7827c15db079450",
       "minecraft": "1.21",
       "java": 21,
       "namespace": "intermediary",
@@ -1910,6 +2026,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -1923,13 +2040,15 @@
       ],
       "notApplicableFeatures": [
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 77,
-      "injections": 81,
+      "mixins": 79,
+      "injections": 84,
       "shadows": 9,
       "references": 131,
       "fireBurnHook": {
@@ -1939,7 +2058,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "bad0e46a2ed8e3637c15dd804ac239865d553d30be2f922bf3a0d37a14fc6b34",
+      "runtimeJarSha256": "d2a025347a8257701cdb74304e2747d2f0d41882c42c263710c9db137faca865",
       "minecraft": "1.21.1",
       "java": 21,
       "namespace": "intermediary",
@@ -1968,6 +2087,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -1981,13 +2101,15 @@
       ],
       "notApplicableFeatures": [
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 83,
-      "injections": 86,
+      "mixins": 85,
+      "injections": 89,
       "shadows": 7,
       "references": 141,
       "fireBurnHook": {
@@ -1997,7 +2119,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "d1f6ac46b3c1f97779f7ae41795ead02548cf1e0230897a3042b9b1c6b6c029f",
+      "runtimeJarSha256": "1c10f530e7fd258dcf618d82f3b81ffa3f55dd5129e8bb3eac107f0e0a8f3c2e",
       "minecraft": "1.21.2",
       "java": 21,
       "namespace": "intermediary",
@@ -2026,6 +2148,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -2039,13 +2162,15 @@
       ],
       "notApplicableFeatures": [
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 83,
-      "injections": 86,
+      "mixins": 85,
+      "injections": 89,
       "shadows": 7,
       "references": 141,
       "fireBurnHook": {
@@ -2055,7 +2180,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "bc1ce518e2c79ebd66decb148a5b662f41d6dc91ad895a31cba715f651114bb5",
+      "runtimeJarSha256": "d2638e8fdc9f3455dc698ec386485d4d589349f7be35cab592ad5178053c6129",
       "minecraft": "1.21.3",
       "java": 21,
       "namespace": "intermediary",
@@ -2084,6 +2209,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -2097,13 +2223,15 @@
       ],
       "notApplicableFeatures": [
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 83,
-      "injections": 86,
+      "mixins": 85,
+      "injections": 89,
       "shadows": 7,
       "references": 141,
       "fireBurnHook": {
@@ -2113,7 +2241,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "a454b3acb64981a53f035d7f332295b0e9c5ca1f6a6e51b42adb1b51d3bcfc58",
+      "runtimeJarSha256": "695876aec51a8fae31a879df3394f28cf20b7efbee2c0594cc7dcca12b7cfa8b",
       "minecraft": "1.21.4",
       "java": 21,
       "namespace": "intermediary",
@@ -2142,6 +2270,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -2155,13 +2284,15 @@
       ],
       "notApplicableFeatures": [
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 83,
-      "injections": 86,
+      "mixins": 85,
+      "injections": 89,
       "shadows": 7,
       "references": 141,
       "fireBurnHook": {
@@ -2171,7 +2302,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "8c9a6ad9f85ef2a5dc41988acf3456786b0235d560ab92557d3d3ddf5f3148e4",
+      "runtimeJarSha256": "8aa819711598bbd16484c16751844648e88ce406f35c771e9ff8dc14a9ce6b80",
       "minecraft": "1.21.5",
       "java": 21,
       "namespace": "intermediary",
@@ -2200,6 +2331,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -2213,13 +2345,15 @@
       ],
       "notApplicableFeatures": [
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 83,
-      "injections": 86,
+      "mixins": 85,
+      "injections": 89,
       "shadows": 7,
       "references": 141,
       "fireBurnHook": {
@@ -2229,7 +2363,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "2c1a88d2717fc711656ede3db08c53cd16a36b96c5ca2c794608ab69cf1502f7",
+      "runtimeJarSha256": "28ab83b4891d7a23f4a406a2e71ccc98d3f87334b3ca2422cd82fbf9ad0d92d0",
       "minecraft": "1.21.6",
       "java": 21,
       "namespace": "intermediary",
@@ -2258,6 +2392,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -2271,13 +2406,15 @@
       ],
       "notApplicableFeatures": [
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 83,
-      "injections": 86,
+      "mixins": 85,
+      "injections": 89,
       "shadows": 7,
       "references": 141,
       "fireBurnHook": {
@@ -2287,7 +2424,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "d3c8e0d33ac2a065c0be6c81feed493eed065c02e11448a00e27daa621a15e11",
+      "runtimeJarSha256": "2ca7605fe50614973fcbe2c0c7c7a457057b3915202e15525966a9e02855c604",
       "minecraft": "1.21.7",
       "java": 21,
       "namespace": "intermediary",
@@ -2316,6 +2453,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -2329,13 +2467,15 @@
       ],
       "notApplicableFeatures": [
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 83,
-      "injections": 86,
+      "mixins": 85,
+      "injections": 89,
       "shadows": 7,
       "references": 141,
       "fireBurnHook": {
@@ -2345,7 +2485,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "8e6ee7120281d64834f85d68819fdcf033e3402ac7a448c6c3606634dacdd2e7",
+      "runtimeJarSha256": "c2733158b17490b7077a943423d2740a7d9747359034e343618095ea1ff65e1d",
       "minecraft": "1.21.8",
       "java": 21,
       "namespace": "intermediary",
@@ -2374,6 +2514,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -2387,13 +2528,15 @@
       ],
       "notApplicableFeatures": [
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 83,
-      "injections": 86,
+      "mixins": 85,
+      "injections": 89,
       "shadows": 7,
       "references": 143,
       "fireBurnHook": {
@@ -2403,7 +2546,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "f989501988c20c823d630a8158553b72a7b58ff53d7d667bda4050d53d76883c",
+      "runtimeJarSha256": "9b71889ba8e14eea1c2a19c03f69f5b0ede7a8a0d95611f0b7d81c4e20be7f95",
       "minecraft": "1.21.9",
       "java": 21,
       "namespace": "intermediary",
@@ -2432,6 +2575,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -2445,13 +2589,15 @@
       ],
       "notApplicableFeatures": [
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 83,
-      "injections": 86,
+      "mixins": 85,
+      "injections": 89,
       "shadows": 7,
       "references": 143,
       "fireBurnHook": {
@@ -2461,7 +2607,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "7f3a0e1e1496ccff987e04e0546a1d5c4b42ea8c2ee7c520b2c605a9340e370a",
+      "runtimeJarSha256": "3664c0192e6da2619439650795736694947b1df990a2de72d3f9087750f37743",
       "minecraft": "1.21.10",
       "java": 21,
       "namespace": "intermediary",
@@ -2490,6 +2636,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -2503,13 +2650,15 @@
       ],
       "notApplicableFeatures": [
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 84,
-      "injections": 87,
+      "mixins": 86,
+      "injections": 90,
       "shadows": 7,
       "references": 156,
       "fireBurnHook": {
@@ -2519,7 +2668,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "67487e36e63e0f0d5fab926bd89cd5177e9d72f4a16808e0896042a5b4bec1ec",
+      "runtimeJarSha256": "164329469184b9bd47d572db7b20fb65d0efcb7b1ecf5ba7d12a7d7d99610672",
       "minecraft": "1.21.11",
       "java": 21,
       "namespace": "intermediary",
@@ -2548,6 +2697,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -2561,13 +2711,15 @@
       ],
       "notApplicableFeatures": [
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 84,
-      "injections": 88,
+      "mixins": 86,
+      "injections": 91,
       "shadows": 7,
       "references": 158,
       "fireBurnHook": {
@@ -2577,7 +2729,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "192f783a7b51a9f38afeff4f0c4a09f72830317dc61a0f374e5d790c099f2356",
+      "runtimeJarSha256": "255c9949a367d5b724a221e94b54ac8fd7900d702eca383301bbf0bd9216d0ee",
       "minecraft": "26.1",
       "java": 25,
       "namespace": "official",
@@ -2606,6 +2758,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -2619,13 +2772,15 @@
       ],
       "notApplicableFeatures": [
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 84,
-      "injections": 88,
+      "mixins": 86,
+      "injections": 91,
       "shadows": 7,
       "references": 158,
       "fireBurnHook": {
@@ -2635,7 +2790,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "e4138751e3d9634f4b9ac335ae898a7f630fdb48c282613f27219cf7fd47132f",
+      "runtimeJarSha256": "3a5eeff6348c200b12e0d1c92dd8826eb1f999af669a456f05b744dff4a1ec3f",
       "minecraft": "26.1.1",
       "java": 25,
       "namespace": "official",
@@ -2664,6 +2819,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -2677,13 +2833,15 @@
       ],
       "notApplicableFeatures": [
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 84,
-      "injections": 88,
+      "mixins": 86,
+      "injections": 91,
       "shadows": 7,
       "references": 158,
       "fireBurnHook": {
@@ -2693,7 +2851,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "a64604a748f01add390467e0df83e1b55ef4a055709f83aa86910833e68660fa",
+      "runtimeJarSha256": "be88fa33b3ddce660a5930cd24cfae13d5966f5a64e4cc6e540ebf8063a9f706",
       "minecraft": "26.1.2",
       "java": 25,
       "namespace": "official",
@@ -2722,6 +2880,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -2735,13 +2894,15 @@
       ],
       "notApplicableFeatures": [
         "sulfurCubeExplosionCancel",
-        "sulfurCubeExplosionProtection"
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ]
     },
     {
       "passed": true,
-      "mixins": 84,
-      "injections": 88,
+      "mixins": 86,
+      "injections": 91,
       "shadows": 7,
       "references": 160,
       "fireBurnHook": {
@@ -2751,7 +2912,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "3ecfd0c205a986d2afb18d852a04437f0d8390d9575e6f144ec0a7714c7e33f5",
+      "runtimeJarSha256": "3e7294c8315e64a8c3af5f43067e9ef2abbc514d646294b3224227ce803c9549",
       "minecraft": "26.2",
       "java": 25,
       "namespace": "official",
@@ -2780,6 +2941,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -2793,12 +2955,15 @@
         "sulfurCubeExplosionCancel",
         "sulfurCubeExplosionProtection"
       ],
-      "notApplicableFeatures": []
+      "notApplicableFeatures": [
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
+      ]
     },
     {
       "passed": true,
-      "mixins": 85,
-      "injections": 89,
+      "mixins": 87,
+      "injections": 92,
       "shadows": 7,
       "references": 152,
       "fireBurnHook": {
@@ -2808,7 +2973,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "7d0337885d3bc66bb316d3af66f4b422c94337cd2a8fc600b4f3aad150073ab7",
+      "runtimeJarSha256": "4559d2cb57e96a873f0839013a5377edc056101337b944edc21172236f5f893b",
       "minecraft": "26.3",
       "java": 25,
       "namespace": "official",
@@ -2837,6 +3002,7 @@
         "villagerCropModificationProtection",
         "mobDoorBreakProtection",
         "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
         "phantomDamagePrevention",
         "ravagerBlockDestructionProtection",
         "foxBerryHarvestProtection",
@@ -2849,6 +3015,69 @@
         "weavingCobwebFormationPrevention",
         "sulfurCubeExplosionCancel",
         "sulfurCubeExplosionProtection"
+      ],
+      "notApplicableFeatures": [
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
+      ]
+    },
+    {
+      "passed": true,
+      "mixins": 88,
+      "injections": 93,
+      "shadows": 6,
+      "references": 152,
+      "fireBurnHook": {
+        "passed": true,
+        "target": "net/minecraft/world/level/block/FireBlock",
+        "method": "checkBurnOut(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;ILnet/minecraft/util/RandomSource;I)V",
+        "at": "HEAD",
+        "cancellable": true
+      },
+      "runtimeJarSha256": "ad448b090339b23258e69b81244eacbe345fbd7d0cb7d0d33b32deb2130f01c1",
+      "minecraft": "26.4",
+      "java": 25,
+      "namespace": "official",
+      "applicableFeatures": [
+        "bedExplosionCancel",
+        "tntExplosionCancel",
+        "bedExplosionProtection",
+        "tntExplosionProtection",
+        "creeperExplosionCancel",
+        "endCrystalExplosionCancel",
+        "ghastExplosionCancel",
+        "witherExplosionCancel",
+        "creeperExplosionProtection",
+        "endCrystalExplosionPrevention",
+        "ghastExplosionProtection",
+        "witherExplosionProtection",
+        "cropTrampleProtection",
+        "dragonEggTeleportationPrevention",
+        "fireSpreadPrevention",
+        "fireIgnitionPrevention",
+        "enderDragonBlockDestructionProtection",
+        "enderManBlockPickupProtection",
+        "silverfishBlockChangeProtection",
+        "rabbitCropEatingProtection",
+        "sheepGrassEatingProtection",
+        "villagerCropModificationProtection",
+        "mobDoorBreakProtection",
+        "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
+        "phantomDamagePrevention",
+        "ravagerBlockDestructionProtection",
+        "foxBerryHarvestProtection",
+        "witherRoseFormationPrevention",
+        "respawnAnchorExplosionCancel",
+        "respawnAnchorExplosionPrevention",
+        "decoratedPotProjectileProtection",
+        "windChargeBlockDestructionProtection",
+        "breezeWindChargeImpactCancel",
+        "weavingCobwebFormationPrevention",
+        "sulfurCubeExplosionCancel",
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
       ],
       "notApplicableFeatures": []
     }
@@ -2878,6 +3107,7 @@
     "villagerCropModificationProtection": "1.8.8",
     "mobDoorBreakProtection": "1.8.8",
     "snowGolemSnowTrailPrevention": "1.8.8",
+    "turtleEggTrampleProtection": "1.13",
     "phantomDamagePrevention": "1.13",
     "ravagerBlockDestructionProtection": "1.14",
     "foxBerryHarvestProtection": "1.14",
@@ -2889,7 +3119,9 @@
     "breezeWindChargeImpactCancel": "1.21",
     "weavingCobwebFormationPrevention": "1.21",
     "sulfurCubeExplosionCancel": "26.2",
-    "sulfurCubeExplosionProtection": "26.2"
+    "sulfurCubeExplosionProtection": "26.2",
+    "brittleIceTrampleProtection": "26.4",
+    "sulfurCubeWaterFreezingPrevention": "26.4"
   },
   "inGameAcceptanceRequired": false,
   "limitations": [
