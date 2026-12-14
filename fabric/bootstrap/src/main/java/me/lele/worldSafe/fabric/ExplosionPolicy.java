@@ -63,17 +63,10 @@ public final class ExplosionPolicy {
 
     // Exclude decorations before both damage and knockback, without modifying the world's list.
     public static <T> List<T> explosionTargets(Object world, Object source, List<T> targets) {
+        if (action(world, source) != ExplosionAction.PROTECT_BLOCKS) { return targets; }
         NativeAccess access = FabricServices.nativeAccess();
-        if (!"minecraft:creeper".equals(access.entityType(source))
-                || !FabricServices.enabled("creeperExplosionProtection", world)) {
-            return targets;
-        }
         List<T> filtered = new ArrayList<T>(targets);
-        filtered.removeIf(target -> {
-            String type = access.entityType(target);
-            return "minecraft:item_frame".equals(type) || "minecraft:glow_item_frame".equals(type)
-                    || "minecraft:painting".equals(type);
-        });
+        filtered.removeIf(target -> ProtectionPolicy.isExplosionDecoration(access.entityType(target)));
         return filtered;
     }
 

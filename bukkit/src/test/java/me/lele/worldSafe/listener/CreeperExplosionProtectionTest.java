@@ -1,6 +1,7 @@
 package me.lele.worldSafe.listener;
 
 import me.lele.worldSafe.listener.entities.explosionprevention.CreeperExplosionProtectionListener;
+import me.lele.worldSafe.compat.ServerCapabilities;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.block.Block;
@@ -24,8 +25,12 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class CreeperExplosionProtectionTest {
-    private final CreeperExplosionProtectionListener listener =
-            new CreeperExplosionProtectionListener(Collections.singletonList("enabled"));
+    private final DecorationExplosionListener listener =
+            new DecorationExplosionListener(ServerCapabilities.detect(), task -> {});
+
+    CreeperExplosionProtectionTest() {
+        listener.enable("creeperExplosionProtection", Collections.singletonList("enabled"));
+    }
     private final World world = mock(World.class);
     private final Entity creeper = entity(Entity.class, EntityType.CREEPER);
 
@@ -66,7 +71,7 @@ class CreeperExplosionProtectionTest {
         }
         assertFalse(damageCancelled(creeper, frame, DamageCause.ENTITY_ATTACK));
         assertFalse(brokenByCreeperIsCancelled(entity(Hanging.class, EntityType.LEASH_HITCH)));
-        for (EntityType type : new EntityType[] {EntityType.PLAYER, EntityType.PIG, EntityType.ARMOR_STAND}) {
+        for (EntityType type : new EntityType[] {EntityType.PLAYER, EntityType.PIG, EntityType.DROPPED_ITEM}) {
             assertFalse(damageCancelled(creeper, entity(Entity.class, type), DamageCause.ENTITY_EXPLOSION));
         }
     }
@@ -77,7 +82,7 @@ class CreeperExplosionProtectionTest {
         List<Block> blocks = new ArrayList<Block>();
         blocks.add(mock(Block.class));
         EntityExplodeEvent event = new EntityExplodeEvent(creeper, new Location(world, 0, 64, 0), blocks, 1);
-        listener.onCreeperExplode(event);
+        new CreeperExplosionProtectionListener(Collections.singletonList("enabled")).onCreeperExplode(event);
         assertTrue(blocks.isEmpty());
         assertFalse(event.isCancelled());
     }

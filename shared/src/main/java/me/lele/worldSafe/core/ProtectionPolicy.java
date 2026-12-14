@@ -26,6 +26,12 @@ public final class ProtectionPolicy {
         selectors = Collections.unmodifiableMap(active);
     }
 
+    /** Vanilla entity identifiers, normalized by each platform. */
+    public static boolean isExplosionDecoration(String id) {
+        return "minecraft:item_frame".equals(id) || "minecraft:glow_item_frame".equals(id)
+                || "minecraft:painting".equals(id) || "minecraft:armor_stand".equals(id);
+    }
+
     public boolean enabled(String key, String world) {
         WorldSelector selector = selectors.get(key);
         return selector != null && selector.matches(world);

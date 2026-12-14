@@ -7,6 +7,7 @@ import me.lele.worldSafe.config.ConfigManager;
 import me.lele.worldSafe.config.WorldSafeConfig;
 import me.lele.worldSafe.feature.FeatureDefinition;
 import me.lele.worldSafe.core.FeatureCatalog;
+import me.lele.worldSafe.listener.DecorationExplosionListener;
 import me.lele.worldSafe.listener.ListenerManager;
 import me.lele.worldSafe.listener.blocks.explosioncancel.BedExplosionCancelListener;
 import me.lele.worldSafe.listener.blocks.explosioncancel.RespawnAnchorExplosionCancelListener;
@@ -244,6 +245,8 @@ public final class WorldSafe extends JavaPlugin {
             return created;
         }
 
+        DecorationExplosionListener decorations = new DecorationExplosionListener(capabilities,
+                task -> getServer().getScheduler().runTask(this, task));
         for (FeatureDefinition feature : FEATURES) {
             List<String> worlds = config.getWorlds(feature.getConfigKey());
             if (worlds.isEmpty()) {
@@ -257,6 +260,7 @@ public final class WorldSafe extends JavaPlugin {
             warnAboutBestEffortCancellation(feature.getConfigKey());
             try {
                 created.add(feature.createListener(worlds, capabilities));
+                decorations.enable(feature.getConfigKey(), worlds);
             } catch (RuntimeException exception) {
                 getLogger().severe("Failed to create feature '" + feature.getConfigKey() + "': "
                         + exception.getMessage());
@@ -266,6 +270,9 @@ public final class WorldSafe extends JavaPlugin {
                         + error.getClass().getSimpleName());
                 return null;
             }
+        }
+        if (decorations.isActive()) {
+            created.add(decorations);
         }
         return created;
     }

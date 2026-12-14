@@ -3,10 +3,13 @@ package me.lele.worldSafe.compat;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
 import org.bukkit.event.block.BlockExplodeEvent;
+import org.bukkit.event.entity.EntityDamageByBlockEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
 
 import java.lang.reflect.InvocationTargetException;
@@ -23,6 +26,7 @@ public final class ServerCapabilities {
 
     public enum Capability {
         EXPLODED_BLOCK_STATE,
+        DAMAGE_SOURCE,
         RESPAWN_ANCHOR_CHARGES,
         PROJECTILE_HIT_BLOCK,
         PROJECTILE_HIT_CANCELLABLE
@@ -31,6 +35,9 @@ public final class ServerCapabilities {
     private final EnumSet<Capability> capabilities;
     private final Set<String> materialNames;
     private final Set<String> entityTypeNames;
+    private final Method damageSource = findMethod(EntityDamageEvent.class, "getDamageSource");
+    private final Method directEntity = damageSource == null ? null : findMethod(damageSource.getReturnType(), "getDirectEntity");
+    private final Method damageBlockState = findMethod(EntityDamageByBlockEvent.class, "getDamagerBlockState");
     private final Method explodedBlockStateMethod;
     private final Method blockDataMethod;
     private final Method anchorChargesMethod;
@@ -45,6 +52,9 @@ public final class ServerCapabilities {
             Method anchorChargesMethod, Method anchorMaximumChargesMethod, Method projectileHitBlockMethod,
             boolean paperServer, BiConsumer<Capability, Throwable> invocationFailureLogger) {
         this.capabilities = capabilities.clone();
+        if (directEntity != null || damageBlockState != null) {
+            this.capabilities.add(Capability.DAMAGE_SOURCE);
+        }
         this.materialNames = Collections.unmodifiableSet(new LinkedHashSet<String>(materialNames));
         this.entityTypeNames = Collections.unmodifiableSet(new LinkedHashSet<String>(entityTypeNames));
         this.explodedBlockStateMethod = explodedBlockStateMethod;
@@ -142,6 +152,21 @@ public final class ServerCapabilities {
 
     public boolean hasEntityType(String... aliases) {
         return containsAlias(entityTypeNames, aliases, false);
+    }
+
+    public Entity getDirectEntity(EntityDamageEvent event) {
+        Object source = invoke(Capability.DAMAGE_SOURCE, damageSource, event);
+        Object direct = invoke(Capability.DAMAGE_SOURCE, directEntity, source);
+        return direct instanceof Entity ? (Entity) direct : null;
+    }
+
+    public BlockState getDamageBlockState(EntityDamageByBlockEvent event) {
+        Object state = invoke(Capability.DAMAGE_SOURCE, damageBlockState, event);
+        return state instanceof BlockState ? (BlockState) state : null;
+    }
+
+    public Block explosionCenter(Block bed) {
+        return BedStructureResolver.explosionCenter(bed);
     }
 
     public BlockState getExplodedBlockState(BlockExplodeEvent event) {

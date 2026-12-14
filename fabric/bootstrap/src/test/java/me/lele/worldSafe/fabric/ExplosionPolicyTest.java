@@ -3,18 +3,19 @@ package me.lele.worldSafe.fabric;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import java.util.ArrayList;
 import java.util.List;
 import static me.lele.worldSafe.core.ProtectionPolicy.ExplosionAction.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ExplosionPolicyTest extends FabricTestSupport {
-    @Test void creeperExplosionSkipsOnlyFramesAndPaintingsInProtectedDimensions() throws Exception {
-        configure("creeperExplosionProtection", "tntExplosionProtection");
+    @Test void decorationProtectionFollowsReloadAndWorldScope() throws Exception {
+        configure("creeperExplosionProtection");
         Entity creeper = entity("creeper");
         Entity player = entity("player"), pig = entity("pig"), stand = entity("armor_stand");
         List<Entity> targets = List.of(entity("painting"), player, entity("item_frame"), pig,
                 entity("glow_item_frame"), stand);
-        assertEquals(List.of(player, pig, stand), ExplosionPolicy.explosionTargets(overworld, creeper, targets));
+        assertEquals(List.of(player, pig), ExplosionPolicy.explosionTargets(overworld, creeper, targets));
         assertSame(targets, ExplosionPolicy.explosionTargets(nether, creeper, targets));
         assertSame(targets, ExplosionPolicy.explosionTargets(overworld, entity("tnt"), targets));
         assertSame(targets, ExplosionPolicy.explosionTargets(overworld, null, targets));
@@ -22,7 +23,7 @@ class ExplosionPolicyTest extends FabricTestSupport {
         Source console = new Source(server, true);
         write("enabled: [\n");
         assertEquals(0, FabricServices.command(console, true));
-        assertEquals(List.of(player, pig, stand), ExplosionPolicy.explosionTargets(overworld, creeper, targets));
+        assertEquals(List.of(player, pig), ExplosionPolicy.explosionTargets(overworld, creeper, targets));
         write("enabled: true\nenabled-bstats: false\n");
         assertEquals(1, FabricServices.command(console, true));
         assertSame(targets, ExplosionPolicy.explosionTargets(overworld, creeper, targets));
@@ -48,8 +49,40 @@ class ExplosionPolicyTest extends FabricTestSupport {
         assertEquals(NORMAL, ExplosionPolicy.action(nether, source));
         configure(protect);
         assertEquals(PROTECT_BLOCKS, ExplosionPolicy.action(overworld, source));
+        Entity mob = entity("pig"), drop = entity("item"), cart = entity("minecart");
+        List<Entity> all = List.of(mob, entity("item_frame"), entity("glow_item_frame"), drop,
+                entity("painting"), entity("armor_stand"), cart);
+        assertEquals(List.of(mob, drop, cart), ExplosionPolicy.explosionTargets(overworld, source, all));
+        assertSame(all, ExplosionPolicy.explosionTargets(nether, source, all));
         configure();
+        assertSame(all, ExplosionPolicy.explosionTargets(overworld, source, all));
         assertEquals(NORMAL, ExplosionPolicy.action(overworld, source));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"bed,bedExplosionProtection", "anchor,respawnAnchorExplosionPrevention"})
+    void nestedBlastsNeverShareDecorationProtection(String role, String key) throws Exception {
+        Entity tnt = entity("tnt"), creeper = entity("creeper");
+        List<Entity> decorations = List.of(entity("painting"), entity("armor_stand"),
+                entity("item_frame"), entity("glow_item_frame"));
+        for (int mask = 0; mask < 8; mask++) {
+            boolean protectBlock = (mask & 1) != 0, protectTnt = (mask & 2) != 0, protectCreeper = (mask & 4) != 0;
+            List<String> keys = new ArrayList<>();
+            if (protectBlock) keys.add(key);
+            if (protectTnt) keys.add("tntExplosionProtection");
+            if (protectCreeper) keys.add("creeperExplosionProtection");
+            configure(keys.toArray(new String[0]));
+            assertEquals(protectTnt, ExplosionPolicy.explosionTargets(overworld, tnt, decorations).isEmpty());
+            String previous = ExplosionPolicy.pushBlockSource(role);
+            try {
+                assertEquals(protectBlock, ExplosionPolicy.explosionTargets(overworld, null, decorations).isEmpty());
+                assertEquals(protectTnt, ExplosionPolicy.explosionTargets(overworld, tnt, decorations).isEmpty());
+                assertEquals(protectCreeper, ExplosionPolicy.explosionTargets(overworld, creeper, decorations).isEmpty());
+                assertEquals(protectBlock, ExplosionPolicy.explosionTargets(overworld, null, decorations).isEmpty());
+                assertSame(decorations, ExplosionPolicy.explosionTargets(nether, null, decorations));
+            } finally { ExplosionPolicy.restoreBlockSource(previous); }
+            assertSame(decorations, ExplosionPolicy.explosionTargets(overworld, null, decorations));
+        }
     }
 
     @Test void fireballsFromOtherOwnersAreUnaffected() throws Exception {

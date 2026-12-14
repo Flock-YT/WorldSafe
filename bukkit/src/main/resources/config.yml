@@ -6,8 +6,6 @@ enabled-bstats: true
 
 # Configure only the features you need, leave out the ones you don't need.
 # 你需要什么功能就配置什么，用不到的功能就直接不配置就行
-# For example, the configuration below means creeper explosions spare blocks, paintings, item frames and their contents in the listed worlds.
-# 例如下面的配置保护所列世界中的方块、画、普通和发光物品展示框及框内物品，防止苦力怕爆炸破坏它们。
 # To add more features, continue configuring as shown in the second example below.
 # 要继续添加功能就继续配置就行，就像下面第二个配置一样，一直叠下去就好
 # You can view the supported features here: https://github.com/Flock-YT/WorldSafe#feature-availability
@@ -19,7 +17,7 @@ creeperExplosionProtection:
   - world_nether
   - world_the_end
 
-# TNT Explosion Protection / TNT爆炸不破坏方块
+# TNT Explosion Protection / TNT 爆炸保护
 tntExplosionProtection:
   - world
   - world_nether

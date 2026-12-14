@@ -66,8 +66,6 @@ Use the full ID for custom dimensions, such as `example:moon`.
 
 Add the settings you need to `config.yml`. Each protection applies only to the worlds or dimensions listed under it. Omitted features are off. Each group shows the minimum Minecraft version. WorldSafe skips unsupported features.
 
-Choose one effect per explosion type in each world. For example, `creeperExplosionProtection` protects blocks while retaining damage, and `creeperExplosionCancel` stops creepers from exploding entirely.
-
 <details>
 <summary>Commands, global settings, and statistics</summary>
 
@@ -90,11 +88,11 @@ Choose one effect per explosion type in each world. For example, `creeperExplosi
 - **`ghastExplosionCancel`** - Prevent ghast fireball explosions and cancel fireball damage.
 - **`witherExplosionCancel`** - Fully prevent wither and wither skull explosions.
 
-### Protect blocks and keep explosion damage
+### Protect blocks and decorations while keeping explosion damage
 
 - **`bedExplosionProtection`** - Protect blocks around standard bed explosions while retaining explosion damage. Straw beds are not included because they do not explode.
 - **`tntExplosionProtection`** - Prevent TNT and TNT minecart explosions from destroying blocks.
-- **`creeperExplosionProtection`** - Protect blocks, paintings, item frames (including glow frames), and their contents. Players and mobs still take damage and knockback. On Bukkit, the server must identify the creeper as the cause to protect paintings and frames.
+- **`creeperExplosionProtection`** - Protect against block and decoration damage from creeper explosions.
 - **`endCrystalExplosionPrevention`** - Prevent end crystal explosions from destroying blocks.
 - **`ghastExplosionProtection`** - Prevent ghast fireballs from destroying blocks while keeping damage.
 - **`witherExplosionProtection`** - Prevent withers and wither skulls from destroying blocks.
@@ -139,7 +137,7 @@ Choose one effect per explosion type in each world. For example, `creeperExplosi
 
 - **`respawnAnchorExplosionCancel`** - Prevent charged respawn anchors from exploding outside the Nether.
 
-### Protect blocks and keep explosion damage
+### Protect blocks and decorations while keeping explosion damage
 
 - **`respawnAnchorExplosionPrevention`** - Prevent respawn anchor explosions from destroying blocks while keeping explosion damage.
 
@@ -168,7 +166,7 @@ Choose one effect per explosion type in each world. For example, `creeperExplosi
 
 - **`sulfurCubeExplosionCancel`** - Stop sulfur cubes from exploding after consuming TNT. Damage or knockback may still occur on Bukkit or Spigot servers without Paper.
 
-### Protect blocks and keep explosion damage
+### Protect blocks and decorations while keeping explosion damage
 
 - **`sulfurCubeExplosionProtection`** - Prevent sulfur cube explosions from destroying blocks while keeping explosion damage.
 

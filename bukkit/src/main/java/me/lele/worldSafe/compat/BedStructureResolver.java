@@ -33,6 +33,18 @@ final class BedStructureResolver {
         }
     }
 
+    static Block explosionCenter(Block block) {
+        try {
+            Half half = DETECTED.read(block);
+            if (half != null && !half.head) {
+                return DETECTED.getOtherHalf(block);
+            }
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) {
+            return null;
+        }
+        return block;
+    }
+
     Block getOtherHalf(Block block) {
         if (!MaterialMatcher.isBed(block)) {
             return null;

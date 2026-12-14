@@ -64,8 +64,6 @@ cropTrampleProtection:
 
 按需将下列配置项添加到 `config.yml`。每项保护只对列出的世界或维度生效，未配置的功能默认关闭。分组标题表示最低游戏版本，不支持的功能会自动跳过。
 
-同一种爆炸在同一个世界只需选一种效果。例如，`creeperExplosionProtection` 保护方块并保留伤害，`creeperExplosionCancel` 则完全阻止苦力怕爆炸。
-
 <details>
 <summary>命令、总开关与统计设置</summary>
 
@@ -88,11 +86,11 @@ cropTrampleProtection:
 - **`ghastExplosionCancel`** - 禁止恶魂火球爆炸并取消火球伤害。
 - **`witherExplosionCancel`** - 完全禁止凋零和凋零头颅爆炸。
 
-### 保护方块，保留爆炸伤害
+### 保护方块和装饰实体，保留爆炸伤害
 
 - **`bedExplosionProtection`** - 保护普通床爆炸周围的方块，但保留爆炸伤害。稻草床不会爆炸，因此不属于此功能的处理范围。
 - **`tntExplosionProtection`** - 禁止 TNT 和 TNT 矿车爆炸破坏方块。
-- **`creeperExplosionProtection`** - 苦力怕爆炸时，保护方块、画、普通和发光物品展示框及框内物品。玩家和生物仍会受伤并被击退。Bukkit 服只有在能识别出破坏源是苦力怕时，才能保护画和展示框。
+- **`creeperExplosionProtection`** - 禁止苦力怕爆炸破坏方块和装饰实体。
 - **`endCrystalExplosionPrevention`** - 禁止末地水晶爆炸破坏方块。
 - **`ghastExplosionProtection`** - 禁止恶魂火球破坏方块，但保留火球伤害。
 - **`witherExplosionProtection`** - 禁止凋零和凋零头颅破坏方块。
@@ -137,7 +135,7 @@ cropTrampleProtection:
 
 - **`respawnAnchorExplosionCancel`** - 防止有充能的重生锚在下界以外的维度爆炸。
 
-### 保护方块，保留爆炸伤害
+### 保护方块和装饰实体，保留爆炸伤害
 
 - **`respawnAnchorExplosionPrevention`** - 防止重生锚爆炸破坏方块，但保留爆炸伤害。
 
@@ -166,7 +164,7 @@ cropTrampleProtection:
 
 - **`sulfurCubeExplosionCancel`** - 阻止硫磺立方体吞入 TNT 后爆炸。在非 Paper 的 Bukkit 或 Spigot 服上，仍可能受到伤害或击退。
 
-### 保护方块，保留爆炸伤害
+### 保护方块和装饰实体，保留爆炸伤害
 
 - **`sulfurCubeExplosionProtection`** - 防止硫磺立方体爆炸破坏方块，但保留爆炸伤害。
 
