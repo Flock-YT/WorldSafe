@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "scope": "code",
   "passed": true,
-  "version": "1.1.3",
-  "jarSha256": "09ef97435414ea7f8058655ac1bcf2af808413c2195360b987ae6492e77a4e46",
+  "version": "1.1.5",
+  "jarSha256": "9124994f47400d90c047b4a8ab843654a0b059aa6c25a9cb96c8e06ce53b9442",
   "targets": [
     "1.14",
     "1.14.1",
@@ -53,7 +53,8 @@
     "26.1.2",
     "26.2",
     "26.3",
-    "26.4"
+    "26.4",
+    "26.4.1"
   ],
   "bootstrapJava": 8,
   "unitTests": [
@@ -106,7 +107,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "9060e2da49d442473f27da2759b61ee39eb9fd148f7febea1b0849176df51e4a",
+      "runtimeJarSha256": "df5720549589b1e70b6a3d8e05a606a8bbea70fb108b3f291f3ce2afa3fca292",
       "minecraft": "1.14",
       "java": 8,
       "namespace": "intermediary",
@@ -167,7 +168,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "bdcffb01c83c6939766b22fbe8e18bd121f423e3eccacf30d3c7425ddbb576aa",
+      "runtimeJarSha256": "197f673fd66dc3733ccdf39bfcece8d32b3706615709c769972b4056c5bb3e1e",
       "minecraft": "1.14.1",
       "java": 8,
       "namespace": "intermediary",
@@ -228,7 +229,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "207952cd7b2f859d3059c56dbf35c53015ebe3d1daa0adadf0763773b6afb1cf",
+      "runtimeJarSha256": "a96bde40a8092765ef374fc3c50c36fa7eec093e041f6e962a7c4983a90ed8d8",
       "minecraft": "1.14.2",
       "java": 8,
       "namespace": "intermediary",
@@ -289,7 +290,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "4d11a9412fe306868fea624194f8f8c3c2bf79bd8fdaca26618587ae797dc253",
+      "runtimeJarSha256": "1ec9f4faf97d38e6f8f8edb083d176e6f419157eac064884e42733d357d73166",
       "minecraft": "1.14.3",
       "java": 8,
       "namespace": "intermediary",
@@ -350,7 +351,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "dd4e58cf8327b1d5facc48a668e7c90756cef5fc890bd254161ede2fb7d9bfb3",
+      "runtimeJarSha256": "a6579eac3c2efbad6233db10fdb40612f6ad26a7a7477d49ac2cd63181749bdc",
       "minecraft": "1.14.4",
       "java": 8,
       "namespace": "intermediary",
@@ -411,7 +412,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "57643ef26594c74472cadefc471626a37d7f8b0c6cfccc0cb1e47f8553ffa153",
+      "runtimeJarSha256": "fa5ae875fde946417d85d4625a4324c9b0b5a5a0fbbe193497f9d7e675d35d9c",
       "minecraft": "1.15",
       "java": 8,
       "namespace": "intermediary",
@@ -472,7 +473,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "1e85b777b5975c9ecabbc50f366ebc61ff5c81aecc737110d19cdbbc48c458c2",
+      "runtimeJarSha256": "3693aaa8cfbac77180a4113589bdc601a93eca9f6a94b595d8807a3ec809b84a",
       "minecraft": "1.15.1",
       "java": 8,
       "namespace": "intermediary",
@@ -533,7 +534,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "178114316c5662e66102abb49fcbc1e08338857b97950ddd05b84498836108c4",
+      "runtimeJarSha256": "8aea85489fd719e4b5b81ab2e678298c0ddee8390000a805e53c9fa1adc3d98e",
       "minecraft": "1.15.2",
       "java": 8,
       "namespace": "intermediary",
@@ -594,7 +595,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "e6a213b1693dcaef6b6afd5682f6e1fa010501e52f63a3b89478372b100040af",
+      "runtimeJarSha256": "ee050df309bf1cd5a567da8e9f25e1096b5de4022afbc09653ffb1ce3d5fadd8",
       "minecraft": "1.16",
       "java": 8,
       "namespace": "intermediary",
@@ -655,7 +656,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "09c27ac2b27f8bda577765d15c69bf35d9d878a6fd9f0fe3e3d7d3a637975cc7",
+      "runtimeJarSha256": "0c5a40e3a2d9a3a8ffe54bad537c310925f1b2fa9cddde4a579d6653c34d428f",
       "minecraft": "1.16.1",
       "java": 8,
       "namespace": "intermediary",
@@ -716,7 +717,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "6a444e229e7b762d706cb2b44251dab6f2cbd9e1b7385829e3cb52110915a29f",
+      "runtimeJarSha256": "df19b5d979fbaa4edf4f5ab929620b840b63afb9d83deddd15f47e045c82e623",
       "minecraft": "1.16.2",
       "java": 8,
       "namespace": "intermediary",
@@ -777,7 +778,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "f83b5e917250439ca7dbdc7c58052590147e00183453980c73f086eddb9cf7a7",
+      "runtimeJarSha256": "dd398ce68db8b1c33e1dd9bcb3d522eabd89cdd33ad4d5cdd88ffcc60fad2a3f",
       "minecraft": "1.16.3",
       "java": 8,
       "namespace": "intermediary",
@@ -838,7 +839,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "ee61fdee86ec789535c2e9efbfe3920747cce754e6e6d6627fbd968c82935e26",
+      "runtimeJarSha256": "4fbf29cff7de15f900546933c689e14085c9b36c883b0c92cdd0bf62204695f1",
       "minecraft": "1.16.4",
       "java": 8,
       "namespace": "intermediary",
@@ -899,7 +900,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "718bbd0af58bc7766733a4e68045a374340c1e6be760bcaf627bf9024fe01240",
+      "runtimeJarSha256": "47d30a9ec48effea05082eb37f6a80f32d57ec13752346ba060da2b17c35320f",
       "minecraft": "1.16.5",
       "java": 8,
       "namespace": "intermediary",
@@ -960,7 +961,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "47398950af8d71d7af18c56865c45a9e433d567320f5976dd9da6710345f4afb",
+      "runtimeJarSha256": "daece2c11735cd3f26c09feffe004e32acc9f52830e53a1e360f89d7126170d0",
       "minecraft": "1.17",
       "java": 16,
       "namespace": "intermediary",
@@ -1021,7 +1022,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "f65e4c0f91e64b4803d00036aa9251e8336fa037b8112db1198f642929949703",
+      "runtimeJarSha256": "a641cd7d28e94f884120a1346bcf8ba27cbf6b32d06b31d9f728637a66041f18",
       "minecraft": "1.17.1",
       "java": 16,
       "namespace": "intermediary",
@@ -1082,7 +1083,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "8acb1f8db7bcb5a7cda38252a6d6a8d4eef2664c9da861f56709ef2170a52a51",
+      "runtimeJarSha256": "cf4d2a94ac5343a9794992c70b5541506cf65f97e1eb822841ea295bd239a5cc",
       "minecraft": "1.18",
       "java": 17,
       "namespace": "intermediary",
@@ -1143,7 +1144,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "d104fe63acdedc27a290043df8799e622ba7c7091664a51f382db972d12f09c1",
+      "runtimeJarSha256": "95626b538aa3e949c750091c4770a401c1042d14bfff3036276468f0d58b8e03",
       "minecraft": "1.18.1",
       "java": 17,
       "namespace": "intermediary",
@@ -1204,7 +1205,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "ddf626d62a0f0282acb3d6bd166053b5f981cd5a8b62709fede4ef515ca5016c",
+      "runtimeJarSha256": "e15ee957077a4799cfbadb742c5b294569998051b36074cec0a16e07687735b3",
       "minecraft": "1.18.2",
       "java": 17,
       "namespace": "intermediary",
@@ -1265,7 +1266,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "f0f18231d1031843aa6ea0a324d1e3dff2ad543e86dbd998215e67f1e367bd08",
+      "runtimeJarSha256": "07e90164348250c0a7211d1b17b5c0ee5bc5bd364d00a5920075562d1d9daad6",
       "minecraft": "1.19",
       "java": 17,
       "namespace": "intermediary",
@@ -1326,7 +1327,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "6c2b3ef1fa4a17607a88859fbbcf71eabb778484fb314614344c3d4e1c3b0544",
+      "runtimeJarSha256": "3f605402bce25da7dac5d104b85940a310f793f3debf294df7831a531dbea5b4",
       "minecraft": "1.19.1",
       "java": 17,
       "namespace": "intermediary",
@@ -1387,7 +1388,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "e640f4505ed3de4dd51390c2d29271ca45025a8998a7fcd2c3b159cf4ebcaee5",
+      "runtimeJarSha256": "8618beadad122f868eaf0bd77be989cc3527a20ca9eb787efc9cc78248bbf85d",
       "minecraft": "1.19.2",
       "java": 17,
       "namespace": "intermediary",
@@ -1448,7 +1449,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "347ad056592e86f3f8e03e4c9610f34f766be273020f861a5a358ce1d1c8f250",
+      "runtimeJarSha256": "59bc4574c7960bdf7bd15f1b6f7a5614be381eaec7f8fd82a14eda3c938d74f9",
       "minecraft": "1.19.3",
       "java": 17,
       "namespace": "intermediary",
@@ -1509,7 +1510,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "7b279600f0051323b6659ce1d9b7bcadd8826403da58662ddd5499068b18ac54",
+      "runtimeJarSha256": "d05fe668f418a0875c8be4d050f23d9d812eca361a98c2d678e0cf25317bcc40",
       "minecraft": "1.19.4",
       "java": 17,
       "namespace": "intermediary",
@@ -1570,7 +1571,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "70b3cd37b5b2d5acd592a8c8c84ed0d342ccd31f7c3684e3be5ad747525661ea",
+      "runtimeJarSha256": "5d7828aae01a8fff2b12128c51d1215d7c97740275a86a1203143cc7df0c11a7",
       "minecraft": "1.20",
       "java": 17,
       "namespace": "intermediary",
@@ -1631,7 +1632,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "fe07c1c4b70e0b523af496ce48bb5dcc6a03a48e7737e97eef762debebc8b205",
+      "runtimeJarSha256": "5a5665164c83e9b51539a8f2139b0ca740c17e3bcfd0faadaef0c8eccd81242b",
       "minecraft": "1.20.1",
       "java": 17,
       "namespace": "intermediary",
@@ -1692,7 +1693,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "34b140ae99fd46190e2e6f454ecf62970673c9b5be881dc5ffa51ed99be4870d",
+      "runtimeJarSha256": "62c8d13e27092a589e137a404a71bfbaa6d12fa1781e60633a60728a7e48bd1f",
       "minecraft": "1.20.2",
       "java": 17,
       "namespace": "intermediary",
@@ -1753,7 +1754,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "04f97d7380d843df176894f175f98b990decc67edc4e9fd6d927478a430c1d08",
+      "runtimeJarSha256": "cc3dfa157d6634a5693fce5513028d9e862c6bf2839c710facf07d1be3f43ef2",
       "minecraft": "1.20.3",
       "java": 17,
       "namespace": "intermediary",
@@ -1814,7 +1815,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "7bf217e94ab540a684f60fc8bd3d73c0a8b22e94d904042bef0be8dc6a1a8ddd",
+      "runtimeJarSha256": "13d2082cae1d5c25592354ef7d34246fec627add7a16a341f71d47f6f7a8d3ed",
       "minecraft": "1.20.4",
       "java": 17,
       "namespace": "intermediary",
@@ -1875,7 +1876,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "ed69c89709290d70e58cd6911edb9e91bb1615e1bd9b5f54cfb5ba31c9d5645d",
+      "runtimeJarSha256": "aadf49887a0f93fd26188fe0486c6026f15919c699a09009749c5c798f5471fa",
       "minecraft": "1.20.5",
       "java": 21,
       "namespace": "intermediary",
@@ -1936,7 +1937,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "a0c0f4e13b3f756d73988c9fed2163f9c4c1a50058caa21a5502dfdd87a80ada",
+      "runtimeJarSha256": "eeb3c8b63565b6f49e9371ca7fd1b6365f6e40d4105d5160d89055efd3aa8c1a",
       "minecraft": "1.20.6",
       "java": 21,
       "namespace": "intermediary",
@@ -1997,7 +1998,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "0b57103a2ec57e64436733302d7826cb51bb6bec69936457c7827c15db079450",
+      "runtimeJarSha256": "afb20ae038e720f636909f3a019c7c382806c8ba7876128a740f9ec3edabedbf",
       "minecraft": "1.21",
       "java": 21,
       "namespace": "intermediary",
@@ -2058,7 +2059,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "d2a025347a8257701cdb74304e2747d2f0d41882c42c263710c9db137faca865",
+      "runtimeJarSha256": "a300caa3871fe99e594a50e270f1e419c44eaa94d2910fdfb089fa2cf87fae9d",
       "minecraft": "1.21.1",
       "java": 21,
       "namespace": "intermediary",
@@ -2119,7 +2120,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "1c10f530e7fd258dcf618d82f3b81ffa3f55dd5129e8bb3eac107f0e0a8f3c2e",
+      "runtimeJarSha256": "857f5542861d7b6105b591524af217a6f9c30aae6f70b3d229a7c8f70f46ca73",
       "minecraft": "1.21.2",
       "java": 21,
       "namespace": "intermediary",
@@ -2180,7 +2181,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "d2638e8fdc9f3455dc698ec386485d4d589349f7be35cab592ad5178053c6129",
+      "runtimeJarSha256": "55e50e55158b697e2f996fae0b1e2ec82b171643c2c532cab2c513c90bd68ce1",
       "minecraft": "1.21.3",
       "java": 21,
       "namespace": "intermediary",
@@ -2241,7 +2242,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "695876aec51a8fae31a879df3394f28cf20b7efbee2c0594cc7dcca12b7cfa8b",
+      "runtimeJarSha256": "4227e5c32525ba7ad4c13f80ec75662c8f8adc9dd6c0e1f16f90c42ca57c8cf4",
       "minecraft": "1.21.4",
       "java": 21,
       "namespace": "intermediary",
@@ -2302,7 +2303,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "8aa819711598bbd16484c16751844648e88ce406f35c771e9ff8dc14a9ce6b80",
+      "runtimeJarSha256": "be2437c8ef19d3b18dcf091917bf93e54736564381bb294f05127824a22afe4f",
       "minecraft": "1.21.5",
       "java": 21,
       "namespace": "intermediary",
@@ -2363,7 +2364,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "28ab83b4891d7a23f4a406a2e71ccc98d3f87334b3ca2422cd82fbf9ad0d92d0",
+      "runtimeJarSha256": "d21aeada991723bd08a53064c22de2b490dc6f28496df6e3d40ac8c469a66b01",
       "minecraft": "1.21.6",
       "java": 21,
       "namespace": "intermediary",
@@ -2424,7 +2425,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "2ca7605fe50614973fcbe2c0c7c7a457057b3915202e15525966a9e02855c604",
+      "runtimeJarSha256": "88695b623ae1e109dc2642e62a86a27a4ff7ebdfa977fffc262134fc135544c3",
       "minecraft": "1.21.7",
       "java": 21,
       "namespace": "intermediary",
@@ -2485,7 +2486,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "c2733158b17490b7077a943423d2740a7d9747359034e343618095ea1ff65e1d",
+      "runtimeJarSha256": "06e3d6cab4e65dde012e771d8f028786ca02dba80d18d773ba14a1361180f789",
       "minecraft": "1.21.8",
       "java": 21,
       "namespace": "intermediary",
@@ -2546,7 +2547,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "9b71889ba8e14eea1c2a19c03f69f5b0ede7a8a0d95611f0b7d81c4e20be7f95",
+      "runtimeJarSha256": "5cfa83cf6ba826dd706dd02bc46294da3cb35d1217d8eff1a79c083ea9b26022",
       "minecraft": "1.21.9",
       "java": 21,
       "namespace": "intermediary",
@@ -2607,7 +2608,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "3664c0192e6da2619439650795736694947b1df990a2de72d3f9087750f37743",
+      "runtimeJarSha256": "cb4646797b087f4c9fcf6b8b0bcff0e3cf79af720d6168506c1baf401876f9bd",
       "minecraft": "1.21.10",
       "java": 21,
       "namespace": "intermediary",
@@ -2668,7 +2669,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "164329469184b9bd47d572db7b20fb65d0efcb7b1ecf5ba7d12a7d7d99610672",
+      "runtimeJarSha256": "70d553d9bdc46fef82a0ecf39e38f86ddd2106fffe4dc220c364f25fe851ecc5",
       "minecraft": "1.21.11",
       "java": 21,
       "namespace": "intermediary",
@@ -2729,7 +2730,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "255c9949a367d5b724a221e94b54ac8fd7900d702eca383301bbf0bd9216d0ee",
+      "runtimeJarSha256": "6b59cd7a56e6a35085097db40b71315c438b3edc8884c3a149be88946e945ee9",
       "minecraft": "26.1",
       "java": 25,
       "namespace": "official",
@@ -2790,7 +2791,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "3a5eeff6348c200b12e0d1c92dd8826eb1f999af669a456f05b744dff4a1ec3f",
+      "runtimeJarSha256": "68d6fdb9afbd2bcd840bde4bafc3d2328b50c7537a424c7375cda4eaa89cd76d",
       "minecraft": "26.1.1",
       "java": 25,
       "namespace": "official",
@@ -2851,7 +2852,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "be88fa33b3ddce660a5930cd24cfae13d5966f5a64e4cc6e540ebf8063a9f706",
+      "runtimeJarSha256": "48d00eb5fb1c838c981ec1c77139bdea95c97a7258a182993653e08dc3abb054",
       "minecraft": "26.1.2",
       "java": 25,
       "namespace": "official",
@@ -2912,7 +2913,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "3e7294c8315e64a8c3af5f43067e9ef2abbc514d646294b3224227ce803c9549",
+      "runtimeJarSha256": "5fb668e07615da4067affbe378fee282390447ee6754cd35c7e906a8c538f372",
       "minecraft": "26.2",
       "java": 25,
       "namespace": "official",
@@ -2973,7 +2974,7 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "4559d2cb57e96a873f0839013a5377edc056101337b944edc21172236f5f893b",
+      "runtimeJarSha256": "91b69db77797a6c3fb3e4cd445166044e090d4f3485a94bb12414323807e6186",
       "minecraft": "26.3",
       "java": 25,
       "namespace": "official",
@@ -3034,8 +3035,68 @@
         "at": "HEAD",
         "cancellable": true
       },
-      "runtimeJarSha256": "ad448b090339b23258e69b81244eacbe345fbd7d0cb7d0d33b32deb2130f01c1",
+      "runtimeJarSha256": "22d7923b497762c53c76d53ee72a8263748b2f918ddf6aaf2e85415f4c1ca0db",
       "minecraft": "26.4",
+      "java": 25,
+      "namespace": "official",
+      "applicableFeatures": [
+        "bedExplosionCancel",
+        "tntExplosionCancel",
+        "bedExplosionProtection",
+        "tntExplosionProtection",
+        "creeperExplosionCancel",
+        "endCrystalExplosionCancel",
+        "ghastExplosionCancel",
+        "witherExplosionCancel",
+        "creeperExplosionProtection",
+        "endCrystalExplosionPrevention",
+        "ghastExplosionProtection",
+        "witherExplosionProtection",
+        "cropTrampleProtection",
+        "dragonEggTeleportationPrevention",
+        "fireSpreadPrevention",
+        "fireIgnitionPrevention",
+        "enderDragonBlockDestructionProtection",
+        "enderManBlockPickupProtection",
+        "silverfishBlockChangeProtection",
+        "rabbitCropEatingProtection",
+        "sheepGrassEatingProtection",
+        "villagerCropModificationProtection",
+        "mobDoorBreakProtection",
+        "snowGolemSnowTrailPrevention",
+        "turtleEggTrampleProtection",
+        "phantomDamagePrevention",
+        "ravagerBlockDestructionProtection",
+        "foxBerryHarvestProtection",
+        "witherRoseFormationPrevention",
+        "respawnAnchorExplosionCancel",
+        "respawnAnchorExplosionPrevention",
+        "decoratedPotProjectileProtection",
+        "windChargeBlockDestructionProtection",
+        "breezeWindChargeImpactCancel",
+        "weavingCobwebFormationPrevention",
+        "sulfurCubeExplosionCancel",
+        "sulfurCubeExplosionProtection",
+        "brittleIceTrampleProtection",
+        "sulfurCubeWaterFreezingPrevention"
+      ],
+      "notApplicableFeatures": []
+    },
+    {
+      "passed": true,
+      "mixins": 88,
+      "injections": 93,
+      "shadows": 6,
+      "references": 152,
+      "fireBurnHook": {
+        "passed": true,
+        "target": "net/minecraft/world/level/block/FireBlock",
+        "method": "checkBurnOut(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;ILnet/minecraft/util/RandomSource;I)V",
+        "at": "HEAD",
+        "cancellable": true
+      },
+      "runtimeJarSha256": "bc6a15e11a37e55ae19d6c385c9c9585b5f81354dff2614199ca868c34122f23",
+      "minecraft": "26.4.1",
       "java": 25,
       "namespace": "official",
       "applicableFeatures": [

@@ -112,8 +112,16 @@ def launch(args, report):
     if args.behavior and not args.driver:
         raise ValueError("Behavior tests require --driver")
     (work / "eula.txt").write_text("eula=true\n")
+    # Modern flat-world generation logs a decoding error for the default empty settings.
+    generator = ""
+    if int(args.game.split(".")[0]) >= 26:
+        generator = (
+            'generator-settings={"biome":"minecraft:plains","layers":['
+            '{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},'
+            '{"block":"minecraft:grass_block","height":1}]}\n'
+        )
     (work / "server.properties").write_text(
-        "level-name=architecture-probe\nlevel-type=flat\n"
+        f"level-name=architecture-probe\nlevel-type=flat\n{generator}"
         "online-mode=false\nserver-ip=127.0.0.1\nserver-port=0\n"
         "generate-structures=false\nview-distance=2\nspawn-protection=0\n"
         "max-tick-time=60000\n", encoding="utf-8")

@@ -3,6 +3,7 @@ import io
 import json
 from pathlib import Path
 import re
+import runpy
 import tokenize
 import unittest
 
@@ -30,6 +31,11 @@ class RepositoryTest(unittest.TestCase):
                         ):
                             self.assertIn(path.parent, (ROOT / "tests", ROOT / "fabric/tests"))
                             self.assertTrue(path.match("test_*.py"))
+
+    def test_fabric_lock_matches_explicit_release_list(self):
+        releases = runpy.run_path(str(ROOT / "scripts/lock-fabric-versions.py"))["VERSIONS"]
+        lock = json.loads((ROOT / "fabric/versions.lock.json").read_text())
+        self.assertEqual(list(releases), [target["minecraft"] for target in lock["targets"]])
 
     def test_installation_tables_match_locked_runtime_requirements(self):
         lock = json.loads((ROOT / "fabric/versions.lock.json").read_text())

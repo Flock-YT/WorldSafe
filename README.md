@@ -10,7 +10,7 @@ WorldSafe lets you configure protections per world or dimension. By default, cre
 
 ## Bukkit plugin
 
-For Bukkit, Spigot, and Paper servers running Minecraft **1.8.8–26.4**.
+For Bukkit, Spigot, and Paper servers running Minecraft **1.8.8–26.4.1**.
 
 1. Place `WorldSafe-bukkit-<version>.jar` in the server's `plugins` directory and restart the server.
 2. Edit `plugins/WorldSafe/config.yml` using your **world names**. The defaults are `world`, `world_nether`, and `world_the_end`.
@@ -26,7 +26,7 @@ cropTrampleProtection:
 
 ## Fabric mod
 
-Supports [listed Minecraft releases](fabric/versions.lock.json) from **1.14 to 26.4**. Requires **Fabric Loader 0.19.5 or newer**. Fabric API is optional.
+Supports [listed Minecraft releases](fabric/versions.lock.json) from **1.14 to 26.4.1**. Requires **Fabric Loader 0.19.5 or newer**. Fabric API is optional.
 
 <details>
 <summary>Check which Java version you need</summary>
@@ -37,7 +37,7 @@ Supports [listed Minecraft releases](fabric/versions.lock.json) from **1.14 to 2
 | 1.17–1.17.1 | 16 |
 | 1.18–1.20.4 | 17 |
 | 1.20.5–1.21.11 | 21 |
-| 26.1–26.4 | 25 |
+| 26.1–26.4.1 | 25 |
 
 </details>
 

@@ -4,139 +4,146 @@
     "java": 17,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.104
+    "elapsedSeconds": 0.085
   },
   {
     "api": "1.9.4-R0.1-SNAPSHOT",
     "java": 17,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.107
+    "elapsedSeconds": 3.475
   },
   {
     "api": "1.10.2-R0.1-SNAPSHOT",
     "java": 17,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.942
+    "elapsedSeconds": 3.722
   },
   {
     "api": "1.11.2-R0.1-SNAPSHOT",
     "java": 17,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.24
+    "elapsedSeconds": 3.657
   },
   {
     "api": "1.12.2-R0.1-SNAPSHOT",
     "java": 17,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.19
+    "elapsedSeconds": 1.014
   },
   {
     "api": "1.13.2-R0.1-SNAPSHOT",
     "java": 17,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.164
+    "elapsedSeconds": 3.677
   },
   {
     "api": "1.14.4-R0.1-SNAPSHOT",
     "java": 17,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.199
+    "elapsedSeconds": 3.635
   },
   {
     "api": "1.15.2-R0.1-SNAPSHOT",
     "java": 17,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.221
+    "elapsedSeconds": 3.69
   },
   {
     "api": "1.16.5-R0.1-SNAPSHOT",
     "java": 17,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.189
+    "elapsedSeconds": 1.024
   },
   {
     "api": "1.17.1-R0.1-SNAPSHOT",
     "java": 17,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.146
+    "elapsedSeconds": 3.648
   },
   {
     "api": "1.18.2-R0.1-SNAPSHOT",
     "java": 17,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.149
+    "elapsedSeconds": 1.832
   },
   {
     "api": "1.19.4-R0.1-SNAPSHOT",
     "java": 17,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.135
+    "elapsedSeconds": 3.435
   },
   {
     "api": "1.20.3-R0.1-SNAPSHOT",
     "java": 17,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.162
+    "elapsedSeconds": 4.152
   },
   {
     "api": "1.20.6-R0.1-SNAPSHOT",
     "java": 21,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.727
+    "elapsedSeconds": 4.305
   },
   {
     "api": "1.21-R0.1-SNAPSHOT",
     "java": 21,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.189
+    "elapsedSeconds": 2.692
   },
   {
     "api": "1.21.11-R0.1-SNAPSHOT",
     "java": 21,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.165
+    "elapsedSeconds": 1.09
   },
   {
     "api": "26.1.2-R0.1-SNAPSHOT",
     "java": 25,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.1
+    "elapsedSeconds": 3.452
   },
   {
     "api": "26.2-R0.1-SNAPSHOT",
     "java": 25,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.108
+    "elapsedSeconds": 3.608
   },
   {
     "api": "26.3-R0.1-SNAPSHOT",
     "java": 25,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.093
+    "elapsedSeconds": 3.613
   },
   {
     "api": "26.4-R0.1-SNAPSHOT",
     "java": 25,
     "buildTool": "Gradle 9.8.2",
     "passed": true,
-    "elapsedSeconds": 0.099
+    "elapsedSeconds": 5.001
+  },
+  {
+    "api": "26.4.1-R0.1-SNAPSHOT",
+    "java": 25,
+    "buildTool": "Gradle 9.8.2",
+    "passed": true,
+    "elapsedSeconds": 1.67
   }
 ]
