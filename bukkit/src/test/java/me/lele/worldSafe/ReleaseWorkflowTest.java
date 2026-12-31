@@ -34,7 +34,8 @@ class ReleaseWorkflowTest {
     @ParameterizedTest
     @ValueSource(strings = {"bash", "/bin/bash"})
     void releaseChannelsAndArtifactDigestAreCheckedBeforeCallingGitHub(String shell) throws Exception {
-        for (String version : Arrays.asList("1.2.3", "1.2.3-beta.1", "1.2.3-alpha.1", "1.2.3-rc.1",
+        for (String version : Arrays.asList("2026.12.31", "2026.12.31.2", "2026.12.31-beta.1",
+                "2026.12.31-alpha.1", "2026.12.31-rc.1",
                 "1.2.3-SNAPSHOT", "1.2.3-preview.1")) {
             Path dir = Files.createDirectory(temporary.resolve(version));
             String artifact = "WorldSafe-bukkit-" + version + ".jar";
@@ -49,10 +50,10 @@ class ReleaseWorkflowTest {
                     "WorldSafe-fabric-" + version + ".jar", "--target"), args.subList(0, 6));
             assertTrue(args.stream().noneMatch(arg -> arg.endsWith(".sha256") || arg.endsWith(".json")));
             assertEquals("0123456789abcdef0123456789abcdef01234567", args.get(args.indexOf("--target") + 1));
-            boolean prerelease = !version.equals("1.2.3");
+            boolean prerelease = version.contains("-");
             assertEquals(prerelease, args.contains("--prerelease"));
             assertEquals(prerelease, args.contains("--latest=false"));
-            assertFalse(args.contains("--latest"));
+            assertEquals(!prerelease, args.contains("--latest"));
             assertTrue(args.contains("--notes-file"));
             assertFalse(args.contains("--generate-notes"));
             String notes = new String(Files.readAllBytes(dir.resolve("body")), StandardCharsets.UTF_8);
@@ -112,7 +113,12 @@ class ReleaseWorkflowTest {
         assertEquals("write", map(release.get("permissions")).get("contents"));
         assertEquals("read", map(workflow.get("permissions")).get("contents"));
         List<?> detection = (List<?>) map(jobs.get("detect-version")).get("steps");
-        assertEquals("python3 scripts/detect-release.py", map(detection.get(1)).get("run"));
+        Map<?, ?> detector = detection.stream().map(step -> map(step))
+                .filter(step -> "version".equals(step.get("id"))).findFirst().orElseThrow(AssertionError::new);
+        assertEquals("python3 scripts/detect-release.py", detector.get("run"));
+        assertTrue(detection.stream().map(step -> map(step)).anyMatch(step ->
+                "python3 scripts/calver.py --check \"$TAG\"".equals(step.get("run"))
+                        && "steps.version.outputs.should_release == 'true'".equals(step.get("if"))));
         for (String platform : Arrays.asList("bukkit", "fabric")) {
             String file = platform.equals("bukkit") ? "compatibility-matrix" : "fabric-compatibility";
             String path = ".github/workflows/" + file + ".yml";
