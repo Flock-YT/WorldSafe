@@ -199,3 +199,5 @@ This bStats chart counts Bukkit installations only.
 [Building and contributing](CONTRIBUTING.md)
 
 WorldSafe is licensed under the [MIT License](LICENSE).
+
+[CalVer release guide](docs/RELEASING.md)

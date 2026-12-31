@@ -26,4 +26,4 @@ The release job compares both downloaded JARs with the SHA-256 values in the bui
 
 ### Release notes
 
-Before bumping the version, add `changelog/<version>.md` without the leading `v`. Follow [1.1.4](changelog/1.1.4.md) for the English text and collapsible Chinese translation. Include only changes relevant to users. The release script rejects missing or blank notes and appends a comparison with the latest stable release.
+Write `changelog/pending.md` and run [Prepare CalVer release](docs/RELEASING.md) to update Gradle and archive the notes. Follow [1.1.4](changelog/1.1.4.md) for the English text and collapsible Chinese translation. Include only changes relevant to users. The release script rejects missing or blank notes and appends a comparison with the latest stable release.

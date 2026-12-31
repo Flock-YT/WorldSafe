@@ -197,3 +197,5 @@ Fabric 的[自动检查](.github/workflows/fabric-compatibility.yml)会逐版本
 [构建与开发指南](CONTRIBUTING.md)
 
 WorldSafe 采用 [MIT 许可证](LICENSE)。
+
+[日期版本发布手册](docs/RELEASING.md)

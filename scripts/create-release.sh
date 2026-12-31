@@ -63,6 +63,8 @@ release_args=(release create "v$version" "$artifact" "$fabric_artifact"
   --notes-file "$body")
 if [[ ! "$version" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then
   release_args+=(--prerelease --latest=false)
+else
+  release_args+=(--latest)
 fi
 
 gh "${release_args[@]}"

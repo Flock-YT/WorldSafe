@@ -26,7 +26,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && '0' || '1' }}
+          fetch-depth: 0
+      - name: Test calendar numbering
+        run: python3 tests/test_calver.py
       - name: Detect project version change
         id: version
         if: (github.event_name == 'push' && github.ref == 'refs/heads/master') || inputs.release
@@ -34,6 +36,11 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
           EVENT_NAME: ${{ github.event_name }}
         run: python3 scripts/detect-release.py
+      - name: Validate the next tag and notes
+        if: steps.version.outputs.should_release == 'true'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: python3 scripts/calver.py --check "$TAG"
 
   bukkit:
     needs: detect-version
@@ -81,6 +88,12 @@ jobs:
             test "$?" -eq 2
           fi
 
+      - name: Recheck the release date and sequence after the build
+        env:
+          VERSION: ${{ needs.detect-version.outputs.version }}
+        run: |
+          git fetch --tags origin
+          python3 scripts/calver.py --check "v$VERSION"
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}

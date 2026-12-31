@@ -1,0 +1,38 @@
+name: Prepare CalVer release
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Prepare, verify and publish the next release
+        type: choice
+        required: true
+        options: [stable, alpha, beta, rc]
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: prepare-calver
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - name: Prepare release and start verification
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse origin/master)" = "$GITHUB_SHA"
+          python3 tests/test_calver.py
+          tag=$(python3 scripts/calver.py --prepare "$CHANNEL")
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- gradle.properties changelog
+          git commit -m "Release $tag"
+          git push origin HEAD:refs/heads/master
+          # The token's push does not trigger another push workflow.
+          gh workflow run build-and-release.yml --ref master -f release=true
